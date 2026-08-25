@@ -104,6 +104,21 @@ void DP::Ph1::Shunt::mnaParentInitialize(Real omega, Real timeStep,
   }
 }
 
+bool DP::Ph1::Shunt::mnaParentUpdateTimeStep(Real timeStep) {
+  if (timeStep <= 0)
+    return false;
+  if (mUseSubcomponents || mDirectCapacitance <= 0.)
+    return true;
+
+  // History is rebuilt in the pre-step from mDirectCapCurrent.
+  const Real capacitiveConductance = 2. * mDirectCapacitance / timeStep;
+  for (UInt freq = 0; freq < mNumFreqs; ++freq) {
+    mDirectEquivCond(freq, 0).real(capacitiveConductance);
+    mDirectPrevVoltCoeff(freq, 0).real(capacitiveConductance);
+  }
+  return true;
+}
+
 void DP::Ph1::Shunt::mnaParentApplySystemMatrixStamp(
     SparseMatrixRow &systemMatrix) {
   if (mUseSubcomponents)
