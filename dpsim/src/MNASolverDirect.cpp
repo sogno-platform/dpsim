@@ -321,6 +321,26 @@ void MnaSolverDirect<VarType>::solveWithSystemMatrixRecomputation(
 }
 
 template <typename VarType>
+void MnaSolverDirect<VarType>::refreshStaticMatrixStamp() {
+  CPS::Math::ScopedZeroSkipping zeroSkippingScope(this->mZeroSkipping);
+  // The base matrix holds the static components with the old timestep, and
+  // recomputeSystemMatrix() only runs when a variable component changes.
+  // Values only, the sparse pattern stays as set up at initialisation.
+  std::fill_n(mBaseSystemMatrix.valuePtr(), mBaseSystemMatrix.nonZeros(), 0.);
+  for (auto comp : mMNAComponents)
+    comp->mnaApplySystemMatrixStamp(mBaseSystemMatrix);
+
+  std::copy_n(mBaseSystemMatrix.valuePtr(), mBaseSystemMatrix.nonZeros(),
+              mVariableSystemMatrix.valuePtr());
+  for (auto comp : mMNAIntfVariableComps)
+    comp->mnaApplySystemMatrixStamp(mVariableSystemMatrix);
+
+  // Full factorisation: the static entries changed too, and the entry list
+  // partialRefactorize() works from covers only the variable components.
+  mDirectLinearSolverVariableSystemMatrix->factorize(mVariableSystemMatrix);
+}
+
+template <typename VarType>
 void MnaSolverDirect<VarType>::recomputeSystemMatrix(Real time) {
   CPS::Math::ScopedZeroSkipping zeroSkippingScope(this->mZeroSkipping);
   const auto profileStart = std::chrono::steady_clock::now();

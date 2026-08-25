@@ -43,6 +43,8 @@ public:
   virtual void initialize(Real omega, Real timeStep) { initialize(timeStep); }
   ///
   virtual Task::List getTasks() { return Task::List(); }
+  /// Re-derives what depends on the timestep. False if it cannot follow.
+  virtual bool updateTimeStep(Real timeStep) { return false; }
   /// Set behavior of component, e.g. initialization
   void setBehaviour(Behaviour behaviour) { mBehaviour = behaviour; }
 };

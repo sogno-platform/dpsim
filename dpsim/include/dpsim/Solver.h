@@ -82,6 +82,10 @@ protected:
   Bool mSystemMatrixRecomputationEnabled = false;
   /// Skip exact zero contributions during matrix assembly (enabled by default).
   Bool mZeroSkipping = true;
+  /// The timestep may change during the run
+  Bool mVariableTimeStep = false;
+  /// Warn instead of throwing when a component cannot follow a timestep change
+  Bool mAllowTimeStepDecline = false;
 
   /// Solver behaviour initialization or simulation
   Behaviour mBehaviour = Solver::Behaviour::Simulation;
@@ -100,6 +104,22 @@ public:
   enum class Type { MNA, DAE, NRP };
   ///
   void setTimeStep(Real timeStep) { mTimeStep = timeStep; }
+
+  /// Announces timestep changes during the run, set before initialize()
+  void doVariableTimeStep(Bool value) { mVariableTimeStep = value; }
+  /// Warn instead of throwing when a component cannot follow a timestep change
+  void allowTimeStepDecline(Bool value) { mAllowTimeStepDecline = value; }
+  /// Throws if the solver or one of its components cannot follow a timestep
+  /// change, unless declines are allowed.
+  virtual void checkTimeStepUpdate() {
+    throw CPS::SystemError("Solver does not support timestep changes.");
+  }
+  /// Changes the timestep mid-run. Returns the number of components that could
+  /// not follow, nonzero only if declines are allowed.
+  virtual UInt updateTimeStep(Real timeStep) {
+    checkTimeStepUpdate();
+    return 0;
+  }
   ///
   void doFrequencyParallelization(Bool freqParallel) {
     mFrequencyParallel = freqParallel;
