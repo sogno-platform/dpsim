@@ -61,6 +61,7 @@ public:
   void mnaParentApplyRightSideVectorStamp(RhsVector &rightVector) override;
   void mnaParentInitialize(Real omega, Real timeStep,
                            Attribute<Matrix>::Ptr leftVector) override;
+  bool mnaParentUpdateTimeStep(Real timeStep) override;
   /// Add MNA pre step dependencies
   void mnaParentAddPreStepDependencies(
       AttributeBase::List &prevStepDependencies,
