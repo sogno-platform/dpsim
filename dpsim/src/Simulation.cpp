@@ -99,6 +99,10 @@ void Simulation::initialize() {
   mTime = 0;
   mTimeStepCount = 0;
 
+  if (mVariableTimeStep)
+    for (auto &solver : mSolvers)
+      solver->checkTimeStepUpdate();
+
   schedule();
 
   mInitialized = true;
@@ -218,6 +222,8 @@ template <typename VarType> void Simulation::createMNASolver() {
       solver->setSolverAndComponentBehaviour(mSolverBehaviour);
       solver->doInitFromNodesAndTerminals(mInitFromNodesAndTerminals);
       solver->setSystemMatrixRecomputationMode(mSystemMatrixRecomputationMode);
+      solver->doVariableTimeStep(mVariableTimeStep);
+      solver->allowTimeStepDecline(mAllowTimeStepDecline);
       solver->setDirectLinearSolverConfiguration(
           mDirectLinearSolverConfiguration);
       solver->setZeroSkipping(mZeroSkipping);

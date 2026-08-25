@@ -78,6 +78,72 @@ void MnaSolver<VarType>::doStateSpaceExtraction(Bool value) {
   mStateSpaceExtraction = value;
 }
 
+template <typename VarType> void MnaSolver<VarType>::checkTimeStepUpdate() {
+  if (mTimeStepUpdateChecked)
+    return;
+
+  if (!mSystemMatrixRecomputationEnabled)
+    throw CPS::SystemError("Timestep changes need system-matrix recomputation. "
+                           "Call doVariableTimeStep(true) before initialize() "
+                           "or enable the recomputation.");
+
+  String declined;
+  UInt numDeclined = 0;
+  auto note = [&](const auto &comp) {
+    auto idObj = std::dynamic_pointer_cast<IdentifiedObject>(comp);
+    declined += (declined.empty() ? "" : ", ") +
+                (idObj ? idObj->type() + " '" + idObj->name() + "'"
+                       : String("<unnamed>"));
+    ++numDeclined;
+  };
+
+  for (auto &comp : mMNAComponents)
+    if (!comp->mnaUpdateTimeStep(mTimeStep))
+      note(comp);
+  for (auto &comp : mMNAIntfVariableComps)
+    if (!comp->mnaUpdateTimeStep(mTimeStep))
+      note(comp);
+  for (auto &comp : mSimSignalComps)
+    if (!comp->updateTimeStep(mTimeStep))
+      note(comp);
+
+  mTimeStepUpdateChecked = true;
+  if (numDeclined == 0)
+    return;
+
+  if (!mAllowTimeStepDecline)
+    throw CPS::SystemError(
+        fmt::format("{:d} component(s) cannot follow a timestep change: {:s}",
+                    numDeclined, declined));
+
+  SPDLOG_LOGGER_WARN(mSLog,
+                     "{:d} component(s) cannot follow a timestep change and "
+                     "keep their old discretisation: {:s}",
+                     numDeclined, declined);
+}
+
+template <typename VarType>
+UInt MnaSolver<VarType>::updateTimeStep(Real timeStep) {
+  if (timeStep <= 0)
+    throw CPS::SystemError("Timestep must be positive.");
+
+  checkTimeStepUpdate();
+
+  mTimeStep = timeStep;
+  UInt unhandled = 0;
+  for (auto &comp : mMNAComponents)
+    unhandled += !comp->mnaUpdateTimeStep(timeStep);
+  for (auto &comp : mMNAIntfVariableComps)
+    unhandled += !comp->mnaUpdateTimeStep(timeStep);
+  for (auto &comp : mSimSignalComps)
+    unhandled += !comp->updateTimeStep(timeStep);
+
+  refreshStaticMatrixStamp();
+
+  SPDLOG_LOGGER_INFO(mSLog, "Time step changed to {:e}s.", timeStep);
+  return unhandled;
+}
+
 template <typename VarType>
 const MNAStateSpaceExtractor &
 MnaSolver<VarType>::getStateSpaceExtractor() const {
@@ -479,7 +545,8 @@ void MnaSolver<VarType>::resolveSystemMatrixRecomputationMode() {
 
   switch (mSystemMatrixRecomputationMode) {
   case Mode::Auto:
-    mSystemMatrixRecomputationEnabled = hasRecomputationComp;
+    mSystemMatrixRecomputationEnabled =
+        hasRecomputationComp || mVariableTimeStep;
 
     if (hasRecomputationComp) {
       const auto component =
@@ -489,6 +556,9 @@ void MnaSolver<VarType>::resolveSystemMatrixRecomputationMode() {
           mSLog,
           "System-matrix recomputation enabled automatically for {:s} '{:s}'.",
           component->type(), component->name());
+    } else if (mVariableTimeStep) {
+      SPDLOG_LOGGER_INFO(mSLog, "System-matrix recomputation enabled "
+                                "automatically for the variable timestep.");
     } else {
       SPDLOG_LOGGER_INFO(mSLog,
                          "System-matrix recomputation disabled automatically.");
@@ -504,6 +574,9 @@ void MnaSolver<VarType>::resolveSystemMatrixRecomputationMode() {
     if (!mNonlinearComps.empty())
       throw CPS::SystemError("Cannot disable matrix recomputation with "
                              "nonlinear Newton components.");
+    if (mVariableTimeStep)
+      throw CPS::SystemError("Cannot disable matrix recomputation with a "
+                             "variable timestep.");
     mSystemMatrixRecomputationEnabled = false;
 
     if (hasRecomputationComp) {

@@ -123,6 +123,10 @@ protected:
   Bool mStateSpaceExtraction = false;
   /// Skip exact zero matrix contributions. Enabled by default for all solvers.
   Bool mZeroSkipping = true;
+  /// The timestep may change during the run
+  Bool mVariableTimeStep = false;
+  /// Warn instead of throwing when a component cannot follow a timestep change
+  Bool mAllowTimeStepDecline = false;
 
   /// If tearing components exist, the Diakoptics
   /// solver is selected automatically.
@@ -194,6 +198,21 @@ public:
   void setSystem(const CPS::SystemTopology &system) { mSystem = system; }
   ///
   void setTimeStep(Real timeStep) { **mTimeStep = timeStep; }
+
+  /// Announces timestep changes during the run, set before initialize(). It
+  /// selects system-matrix recomputation and checks all components up front.
+  void doVariableTimeStep(Bool value) { mVariableTimeStep = value; }
+  /// Warn instead of throwing when a component cannot follow a timestep change
+  void allowTimeStepDecline(Bool value) { mAllowTimeStepDecline = value; }
+  /// Changes the timestep mid-run, unlike setTimeStep. Returns the number of
+  /// components that could not follow, nonzero only if declines are allowed.
+  UInt updateTimeStep(Real timeStep) {
+    UInt unhandled = 0;
+    for (auto &solver : mSolvers)
+      unhandled += solver->updateTimeStep(timeStep);
+    **mTimeStep = timeStep;
+    return unhandled;
+  }
   ///
   void setFinalTime(Real finalTime) { **mFinalTime = finalTime; }
   ///

@@ -251,5 +251,17 @@ public:
 
   /// Read-only access to the MNA state-space extractor.
   const MNAStateSpaceExtractor &getStateSpaceExtractor() const;
+
+  /// Asks every component once with the current step, which changes nothing,
+  /// and names those that cannot follow.
+  void checkTimeStepUpdate() override;
+  /// Asks every component to re-derive its discretisation
+  UInt updateTimeStep(Real timeStep) override;
+
+protected:
+  Bool mTimeStepUpdateChecked = false;
+  /// Re-stamps what a timestep change invalidates without a variable component
+  /// reporting it.
+  virtual void refreshStaticMatrixStamp() {}
 };
 } // namespace DPsim
