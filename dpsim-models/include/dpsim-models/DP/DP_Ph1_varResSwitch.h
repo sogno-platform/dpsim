@@ -33,6 +33,8 @@ class varResSwitch : public MNASimPowerComp<Complex>,
 protected:
   Real mDeltaResClosed = 0;
   Real mDeltaResOpen = 1.5;
+  /// Step for which mDeltaResOpen = 1.5 was set; it scales linearly with dt
+  static constexpr Real mDeltaResOpenRefStep = 1e-3;
   Real mPrevRes; // previous resistance value to multiply with rate of change
   // because we change the base value mClosedResistance & mOpenResistance to recompute the system Matrix
   // we need to save the initialisation values to use them as target values in the transition
@@ -56,6 +58,15 @@ public:
   void initializeFromNodesAndTerminals(Real frequency) override;
 
   // #### MNA section ####
+  /// The resistance growth per step is derived from the step, as in
+  /// setInitParameters().
+  bool mnaUpdateTimeStep(Real timeStep) override {
+    if (timeStep <= 0)
+      return false;
+
+    mDeltaResOpen = 0.5 * timeStep / mDeltaResOpenRefStep + 1;
+    return true;
+  }
   /// Initializes MNA specific variables
   void mnaCompInitialize(Real omega, Real timeStep,
                          Attribute<Matrix>::Ptr leftVector) override;

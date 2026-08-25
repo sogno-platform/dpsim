@@ -138,7 +138,7 @@ void DP::Ph1::varResSwitch::setInitParameters(Real timestep) {
   //Define variables for the transition
   mDeltaResClosed = 0;
   // mDeltaResOpen = 1.5; // assumption for 1ms step size
-  mDeltaResOpen = 0.5 * timestep / 0.001 + 1;
+  mDeltaResOpen = 0.5 * timestep / mDeltaResOpenRefStep + 1;
   mIsClosedPrev = **mIsClosed;
   mPrevRes = (**mIsClosed) ? **mClosedResistance : **mOpenResistance;
   mInitClosedRes = **mClosedResistance;
