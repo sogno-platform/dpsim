@@ -6,7 +6,8 @@
 // Checks updateTimeStep() and setEventRefinement() on DP networks: a change to
 // the step already in use is a no-op, a coarse-to-fine change matches a run held
 // fine, unconverted components are counted, a refined window recovers a
-// switching transient, Ph3 converts, and a machine keeps its rotor angle.
+// switching transient, Ph3 converts, a machine keeps its rotor angle, and a
+// component that cannot follow stops the run.
 
 #include <algorithm>
 #include <cmath>
@@ -457,6 +458,69 @@ Real switchedPeak(const Parameters &p, const String &name, Real baseStep,
   return peak;
 }
 
+/// With refinement and no allowTimeStepDecline, a component that cannot follow
+/// stops the run in initialize(), and the error names it.
+Bool declineStopsRun(const Parameters &p, const String &name,
+                     SystemTopology system, const String &expected) {
+  const String simName = "DP_VarTimeStep_" + name;
+  Logger::setLogDir("logs/" + simName);
+
+  Simulation sim(simName, Logger::Level::info);
+  sim.setSystem(system);
+  sim.setDomain(Domain::DP);
+  sim.setSolverType(Solver::Type::MNA);
+  sim.setTimeStep(p.coarseStep);
+  sim.setFinalTime(2.0 * p.coarseStep);
+  sim.setEventRefinement(p.fineStep, p.leadTime, p.followTime);
+
+  try {
+    sim.start();
+  } catch (const SystemError &e) {
+    return e.descr().find(expected) != String::npos;
+  }
+  sim.stop();
+  return false;
+}
+
+/// Ramped source to a load
+SystemTopology rampSystem(const Parameters &p) {
+  auto n1 = SimNode<Complex>::make("n1", PhaseType::Single);
+  auto ramp = DP::Ph1::VoltageSourceRamp::make("ramp", Logger::Level::off);
+  ramp->setParameters(Complex(p.sourceVoltage, 0.0), Complex(0.0, 0.0),
+                      p.frequency, 0.0, p.finalTime, 0.0);
+  auto load = DP::Ph1::Resistor::make("R_load", Logger::Level::off);
+  load->setParameters(p.loadResistance);
+
+  ramp->connect({SimNode<Complex>::GND, n1});
+  load->connect({n1, SimNode<Complex>::GND});
+
+  return SystemTopology(p.frequency, SystemNodeList{n1},
+                        SystemComponentList{ramp, load});
+}
+
+/// Source - decoupling line - load. The line delay depends on the step.
+SystemTopology decouplingSystem(const Parameters &p) {
+  auto n1 = SimNode<Complex>::make("n1", PhaseType::Single);
+  auto n2 = SimNode<Complex>::make("n2", PhaseType::Single);
+  n1->setInitialVoltage(Complex(p.sourceVoltage, 0.0));
+
+  auto vs = DP::Ph1::VoltageSource::make("vs", Logger::Level::off);
+  vs->setParameters(Complex(p.sourceVoltage, 0.0));
+  auto load = DP::Ph1::Resistor::make("R_load", Logger::Level::off);
+  load->setParameters(p.loadResistance);
+  vs->connect({SimNode<Complex>::GND, n1});
+  load->connect({n2, SimNode<Complex>::GND});
+
+  auto system = SystemTopology(p.frequency, SystemNodeList{n1, n2},
+                               SystemComponentList{vs, load});
+  auto line = Signal::DecouplingLine::make("dline", n1, n2, p.sourceResistance,
+                                           p.inductance, p.capacitance,
+                                           Logger::Level::off);
+  system.addComponent(line);
+  system.addComponents(line->getLineComponents());
+  return system;
+}
+
 } // namespace
 
 int main(int argc, char *argv[]) {
@@ -502,6 +566,10 @@ int main(int argc, char *argv[]) {
   const Bool passPh3 = ph3 == 0;
   const Real machine = machineDeviation(p);
   const Bool passMachine = machine < 1e-2;
+  const Bool rampStops = declineStopsRun(p, "RampStops", rampSystem(p), "ramp");
+  const Bool lineStops =
+      declineStopsRun(p, "DecouplingStops", decouplingSystem(p), "dline");
+  const Bool passStops = rampStops && lineStops;
 
   std::cout << std::scientific << std::setprecision(6);
   std::cout << "Same step is a no-op: " << (passSame ? "PASS" : "FAIL")
@@ -525,9 +593,14 @@ int main(int argc, char *argv[]) {
   std::cout << "Machine follows the change: " << (passMachine ? "PASS" : "FAIL")
             << " (terminal voltage deviation " << machine << ")" << std::endl;
 
+  std::cout << "Declining component stops the run: "
+            << (passStops ? "PASS" : "FAIL") << " (ramped source "
+            << (rampStops ? "stopped" : "ran") << ", decoupling line "
+            << (lineStops ? "stopped" : "ran") << ")" << std::endl;
+
   const Bool passed = passSame && passRefined && passCount && passWindow &&
-                      passPh3 && passMachine;
-  std::cout << "Variable time step: " << (passed ? "6/6" : "failed")
+                      passPh3 && passMachine && passStops;
+  std::cout << "Variable time step: " << (passed ? "7/7" : "failed")
             << std::endl;
 
   return passed ? EXIT_SUCCESS : EXIT_FAILURE;
