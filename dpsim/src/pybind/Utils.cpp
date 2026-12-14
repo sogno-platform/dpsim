@@ -50,6 +50,13 @@ std::string getAttributeList(CPS::IdentifiedObject &obj) {
       value = "[...]";
       size = std::to_string(tryMatrixComp->get().rows()) + "x" +
              std::to_string(tryMatrixComp->get().cols());
+    } else if (auto tryMatrixSparse =
+                   std::dynamic_pointer_cast<CPS::Attribute<CPS::SparseMatrix>>(
+                       attr.second.getPtr())) {
+      type = "SparseMatrixReal";
+      value = "[...]";
+      size = std::to_string(tryMatrixSparse->get().rows()) + "x" +
+             std::to_string(tryMatrixSparse->get().cols());
     } else if (auto tryString =
                    std::dynamic_pointer_cast<CPS::Attribute<CPS::String>>(
                        attr.second.getPtr())) {
@@ -100,6 +107,14 @@ void printAttribute(CPS::IdentifiedObject &obj, std::string attrName) {
     py::print("Attribute " + attrName + " on object " + obj.name() +
               " has type MatrixComplex (size " + size + ") and value:");
     py::print(py::cast(tryMatrixComp->get()));
+  } else if (auto tryMatrixSparse =
+                 std::dynamic_pointer_cast<CPS::Attribute<CPS::SparseMatrix>>(
+                     attr.getPtr())) {
+    std::string size = std::to_string(tryMatrixSparse->get().rows()) + "x" +
+                       std::to_string(tryMatrixSparse->get().cols());
+    py::print("Attribute " + attrName + " on object " + obj.name() +
+              " has type SparseMatrixReal (size " + size + ") and value:");
+    py::print(py::cast(CPS::Matrix(tryMatrixSparse->get())));
   } else if (auto tryString =
                  std::dynamic_pointer_cast<CPS::Attribute<CPS::String>>(
                      attr.getPtr())) {
