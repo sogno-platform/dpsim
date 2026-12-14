@@ -51,6 +51,16 @@ public:
     } else if (auto attrBool = std::dynamic_pointer_cast<CPS::Attribute<Bool>>(
                    attr.getPtr())) {
       mAttributes[name] = attrBool;
+    } else if (auto attrMatrixSparse =
+                   std::dynamic_pointer_cast<CPS::Attribute<CPS::SparseMatrix>>(
+                       attr.getPtr())) {
+      logAttribute(name,
+                   attrMatrixSparse->derive<Matrix>(
+                       [](std::shared_ptr<Matrix> &dense,
+                          CPS::Attribute<CPS::SparseMatrix>::Ptr sparse) {
+                         *dense = Matrix(**sparse);
+                       }),
+                   rowsMax, colsMax);
     } else if (auto attrMatrix =
                    std::dynamic_pointer_cast<CPS::Attribute<Matrix>>(
                        attr.getPtr())) {
