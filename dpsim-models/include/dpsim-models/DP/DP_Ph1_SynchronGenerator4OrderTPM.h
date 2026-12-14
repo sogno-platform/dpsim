@@ -100,6 +100,19 @@ public:
 
   // #### MNA Functions ####
   ///
+  /// Rebuilds the state space and re-anchors the rotor angle.
+  bool mnaUpdateTimeStep(Real timeStep) override {
+    if (timeStep <= 0)
+      return false;
+
+    const Real oldTimeStep = mTimeStep;
+    mTimeStep = timeStep;
+    **mThetaMech += mBase_OmMech * (oldTimeStep - timeStep);
+    calculateVBRconstants();
+    calculateResistanceMatrixConstants();
+    calculateStateSpaceMatrices();
+    return true;
+  }
   void mnaCompApplyRightSideVectorStamp(RhsVector &rightVector) override;
   ///
   void mnaCompPostStep(const Matrix &leftVector) override;
