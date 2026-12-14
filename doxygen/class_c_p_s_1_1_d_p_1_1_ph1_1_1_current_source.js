@@ -8,7 +8,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source =
     [ "mnaAddCompactRightSideVectorStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#ad2259c97a407755ec47d328ccbbfe2a6", null ],
     [ "mnaCompAddPostStepDependencies", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#ae46e2e42b4e39b970544940d30a37a54", null ],
     [ "mnaCompAddPreStepDependencies", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a72bcc0f6c96b2fb206a7013f089919e5", null ],
-    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a60b9a8ed4dcd75d45d3ec9e9aaece709", null ],
+    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a1dd54e572641f421f6f90c1453df0e51", null ],
     [ "mnaCompApplySystemMatrixStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#aab1f54e23212ab7be5aef817dea80460", null ],
     [ "mnaCompInitialize", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a236db7c1e7e62050b5dd72171fd4d3d6", null ],
     [ "mnaCompPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a537b7906718ed5758773dde7d8f8ed37", null ],

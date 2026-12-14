@@ -281,8 +281,8 @@
 <g id="Node000032" class="node">
 <title>Node32</title>
 <g id="a_Node000032"><a xlink:href="class_c_p_s_1_1_attribute.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="593.5,-875.25 465,-875.25 465,-853 593.5,-853 593.5,-875.25"/>
-<text text-anchor="middle" x="529.25" y="-861.75" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; Matrix &gt;</text>
+<polygon fill="white" stroke="#666666" points="602.12,-875.25 456.38,-875.25 456.38,-853 602.12,-853 602.12,-875.25"/>
+<text text-anchor="middle" x="529.25" y="-861.75" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; RhsVector &gt;</text>
 </a>
 </g>
 </g>
@@ -399,7 +399,7 @@
 <polygon fill="orange" stroke="orange" points="287.28,-469.05 276.81,-467.42 283.98,-475.22 287.28,-469.05"/>
 </a>
 </g>
-<text text-anchor="middle" x="373.12" y="-779.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; Matrix &gt;</text>
+<text text-anchor="middle" x="373.12" y="-779.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; RhsVector &gt;</text>
 </g>
 <!-- Node9&#45;&gt;Node37 -->
 <g id="edge60_Node000037_Node000009" class="edge">
@@ -914,7 +914,7 @@
 <polygon fill="white" stroke="#666666" points="280.88,-836.5 165.88,-836.5 165.88,-785.75 280.88,-785.75 280.88,-836.5"/>
 <text text-anchor="start" x="173.88" y="-823" font-family="Helvetica,sans-Serif" font-size="10.00">std::enable_shared</text>
 <text text-anchor="start" x="173.88" y="-808.75" font-family="Helvetica,sans-Serif" font-size="10.00">_from_this&lt; Attribute</text>
-<text text-anchor="middle" x="223.38" y="-794.5" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; Matrix &gt; &gt;</text>
+<text text-anchor="middle" x="223.38" y="-794.5" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; RhsVector &gt; &gt;</text>
 </a>
 </g>
 </g>
@@ -922,7 +922,7 @@
 <g id="edge48_Node000032_Node000033" class="edge">
 <title>Node33&#45;&gt;Node32</title>
 <g id="a_edge48_Node000032_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M292.2,-822.96C343.75,-831.95 414.16,-844.23 464.64,-853.03"/>
+<path fill="none" stroke="#63b8ff" d="M292.32,-822.97C342.85,-831.79 411.46,-843.76 461.67,-852.51"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="293.12,-819.56 282.67,-821.29 291.92,-826.46 293.12,-819.56"/>
 </a>
 </g>

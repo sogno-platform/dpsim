@@ -9,7 +9,7 @@ var class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source =
     [ "initializeFromNodesAndTerminals", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#a03fc73956c62566d44868e213ffb2d17", null ],
     [ "mnaCompAddPostStepDependencies", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#a19aece97744264a0ad96545476b13255", null ],
     [ "mnaCompAddPreStepDependencies", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#ade721b5b6ea3c9e7f1d645f3a547f45b", null ],
-    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#ac18280fbf2badb9f812bac351b628782", null ],
+    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#afe4232d849391b3de0dde2b41033f0f4", null ],
     [ "mnaCompApplySystemMatrixStamp", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#ad07a71abb7157b7f933f0ff03d7e2037", null ],
     [ "mnaCompInitialize", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#a03b1a84468299982e14118b5271853a5", null ],
     [ "mnaCompPostStep", "class_c_p_s_1_1_s_p_1_1_ph3_1_1_voltage_source.html#adf465f5d5b4bee1dcdde429f176ca9ed", null ],

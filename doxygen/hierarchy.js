@@ -3,6 +3,7 @@ var hierarchy =
     [ "DPsim::CommandLineArgs::Argument", "struct_d_psim_1_1_command_line_args_1_1_argument.html", null ],
     [ "CPS::AttributeBase", "class_c_p_s_1_1_attribute_base.html", [
       [ "CPS::Attribute< MatrixVar< Complex > >", "class_c_p_s_1_1_attribute.html", null ],
+      [ "CPS::Attribute< RhsVector >", "class_c_p_s_1_1_attribute.html", null ],
       [ "CPS::Attribute< Matrix >", "class_c_p_s_1_1_attribute.html", null ],
       [ "CPS::Attribute< Complex >", "class_c_p_s_1_1_attribute.html", null ],
       [ "CPS::Attribute< Real >", "class_c_p_s_1_1_attribute.html", null ],
@@ -90,6 +91,7 @@ var hierarchy =
     ] ],
     [ "std::enable_shared_from_this", null, [
       [ "CPS::Attribute< MatrixVar< Complex > >", "class_c_p_s_1_1_attribute.html", null ],
+      [ "CPS::Attribute< RhsVector >", "class_c_p_s_1_1_attribute.html", null ],
       [ "CPS::Attribute< Matrix >", "class_c_p_s_1_1_attribute.html", null ],
       [ "CPS::Attribute< Complex >", "class_c_p_s_1_1_attribute.html", null ],
       [ "CPS::Attribute< Real >", "class_c_p_s_1_1_attribute.html", null ],

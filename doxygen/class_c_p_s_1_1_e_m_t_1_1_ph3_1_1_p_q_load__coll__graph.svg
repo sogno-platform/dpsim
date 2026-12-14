@@ -328,8 +328,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000032" class="node">
 <title>Node32</title>
 <g id="a_Node000032"><a xlink:href="class_c_p_s_1_1_attribute.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="553,-273.5 424.5,-273.5 424.5,-251.25 553,-251.25 553,-273.5"/>
-<text text-anchor="middle" x="488.75" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; Matrix &gt;</text>
+<polygon fill="white" stroke="#666666" points="561.62,-273.5 415.88,-273.5 415.88,-251.25 561.62,-251.25 561.62,-273.5"/>
+<text text-anchor="middle" x="488.75" y="-260" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; RhsVector &gt;</text>
 </a>
 </g>
 </g>
@@ -337,7 +337,7 @@ var sectionId = 'dynsection-1';
 <g id="edge47_Node000032_Node000007" class="edge">
 <title>Node7&#45;&gt;Node32</title>
 <g id="a_edge47_Node000032_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M92.44,-353.94C110.05,-345.63 132.02,-335.58 152,-327.38 213.45,-302.14 227.53,-290.22 292.5,-276.38 335.88,-267.13 385.77,-263.68 424.26,-262.51"/>
+<path fill="none" stroke="#63b8ff" d="M92.44,-353.94C110.05,-345.63 132.02,-335.58 152,-327.38 213.45,-302.14 227.53,-290.22 292.5,-276.38 332.72,-267.81 378.54,-264.21 415.68,-262.8"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="90.98,-350.76 83.45,-358.22 93.99,-357.08 90.98,-350.76"/>
 </a>
 </g>
@@ -446,7 +446,7 @@ var sectionId = 'dynsection-1';
 <polygon fill="orange" stroke="orange" points="275.93,-331.87 266.79,-337.23 277.28,-338.74 275.93,-331.87"/>
 </a>
 </g>
-<text text-anchor="middle" x="342.75" y="-336.14" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; Matrix &gt;</text>
+<text text-anchor="middle" x="342.75" y="-336.14" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; RhsVector &gt;</text>
 </g>
 <!-- Node9&#45;&gt;Node37 -->
 <g id="edge60_Node000037_Node000009" class="edge">
@@ -938,8 +938,8 @@ var sectionId = 'dynsection-1';
 <g id="edge46_Node000002_Node000032" class="edge">
 <title>Node32&#45;&gt;Node2</title>
 <g id="a_edge46_Node000002_Node000032"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M564.92,-260.53C764,-256.27 1294.06,-249.35 1358,-294.38 1375.61,-306.78 1358.88,-326.3 1376,-339.38 1417.75,-371.27 1558.34,-366.38 1610.88,-366.38 1610.88,-366.38 1610.88,-366.38 2001.12,-366.38 2042.31,-366.38 2087.38,-353.03 2119.57,-341.03"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="564.86,-257.03 554.94,-260.74 565.01,-264.02 564.86,-257.03"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M573.35,-260.35C778.53,-256.09 1294.95,-249.97 1358,-294.38 1375.61,-306.78 1358.88,-326.3 1376,-339.38 1417.75,-371.27 1558.34,-366.38 1610.88,-366.38 1610.88,-366.38 1610.88,-366.38 2001.12,-366.38 2042.31,-366.38 2087.38,-353.03 2119.57,-341.03"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="573.48,-256.84 563.56,-260.56 573.63,-263.84 573.48,-256.84"/>
 </a>
 </g>
 <text text-anchor="middle" x="1451.12" y="-371" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> mRightVector</text>
@@ -961,7 +961,7 @@ var sectionId = 'dynsection-1';
 <polygon fill="white" stroke="#666666" points="270.75,-263.75 155.75,-263.75 155.75,-213 270.75,-213 270.75,-263.75"/>
 <text text-anchor="start" x="163.75" y="-250.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::enable_shared</text>
 <text text-anchor="start" x="163.75" y="-236" font-family="Helvetica,sans-Serif" font-size="10.00">_from_this&lt; Attribute</text>
-<text text-anchor="middle" x="213.25" y="-221.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; Matrix &gt; &gt;</text>
+<text text-anchor="middle" x="213.25" y="-221.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; RhsVector &gt; &gt;</text>
 </a>
 </g>
 </g>
@@ -969,7 +969,7 @@ var sectionId = 'dynsection-1';
 <g id="edge48_Node000032_Node000033" class="edge">
 <title>Node33&#45;&gt;Node32</title>
 <g id="a_edge48_Node000032_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M282.53,-242.65C315.87,-244.91 356.56,-247.94 393,-251.38 403.06,-252.32 413.7,-253.45 424.08,-254.6"/>
+<path fill="none" stroke="#63b8ff" d="M282.53,-242.65C315.87,-244.91 356.56,-247.94 393,-251.38 400.34,-252.07 407.99,-252.85 415.62,-253.67"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="282.78,-239.16 272.57,-241.98 282.31,-246.14 282.78,-239.16"/>
 </a>
 </g>

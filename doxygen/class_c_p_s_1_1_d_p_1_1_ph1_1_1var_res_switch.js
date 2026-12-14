@@ -6,7 +6,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch =
     [ "hasParameterChanged", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#a46dec5994166ac89fae44bbfa85bb32b", null ],
     [ "initializeFromNodesAndTerminals", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#adf280a76f9d500f9ffc0a2bca353be22", null ],
     [ "mnaCompAddPostStepDependencies", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#ad0b4e6153137030b32d1772dc3ce0333", null ],
-    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#a01312ad6a8bb65aa84971a6e7c691e4b", null ],
+    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#a7d53bca4131269640d7bba82d0f5cf92", null ],
     [ "mnaCompApplySwitchSystemMatrixStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#a83828e7cd37c6d2fa9db17993c4051b7", null ],
     [ "mnaCompApplySystemMatrixStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#a0aae007e5d2853efff4223ed5b40e3ad", null ],
     [ "mnaCompInitialize", "class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html#abc75fa4a88240bff06261b7b549f9b8b", null ],

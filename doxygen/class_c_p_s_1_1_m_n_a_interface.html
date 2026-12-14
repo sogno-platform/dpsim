@@ -134,9 +134,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3054b9f3600edea682208639cd2aacc7" id="r_a3054b9f3600edea682208639cd2aacc7"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3054b9f3600edea682208639cd2aacc7">mnaApplySystemMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix)=0</td></tr>
 <tr class="memdesc:a3054b9f3600edea682208639cd2aacc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps system matrix.  <br /></td></tr>
 <tr class="separator:a3054b9f3600edea682208639cd2aacc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3753ef48000d7fda7b940f8ea627e30d" id="r_a3753ef48000d7fda7b940f8ea627e30d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3753ef48000d7fda7b940f8ea627e30d">mnaApplyRightSideVectorStamp</a> (<a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;rightVector)=0</td></tr>
-<tr class="memdesc:a3753ef48000d7fda7b940f8ea627e30d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps right side (source) vector.  <br /></td></tr>
-<tr class="separator:a3753ef48000d7fda7b940f8ea627e30d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a225c2da158c1a072d4faef973e89065b" id="r_a225c2da158c1a072d4faef973e89065b"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a225c2da158c1a072d4faef973e89065b">mnaApplyRightSideVectorStamp</a> (<a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &amp;rightVector)=0</td></tr>
+<tr class="memdesc:a225c2da158c1a072d4faef973e89065b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps right side (source) vector.  <br /></td></tr>
+<tr class="separator:a225c2da158c1a072d4faef973e89065b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad8eddb2e8ba54f907e9b31a4b2864f2e" id="r_ad8eddb2e8ba54f907e9b31a4b2864f2e"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespace_c_p_s.html#ace0e6b9548abd863a1c8637775434218">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8eddb2e8ba54f907e9b31a4b2864f2e">mnaHasCompactRightSideVectorStamp</a> () const</td></tr>
 <tr class="separator:ad8eddb2e8ba54f907e9b31a4b2864f2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8bca306b3f5f06abcba7a173ca65c442" id="r_a8bca306b3f5f06abcba7a173ca65c442"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bca306b3f5f06abcba7a173ca65c442">mnaAddCompactRightSideVectorStamp</a> (<a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;)</td></tr>
@@ -168,16 +168,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a7ccfb0f111f5450e095132ac13b4f3dc" id="r_a7ccfb0f111f5450e095132ac13b4f3dc"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ccfb0f111f5450e095132ac13b4f3dc">mnaApplySystemMatrixStampHarm</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> freqIdx)=0</td></tr>
 <tr class="memdesc:a7ccfb0f111f5450e095132ac13b4f3dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps system matrix considering the frequency index.  <br /></td></tr>
 <tr class="separator:a7ccfb0f111f5450e095132ac13b4f3dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8d789508c9d4e94c743394354a196227" id="r_a8d789508c9d4e94c743394354a196227"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d789508c9d4e94c743394354a196227">mnaApplyRightSideVectorStampHarm</a> (<a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;sourceVector)=0</td></tr>
-<tr class="memdesc:a8d789508c9d4e94c743394354a196227"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps right side (source) vector considering the frequency index.  <br /></td></tr>
-<tr class="separator:a8d789508c9d4e94c743394354a196227"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe22aa47a6c0d3b4902384f668da28dd" id="r_afe22aa47a6c0d3b4902384f668da28dd"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe22aa47a6c0d3b4902384f668da28dd">mnaApplyRightSideVectorStampHarm</a> (<a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &amp;sourceVector)=0</td></tr>
+<tr class="memdesc:afe22aa47a6c0d3b4902384f668da28dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps right side (source) vector considering the frequency index.  <br /></td></tr>
+<tr class="separator:afe22aa47a6c0d3b4902384f668da28dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adb882f75b0d0a49bb81b7674394b8420" id="r_adb882f75b0d0a49bb81b7674394b8420"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb882f75b0d0a49bb81b7674394b8420">mnaApplyRightSideVectorStampHarm</a> (<a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;sourceVector, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> freqIdx)=0</td></tr>
 <tr class="separator:adb882f75b0d0a49bb81b7674394b8420"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a96a887a2ef3d82c277bc87d97adaa5f1" id="r_a96a887a2ef3d82c277bc87d97adaa5f1"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="class_c_p_s_1_1_task.html#ad081ca27190e0b2e1887a8d6cb612a66">Task::List</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96a887a2ef3d82c277bc87d97adaa5f1">mnaTasks</a> () const =0</td></tr>
 <tr class="memdesc:a96a887a2ef3d82c277bc87d97adaa5f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return list of MNA tasks.  <br /></td></tr>
 <tr class="separator:a96a887a2ef3d82c277bc87d97adaa5f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6e43fe74ecdc1153c0408462cddc67df" id="r_a6e43fe74ecdc1153c0408462cddc67df"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="#ae0ae005f7e53b1d5c27f508149a0da2e">::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e43fe74ecdc1153c0408462cddc67df">getRightVector</a> () const =0</td></tr>
-<tr class="separator:a6e43fe74ecdc1153c0408462cddc67df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2adb2ddf8661dc39c2787557f8aee065" id="r_a2adb2ddf8661dc39c2787557f8aee065"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &gt;<a class="el" href="#ae0ae005f7e53b1d5c27f508149a0da2e">::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2adb2ddf8661dc39c2787557f8aee065">getRightVector</a> () const =0</td></tr>
+<tr class="separator:a2adb2ddf8661dc39c2787557f8aee065"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af6cafaee7deb5f7b84ef3cf0c52c2a5a" id="r_af6cafaee7deb5f7b84ef3cf0c52c2a5a"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespace_c_p_s.html#ace0e6b9548abd863a1c8637775434218">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6cafaee7deb5f7b84ef3cf0c52c2a5a">getRightVectorStampIndices</a> (std::vector&lt; <a class="el" href="namespace_c_p_s.html#ae5e72b1a2405f04bed0cd13fc63aac57">UInt</a> &gt; &amp;indices)</td></tr>
 <tr class="memdesc:af6cafaee7deb5f7b84ef3cf0c52c2a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return row indices touched by this component's sparse RHS stamp.  <br /></td></tr>
 <tr class="separator:af6cafaee7deb5f7b84ef3cf0c52c2a5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -251,8 +251,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a6e43fe74ecdc1153c0408462cddc67df" name="a6e43fe74ecdc1153c0408462cddc67df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e43fe74ecdc1153c0408462cddc67df">&#9670;&#160;</a></span>getRightVector()</h2>
+<a id="a2adb2ddf8661dc39c2787557f8aee065" name="a2adb2ddf8661dc39c2787557f8aee065"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2adb2ddf8661dc39c2787557f8aee065">&#9670;&#160;</a></span>getRightVector()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -261,7 +261,7 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="#ae0ae005f7e53b1d5c27f508149a0da2e">::Ptr</a> CPS::MNAInterface::getRightVector </td>
+          <td class="memname">virtual <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &gt;<a class="el" href="#ae0ae005f7e53b1d5c27f508149a0da2e">::Ptr</a> CPS::MNAInterface::getRightVector </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -274,7 +274,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a24fa222b6fc7a3152af5d181f87215cf">CPS::MNASimPowerComp&lt; VarType &gt;</a>, <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a24fa222b6fc7a3152af5d181f87215cf">CPS::MNASimPowerComp&lt; Complex &gt;</a>, and <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a24fa222b6fc7a3152af5d181f87215cf">CPS::MNASimPowerComp&lt; Real &gt;</a>.</p>
+<p>Implemented in <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a6ca344f36adb2a909593729ed189ce91">CPS::MNASimPowerComp&lt; VarType &gt;</a>, <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a6ca344f36adb2a909593729ed189ce91">CPS::MNASimPowerComp&lt; Complex &gt;</a>, and <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a6ca344f36adb2a909593729ed189ce91">CPS::MNASimPowerComp&lt; Real &gt;</a>.</p>
 
 </div>
 </div>
@@ -418,8 +418,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a3753ef48000d7fda7b940f8ea627e30d" name="a3753ef48000d7fda7b940f8ea627e30d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3753ef48000d7fda7b940f8ea627e30d">&#9670;&#160;</a></span>mnaApplyRightSideVectorStamp()</h2>
+<a id="a225c2da158c1a072d4faef973e89065b" name="a225c2da158c1a072d4faef973e89065b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a225c2da158c1a072d4faef973e89065b">&#9670;&#160;</a></span>mnaApplyRightSideVectorStamp()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -430,7 +430,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">virtual void CPS::MNAInterface::mnaApplyRightSideVectorStamp </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rightVector</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rightVector</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -443,41 +443,12 @@ Public Member Functions</h2></td></tr>
 
 <p>Stamps right side (source) vector. </p>
 
-<p>Implemented in <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aea6acff554f9155290eec31a506ff047">CPS::MNASimPowerComp&lt; VarType &gt;</a>, <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aea6acff554f9155290eec31a506ff047">CPS::MNASimPowerComp&lt; Complex &gt;</a>, and <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aea6acff554f9155290eec31a506ff047">CPS::MNASimPowerComp&lt; Real &gt;</a>.</p>
-
-</div>
-</div>
-<a id="a8d789508c9d4e94c743394354a196227" name="a8d789508c9d4e94c743394354a196227"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d789508c9d4e94c743394354a196227">&#9670;&#160;</a></span>mnaApplyRightSideVectorStampHarm() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual void CPS::MNAInterface::mnaApplyRightSideVectorStampHarm </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sourceVector</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Stamps right side (source) vector considering the frequency index. </p>
-
-<p>Implemented in <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a382fe0c62f7d8d13ef8cb5a8c2f21f48">CPS::MNASimPowerComp&lt; VarType &gt;</a>, <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a382fe0c62f7d8d13ef8cb5a8c2f21f48">CPS::MNASimPowerComp&lt; Complex &gt;</a>, and <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a382fe0c62f7d8d13ef8cb5a8c2f21f48">CPS::MNASimPowerComp&lt; Real &gt;</a>.</p>
+<p>Implemented in <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#ac663b83f6336ad90c3775326bdca1eac">CPS::MNASimPowerComp&lt; VarType &gt;</a>, <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#ac663b83f6336ad90c3775326bdca1eac">CPS::MNASimPowerComp&lt; Complex &gt;</a>, and <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#ac663b83f6336ad90c3775326bdca1eac">CPS::MNASimPowerComp&lt; Real &gt;</a>.</p>
 
 </div>
 </div>
 <a id="adb882f75b0d0a49bb81b7674394b8420" name="adb882f75b0d0a49bb81b7674394b8420"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb882f75b0d0a49bb81b7674394b8420">&#9670;&#160;</a></span>mnaApplyRightSideVectorStampHarm() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adb882f75b0d0a49bb81b7674394b8420">&#9670;&#160;</a></span>mnaApplyRightSideVectorStampHarm() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -504,6 +475,35 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Implemented in <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a5e09ab5ff31e8064d3c7c092d8318876">CPS::MNASimPowerComp&lt; VarType &gt;</a>, <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a5e09ab5ff31e8064d3c7c092d8318876">CPS::MNASimPowerComp&lt; Complex &gt;</a>, and <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a5e09ab5ff31e8064d3c7c092d8318876">CPS::MNASimPowerComp&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="afe22aa47a6c0d3b4902384f668da28dd" name="afe22aa47a6c0d3b4902384f668da28dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe22aa47a6c0d3b4902384f668da28dd">&#9670;&#160;</a></span>mnaApplyRightSideVectorStampHarm() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void CPS::MNAInterface::mnaApplyRightSideVectorStampHarm </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sourceVector</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stamps right side (source) vector considering the frequency index. </p>
+
+<p>Implemented in <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aa32c4e0572d945730a8f770f069921d2">CPS::MNASimPowerComp&lt; VarType &gt;</a>, <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aa32c4e0572d945730a8f770f069921d2">CPS::MNASimPowerComp&lt; Complex &gt;</a>, and <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aa32c4e0572d945730a8f770f069921d2">CPS::MNASimPowerComp&lt; Real &gt;</a>.</p>
 
 </div>
 </div>

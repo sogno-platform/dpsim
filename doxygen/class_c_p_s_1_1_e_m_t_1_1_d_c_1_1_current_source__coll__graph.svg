@@ -328,8 +328,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000032" class="node">
 <title>Node32</title>
 <g id="a_Node000032"><a xlink:href="class_c_p_s_1_1_attribute.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="553,-629.61 424.5,-629.61 424.5,-607.36 553,-607.36 553,-629.61"/>
-<text text-anchor="middle" x="488.75" y="-616.11" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; Matrix &gt;</text>
+<polygon fill="white" stroke="#666666" points="561.62,-629.61 415.88,-629.61 415.88,-607.36 561.62,-607.36 561.62,-629.61"/>
+<text text-anchor="middle" x="488.75" y="-616.11" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; RhsVector &gt;</text>
 </a>
 </g>
 </g>
@@ -337,7 +337,7 @@ var sectionId = 'dynsection-1';
 <g id="edge47_Node000032_Node000007" class="edge">
 <title>Node7&#45;&gt;Node32</title>
 <g id="a_edge47_Node000032_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M94.96,-523.38C112.1,-530.58 132.93,-538.92 152,-545.48 214,-566.82 228.6,-575.78 292.5,-590.48 336.05,-600.51 385.94,-607.59 424.38,-612.12"/>
+<path fill="none" stroke="#63b8ff" d="M94.96,-523.38C112.1,-530.58 132.93,-538.92 152,-545.48 214,-566.82 228.6,-575.78 292.5,-590.48 332.88,-599.78 378.71,-606.54 415.81,-611.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="96.77,-520.35 86.2,-519.67 94.04,-526.79 96.77,-520.35"/>
 </a>
 </g>
@@ -428,7 +428,7 @@ var sectionId = 'dynsection-1';
 <polygon fill="orange" stroke="orange" points="257.78,-519.77 247.19,-519.57 255.34,-526.33 257.78,-519.77"/>
 </a>
 </g>
-<text text-anchor="middle" x="342.75" y="-580.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; Matrix &gt;</text>
+<text text-anchor="middle" x="342.75" y="-580.98" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; RhsVector &gt;</text>
 </g>
 <!-- Node9&#45;&gt;Node37 -->
 <g id="edge61_Node000037_Node000009" class="edge">
@@ -920,8 +920,8 @@ var sectionId = 'dynsection-1';
 <g id="edge55_Node000034_Node000032" class="edge">
 <title>Node32&#45;&gt;Node34</title>
 <g id="a_edge55_Node000034_Node000032"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M564.75,-618.48C625.78,-618.48 714.14,-618.48 791.38,-618.48 791.38,-618.48 791.38,-618.48 1435.38,-618.48 1532.2,-618.48 1643.01,-600.35 1712.07,-586.85"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="564.81,-614.98 554.81,-618.48 564.81,-621.98 564.81,-614.98"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M573.38,-618.48C633.92,-618.48 717.71,-618.48 791.38,-618.48 791.38,-618.48 791.38,-618.48 1435.38,-618.48 1532.2,-618.48 1643.01,-600.35 1712.07,-586.85"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="573.48,-614.98 563.48,-618.48 573.48,-621.98 573.48,-614.98"/>
 </a>
 </g>
 <text text-anchor="middle" x="1102.38" y="-623.23" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> mRightVector</text>
@@ -933,7 +933,7 @@ var sectionId = 'dynsection-1';
 <polygon fill="white" stroke="#666666" points="270.75,-678.86 155.75,-678.86 155.75,-628.11 270.75,-628.11 270.75,-678.86"/>
 <text text-anchor="start" x="163.75" y="-665.36" font-family="Helvetica,sans-Serif" font-size="10.00">std::enable_shared</text>
 <text text-anchor="start" x="163.75" y="-651.11" font-family="Helvetica,sans-Serif" font-size="10.00">_from_this&lt; Attribute</text>
-<text text-anchor="middle" x="213.25" y="-636.86" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; Matrix &gt; &gt;</text>
+<text text-anchor="middle" x="213.25" y="-636.86" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; RhsVector &gt; &gt;</text>
 </a>
 </g>
 </g>
@@ -941,7 +941,7 @@ var sectionId = 'dynsection-1';
 <g id="edge48_Node000032_Node000033" class="edge">
 <title>Node33&#45;&gt;Node32</title>
 <g id="a_edge48_Node000032_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M282.27,-644.78C325.8,-639.21 381.89,-632.03 424.46,-626.58"/>
+<path fill="none" stroke="#63b8ff" d="M282.32,-644.77C322.85,-639.59 374.27,-633.01 415.52,-627.73"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="281.9,-641.3 272.42,-646.04 282.78,-648.24 281.9,-641.3"/>
 </a>
 </g>

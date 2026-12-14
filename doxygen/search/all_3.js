@@ -73,7 +73,7 @@ var searchData=
   ['compact_70',['compact',['../struct_d_psim_1_1_mna_solver_direct_1_1_right_vector_stamp.html#ae2c3415f1dde2b0e5280e986e8867f2c',1,'DPsim::MnaSolverDirect::RightVectorStamp']]],
   ['companionconductance_71',['companionConductance',['../class_c_p_s_1_1_e_m_t_1_1_d_c_1_1_two_terminal_i_type_s_s_n_comp.html#a7b35f08b2d1c95ef4f4fce8c9ba71161',1,'CPS::EMT::DC::TwoTerminalITypeSSNComp']]],
   ['complex_72',['Complex',['../namespace_d_psim.html#a03403343e4d2f9595ce691ee9c566fba',1,'DPsim::Complex'],['../namespace_c_p_s.html#aaed6ab259d5cbd0d6709102c47391a7a',1,'CPS::Complex']]],
-  ['complexfromvectorelement_73',['complexFromVectorElement',['../class_c_p_s_1_1_math.html#a32bd53e58cb82f9dd16fccc7a858bf0a',1,'CPS::Math']]],
+  ['complexfromvectorelement_73',['complexFromVectorElement',['../class_c_p_s_1_1_math.html#a32bd53e58cb82f9dd16fccc7a858bf0a',1,'CPS::Math::complexFromVectorElement(const Matrix &amp;mat, Matrix::Index row, Int maxFreq=1, Int freqIdx=0)'],['../class_c_p_s_1_1_math.html#af264fe90c2d78748a92b5ce4748f494a',1,'CPS::Math::complexFromVectorElement(const RhsVector &amp;mat, Matrix::Index row, Int maxFreq=1, Int freqIdx=0)']]],
   ['complextostring_74',['complexToString',['../class_c_p_s_1_1_logger.html#aab3ba2f62077919d4d2f89fa77f31116',1,'CPS::Logger']]],
   ['component_75',['component',['../class_c_p_s_1_1_system_topology.html#a6b400a3ac9320f97a81736a26ad1610e',1,'CPS::SystemTopology']]],
   ['componentbasevoltage_76',['componentBaseVoltage',['../class_d_psim_1_1_p_f_solver.html#a8202a6ee13d4393779f0606b77a251ef',1,'DPsim::PFSolver']]],

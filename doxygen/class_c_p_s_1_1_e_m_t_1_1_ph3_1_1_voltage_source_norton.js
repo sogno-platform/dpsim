@@ -6,7 +6,7 @@ var class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton =
     [ "initializeFromNodesAndTerminals", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#ade9371a55d0c698c89c171c0cee00e25", null ],
     [ "mnaCompAddPostStepDependencies", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#af427023fc1f9864bd811e5735ac2c5d8", null ],
     [ "mnaCompAddPreStepDependencies", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#ae74a216ece35aac5b24f950e1f8c1b11", null ],
-    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#a27102286e387b3ead90d33f9a42874c3", null ],
+    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#a23709bd4998210aef3a37cafd4fc3b4b", null ],
     [ "mnaCompApplySystemMatrixStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#a8388a84c82c825e41cee1cd79010a8db", null ],
     [ "mnaCompInitialize", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#a357d23bd69811d0c02434d866f056eef", null ],
     [ "mnaCompPostStep", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_voltage_source_norton.html#af93400ad1d788a24d16c219687e1e221", null ],

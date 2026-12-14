@@ -36,7 +36,7 @@ var class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line =
     [ "mParallelCondPerUnit", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#ad2225d6eae96d3fc7dc4c48d8ec3d8d4", null ],
     [ "mReactivePowerBranch", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#a5c239ce884a5acbdf58bfb5a9f624878", null ],
     [ "mReactivePowerInjection", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#a2fc53605d1b334bdaf9cf05cbb9ba1b1", null ],
-    [ "mRightVectorStamps", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#afe2abbd63e954503ce76e2b060089a75", null ],
+    [ "mRightVectorStamps", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#a898d53e351605bde27ce3b3c01969e75", null ],
     [ "mSeriesIndPerUnit", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#a1f4efe38d58ddb5793d4b6912a9a68f0", null ],
     [ "mSeriesResPerUnit", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#a771a5cb06d7c2c983dbfda8c22a4f1f8", null ],
     [ "mSubParallelCapacitor0", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_pi_line.html#a38280d93ebdca6be7f0b4edf829cd42f", null ],

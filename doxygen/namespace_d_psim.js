@@ -77,6 +77,7 @@ var namespace_d_psim =
     [ "MatrixVar", "namespace_d_psim.html#a2b20704b5715a96db8d095eb5c86bd16", null ],
     [ "PhaseType", "namespace_d_psim.html#ad1193174a52098ed49c28b05996357c4", null ],
     [ "Real", "namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b", null ],
+    [ "RhsVector", "namespace_d_psim.html#afa1ec44af11b26c38c44d86f3dc1e30e", null ],
     [ "SparseMatrix", "namespace_d_psim.html#ab6afa34bab94cdc2ff33e09d4a1d2c9c", null ],
     [ "SparseMatrixComp", "namespace_d_psim.html#aee87530e7e3f690cb05f6fc24afe179f", null ],
     [ "String", "namespace_d_psim.html#a66e48a625a26fd3c1d2198148f9d59e9", null ],

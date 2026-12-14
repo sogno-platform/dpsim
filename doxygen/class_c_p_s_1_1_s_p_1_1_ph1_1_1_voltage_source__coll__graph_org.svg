@@ -281,8 +281,8 @@
 <g id="Node000032" class="node">
 <title>Node32</title>
 <g id="a_Node000032"><a xlink:href="class_c_p_s_1_1_attribute.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="593.5,-265.5 465,-265.5 465,-243.25 593.5,-243.25 593.5,-265.5"/>
-<text text-anchor="middle" x="529.25" y="-252" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; Matrix &gt;</text>
+<polygon fill="white" stroke="#666666" points="602.12,-265.5 456.38,-265.5 456.38,-243.25 602.12,-243.25 602.12,-265.5"/>
+<text text-anchor="middle" x="529.25" y="-252" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; RhsVector &gt;</text>
 </a>
 </g>
 </g>
@@ -290,7 +290,7 @@
 <g id="edge47_Node000032_Node000007" class="edge">
 <title>Node7&#45;&gt;Node32</title>
 <g id="a_edge47_Node000032_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M89.78,-348.52C107.7,-339.24 130.77,-327.91 152,-319.38 186.77,-305.4 275.92,-275.31 312.75,-268.38 363.23,-258.87 421.4,-255.53 464.57,-254.48"/>
+<path fill="none" stroke="#63b8ff" d="M89.78,-348.52C107.7,-339.24 130.77,-327.91 152,-319.38 186.77,-305.4 275.92,-275.31 312.75,-268.38 360.1,-259.46 414.21,-255.97 456.36,-254.7"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="88.19,-345.4 80.96,-353.14 91.45,-351.6 88.19,-345.4"/>
 </a>
 </g>
@@ -399,7 +399,7 @@
 <polygon fill="orange" stroke="orange" points="286.35,-325.81 277.04,-330.88 287.48,-332.72 286.35,-325.81"/>
 </a>
 </g>
-<text text-anchor="middle" x="373.12" y="-329.42" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; Matrix &gt;</text>
+<text text-anchor="middle" x="373.12" y="-329.42" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; RhsVector &gt;</text>
 </g>
 <!-- Node9&#45;&gt;Node38 -->
 <g id="edge62_Node000038_Node000009" class="edge">
@@ -891,8 +891,8 @@
 <g id="edge46_Node000002_Node000032" class="edge">
 <title>Node32&#45;&gt;Node2</title>
 <g id="a_edge46_Node000002_Node000032"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M605.11,-251.21C801.4,-243.57 1320.21,-227.77 1383.25,-271.38 1400.97,-283.63 1384.09,-303.36 1401.25,-316.38 1445.82,-350.18 1595.57,-343.38 1651.5,-343.38 1651.5,-343.38 1651.5,-343.38 2072.88,-343.38 2114.06,-343.38 2159.13,-330.03 2191.32,-318.03"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="605.13,-247.71 595.28,-251.6 605.41,-254.7 605.13,-247.71"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M613.73,-250.88C816.15,-243.13 1321.11,-228.4 1383.25,-271.38 1400.97,-283.63 1384.09,-303.36 1401.25,-316.38 1445.82,-350.18 1595.57,-343.38 1651.5,-343.38 1651.5,-343.38 1651.5,-343.38 2072.88,-343.38 2114.06,-343.38 2159.13,-330.03 2191.32,-318.03"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="613.66,-247.38 603.8,-251.26 613.93,-254.37 613.66,-247.38"/>
 </a>
 </g>
 <text text-anchor="middle" x="1476.38" y="-348.31" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> mRightVector</text>
@@ -914,7 +914,7 @@
 <polygon fill="white" stroke="#666666" points="280.88,-263.75 165.88,-263.75 165.88,-213 280.88,-213 280.88,-263.75"/>
 <text text-anchor="start" x="173.88" y="-250.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::enable_shared</text>
 <text text-anchor="start" x="173.88" y="-236" font-family="Helvetica,sans-Serif" font-size="10.00">_from_this&lt; Attribute</text>
-<text text-anchor="middle" x="223.38" y="-221.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; Matrix &gt; &gt;</text>
+<text text-anchor="middle" x="223.38" y="-221.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; RhsVector &gt; &gt;</text>
 </a>
 </g>
 </g>
@@ -922,7 +922,7 @@
 <g id="edge48_Node000032_Node000033" class="edge">
 <title>Node33&#45;&gt;Node32</title>
 <g id="a_edge48_Node000032_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M292.71,-238.43C333.6,-238.86 386.58,-240.1 433.5,-243.38 443.58,-244.08 454.23,-245.07 464.62,-246.18"/>
+<path fill="none" stroke="#63b8ff" d="M292.71,-238.43C333.6,-238.86 386.58,-240.1 433.5,-243.38 440.77,-243.88 448.34,-244.54 455.89,-245.28"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="292.79,-234.93 282.76,-238.34 292.73,-241.93 292.79,-234.93"/>
 </a>
 </g>

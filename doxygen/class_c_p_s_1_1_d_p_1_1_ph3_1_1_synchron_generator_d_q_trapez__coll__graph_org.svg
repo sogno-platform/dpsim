@@ -300,8 +300,8 @@
 <g id="Node000033" class="node">
 <title>Node33</title>
 <g id="a_Node000033"><a xlink:href="class_c_p_s_1_1_attribute.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="593.5,-743.88 465,-743.88 465,-721.63 593.5,-721.63 593.5,-743.88"/>
-<text text-anchor="middle" x="529.25" y="-730.38" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; Matrix &gt;</text>
+<polygon fill="white" stroke="#666666" points="602.12,-743.88 456.38,-743.88 456.38,-721.63 602.12,-721.63 602.12,-743.88"/>
+<text text-anchor="middle" x="529.25" y="-730.38" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; RhsVector &gt;</text>
 </a>
 </g>
 </g>
@@ -309,7 +309,7 @@
 <g id="edge48_Node000033_Node000008" class="edge">
 <title>Node8&#45;&gt;Node33</title>
 <g id="a_edge48_Node000033_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M61.87,-562.98C68.52,-598.34 86.91,-666.68 133,-698.75 185.08,-735 366.93,-736.68 464.78,-734.78"/>
+<path fill="none" stroke="#63b8ff" d="M61.87,-562.98C68.52,-598.34 86.91,-666.68 133,-698.75 183.59,-733.97 356.68,-736.56 456.22,-734.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="65.37,-562.72 60.24,-553.45 58.48,-563.9 65.37,-562.72"/>
 </a>
 </g>
@@ -400,7 +400,7 @@
 <polygon fill="orange" stroke="orange" points="249.3,-495.03 239.38,-491.3 244.81,-500.4 249.3,-495.03"/>
 </a>
 </g>
-<text text-anchor="middle" x="373.12" y="-655.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; Matrix &gt;</text>
+<text text-anchor="middle" x="373.12" y="-655.35" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; RhsVector &gt;</text>
 </g>
 <!-- Node10&#45;&gt;Node38 -->
 <g id="edge61_Node000038_Node000010" class="edge">
@@ -883,8 +883,8 @@
 <g id="edge47_Node000003_Node000033" class="edge">
 <title>Node33&#45;&gt;Node3</title>
 <g id="a_edge47_Node000003_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M605.12,-739.37C792.39,-754.7 1276.26,-786.4 1419.25,-718.75 1430.44,-713.46 1426.11,-702.9 1437.25,-697.5 1540.71,-647.41 1580.8,-688.75 1695.75,-688.75 1695.75,-688.75 1695.75,-688.75 2125.38,-688.75 2156.67,-688.75 2191.35,-688.75 2220.6,-688.75"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="605.52,-735.9 595.27,-738.56 604.94,-742.87 605.52,-735.9"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M613.49,-740.05C806.4,-755.6 1278.34,-785.42 1419.25,-718.75 1430.44,-713.46 1426.11,-702.9 1437.25,-697.5 1540.71,-647.41 1580.8,-688.75 1695.75,-688.75 1695.75,-688.75 1695.75,-688.75 2125.38,-688.75 2156.67,-688.75 2191.35,-688.75 2220.6,-688.75"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="614.05,-736.59 603.8,-739.26 613.48,-743.57 614.05,-736.59"/>
 </a>
 </g>
 <text text-anchor="middle" x="1512.38" y="-702.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> mRightVector</text>
@@ -906,7 +906,7 @@
 <polygon fill="white" stroke="#666666" points="280.88,-801.13 165.88,-801.13 165.88,-750.38 280.88,-750.38 280.88,-801.13"/>
 <text text-anchor="start" x="173.88" y="-787.63" font-family="Helvetica,sans-Serif" font-size="10.00">std::enable_shared</text>
 <text text-anchor="start" x="173.88" y="-773.38" font-family="Helvetica,sans-Serif" font-size="10.00">_from_this&lt; Attribute</text>
-<text text-anchor="middle" x="223.38" y="-759.13" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; Matrix &gt; &gt;</text>
+<text text-anchor="middle" x="223.38" y="-759.13" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; RhsVector &gt; &gt;</text>
 </a>
 </g>
 </g>
@@ -914,7 +914,7 @@
 <g id="edge49_Node000033_Node000034" class="edge">
 <title>Node34&#45;&gt;Node33</title>
 <g id="a_edge49_Node000033_Node000034"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M292.53,-766.11C344.05,-758.82 414.26,-748.88 464.64,-741.76"/>
+<path fill="none" stroke="#63b8ff" d="M292.53,-766.11C341.12,-759.23 406.36,-750 455.88,-742.99"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="292.08,-762.64 282.67,-767.51 293.07,-769.57 292.08,-762.64"/>
 </a>
 </g>

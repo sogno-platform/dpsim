@@ -29,6 +29,7 @@ var dpsim_models_2include_2dpsim_models_2_definitions_8h =
     [ "CPS::MatrixRow", "namespace_c_p_s.html#a98aadb044b809d0b930278d983c3312b", null ],
     [ "CPS::MatrixVar", "namespace_c_p_s.html#aac8786917470ab4cc7b3c610e2eb3ab1", null ],
     [ "CPS::Real", "namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50", null ],
+    [ "CPS::RhsVector", "namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b", null ],
     [ "CPS::SparseMatrix", "namespace_c_p_s.html#a04fce881e6257545646bf32fd9d3fe81", null ],
     [ "CPS::SparseMatrixComp", "namespace_c_p_s.html#a0b5e7be4d453e418f303612586fe3540", null ],
     [ "CPS::SparseMatrixCompRow", "namespace_c_p_s.html#a2c9ce176dd016c230425982758e2f946", null ],

@@ -281,8 +281,8 @@
 <g id="Node000032" class="node">
 <title>Node32</title>
 <g id="a_Node000032"><a xlink:href="class_c_p_s_1_1_attribute.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="593.5,-629.5 465,-629.5 465,-607.25 593.5,-607.25 593.5,-629.5"/>
-<text text-anchor="middle" x="529.25" y="-616" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; Matrix &gt;</text>
+<polygon fill="white" stroke="#666666" points="602.12,-629.5 456.38,-629.5 456.38,-607.25 602.12,-607.25 602.12,-629.5"/>
+<text text-anchor="middle" x="529.25" y="-616" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; RhsVector &gt;</text>
 </a>
 </g>
 </g>
@@ -290,7 +290,7 @@
 <g id="edge47_Node000032_Node000007" class="edge">
 <title>Node7&#45;&gt;Node32</title>
 <g id="a_edge47_Node000032_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M93.79,-523.35C111.12,-530.87 132.44,-539.65 152,-546.37 222.05,-570.46 240.13,-575.79 312.75,-590.37 363.43,-600.55 421.58,-607.85 464.7,-612.45"/>
+<path fill="none" stroke="#63b8ff" d="M93.79,-523.35C111.12,-530.87 132.44,-539.65 152,-546.37 222.05,-570.46 240.13,-575.79 312.75,-590.37 360.1,-599.88 413.97,-606.88 456.01,-611.51"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="95.51,-520.28 84.95,-519.47 92.69,-526.69 95.51,-520.28"/>
 </a>
 </g>
@@ -381,7 +381,7 @@
 <polygon fill="orange" stroke="orange" points="275.76,-519 265.17,-519.44 273.72,-525.7 275.76,-519"/>
 </a>
 </g>
-<text text-anchor="middle" x="373.12" y="-580.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; Matrix &gt;</text>
+<text text-anchor="middle" x="373.12" y="-580.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; RhsVector &gt;</text>
 </g>
 <!-- Node9&#45;&gt;Node37 -->
 <g id="edge61_Node000037_Node000009" class="edge">
@@ -873,8 +873,8 @@
 <g id="edge55_Node000034_Node000032" class="edge">
 <title>Node32&#45;&gt;Node34</title>
 <g id="a_edge55_Node000034_Node000032"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M605.25,-618.37C666.28,-618.37 754.64,-618.37 831.88,-618.37 831.88,-618.37 831.88,-618.37 1477.38,-618.37 1576.99,-618.37 1691.15,-600.01 1761.71,-586.49"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="605.31,-614.87 595.31,-618.37 605.31,-621.87 605.31,-614.87"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M613.88,-618.37C674.42,-618.37 758.21,-618.37 831.88,-618.37 831.88,-618.37 831.88,-618.37 1477.38,-618.37 1576.99,-618.37 1691.15,-600.01 1761.71,-586.49"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="613.98,-614.87 603.98,-618.37 613.98,-621.87 613.98,-614.87"/>
 </a>
 </g>
 <text text-anchor="middle" x="1144.38" y="-623.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> mRightVector</text>
@@ -886,7 +886,7 @@
 <polygon fill="white" stroke="#666666" points="280.88,-678.75 165.88,-678.75 165.88,-628 280.88,-628 280.88,-678.75"/>
 <text text-anchor="start" x="173.88" y="-665.25" font-family="Helvetica,sans-Serif" font-size="10.00">std::enable_shared</text>
 <text text-anchor="start" x="173.88" y="-651" font-family="Helvetica,sans-Serif" font-size="10.00">_from_this&lt; Attribute</text>
-<text text-anchor="middle" x="223.38" y="-636.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; Matrix &gt; &gt;</text>
+<text text-anchor="middle" x="223.38" y="-636.75" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; RhsVector &gt; &gt;</text>
 </a>
 </g>
 </g>
@@ -894,7 +894,7 @@
 <g id="edge48_Node000032_Node000033" class="edge">
 <title>Node33&#45;&gt;Node32</title>
 <g id="a_edge48_Node000032_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M292.53,-645.52C344.05,-639.59 414.26,-631.5 464.64,-625.7"/>
+<path fill="none" stroke="#63b8ff" d="M292.53,-645.52C341.12,-639.93 406.36,-632.41 455.88,-626.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="292.21,-642.04 282.68,-646.66 293.01,-648.99 292.21,-642.04"/>
 </a>
 </g>

@@ -6,7 +6,7 @@ var class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor =
     [ "enableBackShift", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#a297f4e2c93d4fba9329b2208815427f5", null ],
     [ "initializeFromNodesAndTerminals", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#a1dd955203fbc5900e0a156814f71cb9b", null ],
     [ "mnaCompAddPostStepDependencies", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#a39e3d49eb25b13f16a36774b3a73fe14", null ],
-    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#a2afef18fabfe5fe5d3266ad70aa08025", null ],
+    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#a73cd3988b832edd1ab0d0d839ba3ced3", null ],
     [ "mnaCompApplySystemMatrixStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#a811edb7dbf893783691e8ef262531273", null ],
     [ "mnaCompInitialize", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#ab0c8e751241a8a251a9fac9f2056387e", null ],
     [ "mnaCompPostStep", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_resistor.html#a2081bd47bc8541b5aa6403164771cfd4", null ],

@@ -36,7 +36,7 @@ var class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q =
     [ "mPowerctrlStates", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#af7794f1e074df3c716ea0c151c1faeac", null ],
     [ "mPref", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#ad20c1f07060d872a68317f0684d23618", null ],
     [ "mQref", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#a8b2f8134e551c391f98c51b5f5aa704e", null ],
-    [ "mRightVectorStamps", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#a0ce4d229e8ee588b61a62423a3c3b73e", null ],
+    [ "mRightVectorStamps", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#ad3e9659ac45a0f204eecb30529b0170a", null ],
     [ "mSubCapacitorF", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#a91bd0b0697f5c454beca027c61d004d3", null ],
     [ "mSubCtrledVoltageSource", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#ad04dd9ac895dd95ccb59a21e2c9fa63e", null ],
     [ "mSubInductorF", "class_c_p_s_1_1_s_p_1_1_ph1_1_1_av_voltage_source_inverter_d_q.html#a12eaf71e7f11bee00f8d70952a34f709", null ],

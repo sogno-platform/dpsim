@@ -9,7 +9,7 @@ var class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r =
     [ "hasParameterChanged", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#af3a472572feb8038843e878cd6290b36", null ],
     [ "initializeResistanceMatrix", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#a7c56d82b41a015e0cc9d27fa4d8d2f42", null ],
     [ "mnaAddCompactRightSideVectorStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#a8810e775cb0d8687975cc9a2f89bb1cc", null ],
-    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#a2acb8c6525a86cb476c51249773b40a4", null ],
+    [ "mnaCompApplyRightSideVectorStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#a5d5af663314be2a8d784d5105fa87673", null ],
     [ "mnaCompApplySystemMatrixStamp", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#ac2aa89fb49f2496739e0328bb3b1521d", null ],
     [ "mnaCompInitialize", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#ac7d96b6306de30b1ae70e7b191af060d", null ],
     [ "mnaCompPostStep", "class_c_p_s_1_1_e_m_t_1_1_ph3_1_1_reduced_order_synchron_generator_v_b_r.html#a0b918274d8a7935a53826e00329674a1", null ],

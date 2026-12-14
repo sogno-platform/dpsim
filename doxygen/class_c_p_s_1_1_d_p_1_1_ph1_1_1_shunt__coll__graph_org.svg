@@ -300,8 +300,8 @@
 <g id="Node000033" class="node">
 <title>Node33</title>
 <g id="a_Node000033"><a xlink:href="class_c_p_s_1_1_attribute.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1853.88,-624.25 1725.38,-624.25 1725.38,-602 1853.88,-602 1853.88,-624.25"/>
-<text text-anchor="middle" x="1789.62" y="-610.75" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; Matrix &gt;</text>
+<polygon fill="white" stroke="#666666" points="1862.5,-624.25 1716.75,-624.25 1716.75,-602 1862.5,-602 1862.5,-624.25"/>
+<text text-anchor="middle" x="1789.62" y="-610.75" font-family="Helvetica,sans-Serif" font-size="10.00">CPS::Attribute&lt; RhsVector &gt;</text>
 </a>
 </g>
 </g>
@@ -396,11 +396,11 @@
 <g id="edge50_Node000033_Node000010" class="edge">
 <title>Node10&#45;&gt;Node33</title>
 <g id="a_edge50_Node000033_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="orange" stroke-dasharray="5,2" d="M270.98,-568.78C284.34,-572.43 299.01,-575.93 312.75,-578.12 791.11,-654.48 916.99,-621.68 1401.25,-634.12 1468.01,-635.84 1484.79,-637.07 1551.5,-634.12 1610.44,-631.52 1677.38,-625.29 1725.07,-620.29"/>
+<path fill="none" stroke="orange" stroke-dasharray="5,2" d="M270.98,-568.78C284.34,-572.43 299.01,-575.93 312.75,-578.12 791.11,-654.48 916.99,-621.68 1401.25,-634.12 1468.01,-635.84 1484.79,-637.07 1551.5,-634.12 1606.93,-631.68 1669.43,-626.02 1716.35,-621.19"/>
 <polygon fill="orange" stroke="orange" points="272.15,-565.47 261.57,-566.11 270.24,-572.21 272.15,-565.47"/>
 </a>
 </g>
-<text text-anchor="middle" x="987.12" y="-635.82" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; Matrix &gt;</text>
+<text text-anchor="middle" x="987.12" y="-635.82" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> &lt; RhsVector &gt;</text>
 </g>
 <!-- Node10&#45;&gt;Node40 -->
 <g id="edge67_Node000040_Node000010" class="edge">
@@ -901,8 +901,8 @@
 <g id="edge47_Node000003_Node000033" class="edge">
 <title>Node33&#45;&gt;Node3</title>
 <g id="a_edge47_Node000003_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1865.35,-618.78C1931.32,-621.21 2029.12,-618.5 2108.75,-590.12 2154.95,-573.66 2159.37,-555.04 2203.25,-533.12 2210.47,-529.52 2218.26,-526.01 2225.95,-522.75"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="1865.88,-615.3 1855.74,-618.37 1865.59,-622.29 1865.88,-615.3"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1874.11,-619.06C1939.77,-620.93 2032.57,-617.27 2108.75,-590.12 2154.95,-573.66 2159.37,-555.04 2203.25,-533.12 2210.47,-529.52 2218.26,-526.01 2225.95,-522.75"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="1874.62,-615.58 1864.5,-618.74 1874.38,-622.58 1874.62,-615.58"/>
 </a>
 </g>
 <text text-anchor="middle" x="2040.75" y="-621.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> mRightVector</text>
@@ -934,7 +934,7 @@
 <polygon fill="white" stroke="#666666" points="1533.88,-625.5 1418.88,-625.5 1418.88,-574.75 1533.88,-574.75 1533.88,-625.5"/>
 <text text-anchor="start" x="1426.88" y="-612" font-family="Helvetica,sans-Serif" font-size="10.00">std::enable_shared</text>
 <text text-anchor="start" x="1426.88" y="-597.75" font-family="Helvetica,sans-Serif" font-size="10.00">_from_this&lt; Attribute</text>
-<text text-anchor="middle" x="1476.38" y="-583.5" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; Matrix &gt; &gt;</text>
+<text text-anchor="middle" x="1476.38" y="-583.5" font-family="Helvetica,sans-Serif" font-size="10.00">&lt; RhsVector &gt; &gt;</text>
 </a>
 </g>
 </g>
@@ -942,7 +942,7 @@
 <g id="edge49_Node000033_Node000034" class="edge">
 <title>Node34&#45;&gt;Node33</title>
 <g id="a_edge49_Node000033_Node000034"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1545.52,-602.97C1598.97,-605.2 1672.81,-608.29 1725.05,-610.47"/>
+<path fill="none" stroke="#63b8ff" d="M1545.57,-602.97C1596.12,-605.08 1664.9,-607.96 1716.39,-610.11"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1545.75,-599.48 1535.61,-602.56 1545.46,-606.47 1545.75,-599.48"/>
 </a>
 </g>
