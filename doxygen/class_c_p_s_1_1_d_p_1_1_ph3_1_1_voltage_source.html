@@ -141,6 +141,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a52452cc289f106c45adc94c00215aaf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7fe9094f1ca399004a5fffc2300281e" id="r_af7fe9094f1ca399004a5fffc2300281e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7fe9094f1ca399004a5fffc2300281e">setSourceValue</a> (<a class="el" href="namespace_c_p_s.html#aaed6ab259d5cbd0d6709102c47391a7a">Complex</a> voltage)</td></tr>
 <tr class="separator:af7fe9094f1ca399004a5fffc2300281e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bdf5e8e2fa73df3a1daf46ed6dbb98c" id="r_a6bdf5e8e2fa73df3a1daf46ed6dbb98c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bdf5e8e2fa73df3a1daf46ed6dbb98c">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="memdesc:a6bdf5e8e2fa73df3a1daf46ed6dbb98c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nothing here depends on the timestep.  <br /></td></tr>
+<tr class="separator:a6bdf5e8e2fa73df3a1daf46ed6dbb98c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad6414d69f74fe99d643088699524342d" id="r_ad6414d69f74fe99d643088699524342d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6414d69f74fe99d643088699524342d">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> leftVector) override</td></tr>
 <tr class="separator:ad6414d69f74fe99d643088699524342d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0ea8c8dc602a206a8c94790d3b5d5e85" id="r_a0ea8c8dc602a206a8c94790d3b5d5e85"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ea8c8dc602a206a8c94790d3b5d5e85">mnaCompApplySystemMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix) override</td></tr>
@@ -1117,7 +1120,38 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#ad8eddb2e8ba54f907e9b31a4b2864f2e">CPS::MNAInterface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph3___voltage_source_8h_source.html#l00068">68</a> of file <a class="el" href="_d_p___ph3___voltage_source_8h_source.html">DP_Ph3_VoltageSource.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___voltage_source_8h_source.html#l00070">70</a> of file <a class="el" href="_d_p___ph3___voltage_source_8h_source.html">DP_Ph3_VoltageSource.h</a>.</p>
+
+</div>
+</div>
+<a id="a6bdf5e8e2fa73df3a1daf46ed6dbb98c" name="a6bdf5e8e2fa73df3a1daf46ed6dbb98c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bdf5e8e2fa73df3a1daf46ed6dbb98c">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph3::VoltageSource::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Nothing here depends on the timestep. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___voltage_source_8h_source.html#l00063">63</a> of file <a class="el" href="_d_p___ph3___voltage_source_8h_source.html">DP_Ph3_VoltageSource.h</a>.</p>
 
 </div>
 </div>

@@ -19,6 +19,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_profile_voltage_source =
     [ "mnaCompPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_profile_voltage_source.html#aedb8428b0fbac3341c6a611ace74a608", null ],
     [ "mnaCompPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_profile_voltage_source.html#aabcc5af601e5bc06ed5b95b722eabc60", null ],
     [ "mnaCompUpdateCurrent", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_profile_voltage_source.html#a9645910b4d35906ad83c9bbe0139787e", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_profile_voltage_source.html#a0b4f9562346bbd1de049e98d5b661810", null ],
     [ "setSourceFile", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_profile_voltage_source.html#a7d6136e98c200f36f7da5d4f87d2557f", null ],
     [ "mVoltage", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_profile_voltage_source.html#a91908e26063ee475bc35d355da4a0fd7", null ]
 ];

@@ -18,6 +18,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c =
     [ "mnaParentInitialize", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c.html#a6a0cf6e3f17b210c2b293bedb46ced74", null ],
     [ "mnaParentPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c.html#a0ef51dd0548846abb27713cbd0032c76", null ],
     [ "mnaParentPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c.html#adeabc82b3d6f869353012abbb35d3b68", null ],
+    [ "mnaParentUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c.html#a644729f0f035608f2c5152843e6cc2aa", null ],
     [ "setSwitchState", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c.html#ab26e974c4c59fc1989a164249ca7d49a", null ],
     [ "updateDirectCompanions", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c.html#a5d510beda8910712f3b4c01ffb5e2e0e", null ],
     [ "updateSusceptance", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_s_v_c.html#a05ba0779a20346ae86db722b1e773d22", null ],

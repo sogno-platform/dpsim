@@ -16,6 +16,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line =
     [ "mnaParentInitialize", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line.html#a93f60c0e0ab5836aa5973b1f38474521", null ],
     [ "mnaParentPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line.html#a96d0bace52fa4fee32b2d13da25e24ee", null ],
     [ "mnaParentPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line.html#a071c8b9b8f2a869a8c80d3027a2cca8b", null ],
+    [ "mnaParentUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line.html#a64bc6e09b534e9d266100b5379806ec3", null ],
     [ "mnaTearApplyMatrixStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line.html#a37b7565353534a04a34b241ba2fa86f3", null ],
     [ "mnaTearApplyVoltageStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line.html#a8c94d2388da6f72ce79502d16cb32bb4", null ],
     [ "mnaTearGroundComponents", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_pi_line.html#a77c607c1ce3859acc52a44e7c828e68f", null ],

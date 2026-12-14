@@ -140,8 +140,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a90624a92f3e485e0ddeb38d68394d269" id="r_a90624a92f3e485e0ddeb38d68394d269"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90624a92f3e485e0ddeb38d68394d269">initializeFromNodesAndTerminals</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> frequency)</td></tr>
 <tr class="memdesc:a90624a92f3e485e0ddeb38d68394d269"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes states from power flow data.  <br /></td></tr>
 <tr class="separator:a90624a92f3e485e0ddeb38d68394d269"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf07b23e435fe7d68ed9b56c036b8d4d" id="r_aaf07b23e435fe7d68ed9b56c036b8d4d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf07b23e435fe7d68ed9b56c036b8d4d">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="separator:aaf07b23e435fe7d68ed9b56c036b8d4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a35423205aacdd1437c7055dd483202be" id="r_a35423205aacdd1437c7055dd483202be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35423205aacdd1437c7055dd483202be">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aab0bf0401a097ee2b253a9a6fc328101">::Ptr</a> leftVector)</td></tr>
-<tr class="memdesc:a35423205aacdd1437c7055dd483202be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes MNA specific variables.  <br /></td></tr>
 <tr class="separator:a35423205aacdd1437c7055dd483202be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6d56d8ad23b7014e88ea864769da0b35" id="r_a6d56d8ad23b7014e88ea864769da0b35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d56d8ad23b7014e88ea864769da0b35">mnaCompApplySystemMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix)</td></tr>
 <tr class="memdesc:a6d56d8ad23b7014e88ea864769da0b35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps system matrix.  <br /></td></tr>
@@ -884,8 +885,6 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initializes MNA specific variables. </p>
-
 <p class="definition">Definition at line <a class="el" href="_d_p___ph1___res_ind_series_8cpp_source.html#l00088">88</a> of file <a class="el" href="_d_p___ph1___res_ind_series_8cpp_source.html">DP_Ph1_ResIndSeries.cpp</a>.</p>
 
 </div>
@@ -1008,6 +1007,36 @@ Additional Inherited Members</h2></td></tr>
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a3e08c6d99dbfc258bf62d81a53e12776">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph1___res_ind_series_8cpp_source.html#l00278">278</a> of file <a class="el" href="_d_p___ph1___res_ind_series_8cpp_source.html">DP_Ph1_ResIndSeries.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aaf07b23e435fe7d68ed9b56c036b8d4d" name="aaf07b23e435fe7d68ed9b56c036b8d4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf07b23e435fe7d68ed9b56c036b8d4d">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph1::ResIndSeries::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Initializes MNA specific variables initVars() rebuilds the factors and the history term, and overwrites mIntfCurrent, which is kept here. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___res_ind_series_8h_source.html#l00055">55</a> of file <a class="el" href="_d_p___ph1___res_ind_series_8h_source.html">DP_Ph1_ResIndSeries.h</a>.</p>
 
 </div>
 </div>

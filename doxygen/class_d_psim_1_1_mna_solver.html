@@ -144,6 +144,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae50040e3cddc92384ae8a54e0cc19478" id="r_ae50040e3cddc92384ae8a54e0cc19478"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="class_d_psim_1_1_m_n_a_state_space_extractor.html">MNAStateSpaceExtractor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae50040e3cddc92384ae8a54e0cc19478">getStateSpaceExtractor</a> () const</td></tr>
 <tr class="memdesc:ae50040e3cddc92384ae8a54e0cc19478"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read-only access to the MNA state-space extractor.  <br /></td></tr>
 <tr class="separator:ae50040e3cddc92384ae8a54e0cc19478"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0c0cd96182853a699e26bfa0049a0b0" id="r_ad0c0cd96182853a699e26bfa0049a0b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0c0cd96182853a699e26bfa0049a0b0">checkTimeStepUpdate</a> () override</td></tr>
+<tr class="separator:ad0c0cd96182853a699e26bfa0049a0b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad89e0b99e7ea1d100b69dcc301b7bce9" id="r_ad89e0b99e7ea1d100b69dcc301b7bce9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aca275dbce4c75f8e270755c373b13d5d">UInt</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad89e0b99e7ea1d100b69dcc301b7bce9">updateTimeStep</a> (<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> timeStep) override</td></tr>
+<tr class="memdesc:ad89e0b99e7ea1d100b69dcc301b7bce9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asks every component to re-derive its discretisation.  <br /></td></tr>
+<tr class="separator:ad89e0b99e7ea1d100b69dcc301b7bce9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_class_d_psim_1_1_solver"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_class_d_psim_1_1_solver')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="class_d_psim_1_1_solver.html">DPsim::Solver</a></td></tr>
 <tr class="memitem:a43f3a5b98bf07a364645fa5f8193a5e7 inherit pub_methods_class_d_psim_1_1_solver" id="r_a43f3a5b98bf07a364645fa5f8193a5e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a43f3a5b98bf07a364645fa5f8193a5e7">Solver</a> (<a class="el" href="namespace_d_psim.html#a66e48a625a26fd3c1d2198148f9d59e9">String</a> name, <a class="el" href="class_c_p_s_1_1_logger.html#a021e964d1ab0d217a05b95736d2ea804">CPS::Logger::Level</a> logLevel)</td></tr>
 <tr class="separator:a43f3a5b98bf07a364645fa5f8193a5e7 inherit pub_methods_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -151,6 +156,12 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ae4f0e215033efa8e18e567c148488836 inherit pub_methods_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6ec0c84fef733b967c37fad1835e2b6f inherit pub_methods_class_d_psim_1_1_solver" id="r_a6ec0c84fef733b967c37fad1835e2b6f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a6ec0c84fef733b967c37fad1835e2b6f">setTimeStep</a> (<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> timeStep)</td></tr>
 <tr class="separator:a6ec0c84fef733b967c37fad1835e2b6f inherit pub_methods_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86f44deb831b9bf6741fee71f31a1172 inherit pub_methods_class_d_psim_1_1_solver" id="r_a86f44deb831b9bf6741fee71f31a1172"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a86f44deb831b9bf6741fee71f31a1172">doVariableTimeStep</a> (<a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> value)</td></tr>
+<tr class="memdesc:a86f44deb831b9bf6741fee71f31a1172 inherit pub_methods_class_d_psim_1_1_solver"><td class="mdescLeft">&#160;</td><td class="mdescRight">Announces timestep changes during the run, set before <a class="el" href="class_d_psim_1_1_solver.html#a8e851429fec0ddfaf3b20be40ab4cad3">initialize()</a>  <br /></td></tr>
+<tr class="separator:a86f44deb831b9bf6741fee71f31a1172 inherit pub_methods_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18bd003671eb79291c2767bf0bf63b1f inherit pub_methods_class_d_psim_1_1_solver" id="r_a18bd003671eb79291c2767bf0bf63b1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a18bd003671eb79291c2767bf0bf63b1f">allowTimeStepDecline</a> (<a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> value)</td></tr>
+<tr class="memdesc:a18bd003671eb79291c2767bf0bf63b1f inherit pub_methods_class_d_psim_1_1_solver"><td class="mdescLeft">&#160;</td><td class="mdescRight">Warn instead of throwing when a component cannot follow a timestep change.  <br /></td></tr>
+<tr class="separator:a18bd003671eb79291c2767bf0bf63b1f inherit pub_methods_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9680fc1be173642556299eb91e300002 inherit pub_methods_class_d_psim_1_1_solver" id="r_a9680fc1be173642556299eb91e300002"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a9680fc1be173642556299eb91e300002">doFrequencyParallelization</a> (<a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> freqParallel)</td></tr>
 <tr class="separator:a9680fc1be173642556299eb91e300002 inherit pub_methods_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af333a4dee89c17bbf902ef0fb2d68d52 inherit pub_methods_class_d_psim_1_1_solver" id="r_af333a4dee89c17bbf902ef0fb2d68d52"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#af333a4dee89c17bbf902ef0fb2d68d52">setSystemMatrixRecomputationMode</a> (<a class="el" href="class_d_psim_1_1_solver.html#ada054cfffa83077943a93e71e1fb8792">SystemMatrixRecomputationMode</a> mode)</td></tr>
@@ -303,6 +314,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="memitem:a5e1ed4449c74fcbfe4f68e8576aee3d4" id="r_a5e1ed4449c74fcbfe4f68e8576aee3d4"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e1ed4449c74fcbfe4f68e8576aee3d4">log</a> (<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> time, <a class="el" href="namespace_d_psim.html#a6a29611b9912f8abc0545523b3f84f8c">Int</a> timeStepCount) override</td></tr>
 <tr class="memdesc:a5e1ed4449c74fcbfe4f68e8576aee3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs left and right vector.  <br /></td></tr>
 <tr class="separator:a5e1ed4449c74fcbfe4f68e8576aee3d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac90e00fa64b9586a682853885a004cc3" id="r_ac90e00fa64b9586a682853885a004cc3"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac90e00fa64b9586a682853885a004cc3">refreshStaticMatrixStamp</a> ()</td></tr>
+<tr class="separator:ac90e00fa64b9586a682853885a004cc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9a7432effa3574e0fcd91b20a6d65a6" id="r_ae9a7432effa3574e0fcd91b20a6d65a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9a7432effa3574e0fcd91b20a6d65a6">initializeComponents</a> ()</td></tr>
 <tr class="separator:ae9a7432effa3574e0fcd91b20a6d65a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5f513a4a7805668edc0188c24371c0af" id="r_a5f513a4a7805668edc0188c24371c0af"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f513a4a7805668edc0188c24371c0af">initializeComponents</a> ()</td></tr>
@@ -424,6 +437,8 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a58a36755864ab1e61acfe3b9f983bc83" id="r_a58a36755864ab1e61acfe3b9f983bc83"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_d_psim_1_1_m_n_a_state_space_extractor.html#a62deee047d569150dba037bcb5fc6f2e">MNAStateSpaceExtractor::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58a36755864ab1e61acfe3b9f983bc83">mStateSpaceExtractor</a></td></tr>
 <tr class="memdesc:a58a36755864ab1e61acfe3b9f983bc83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extractor for the MNA-coupled state-space model.  <br /></td></tr>
 <tr class="separator:a58a36755864ab1e61acfe3b9f983bc83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add17cde43bd501c9fb5870911af98e9d" id="r_add17cde43bd501c9fb5870911af98e9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add17cde43bd501c9fb5870911af98e9d">mTimeStepUpdateChecked</a> = false</td></tr>
+<tr class="separator:add17cde43bd501c9fb5870911af98e9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_attribs_class_d_psim_1_1_solver"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_attribs_class_d_psim_1_1_solver')"><img src="closed.png" alt="-"/>&#160;Protected Attributes inherited from <a class="el" href="class_d_psim_1_1_solver.html">DPsim::Solver</a></td></tr>
 <tr class="memitem:a0be0551d1bafd32da01b1edf46006a22 inherit pro_attribs_class_d_psim_1_1_solver" id="r_a0be0551d1bafd32da01b1edf46006a22"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#a66e48a625a26fd3c1d2198148f9d59e9">String</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a0be0551d1bafd32da01b1edf46006a22">mName</a></td></tr>
 <tr class="memdesc:a0be0551d1bafd32da01b1edf46006a22 inherit pro_attribs_class_d_psim_1_1_solver"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name for logging.  <br /></td></tr>
@@ -466,6 +481,12 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:ab67edf5e26448635f38b58ffb4cd2a41 inherit pro_attribs_class_d_psim_1_1_solver" id="r_ab67edf5e26448635f38b58ffb4cd2a41"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#ab67edf5e26448635f38b58ffb4cd2a41">mZeroSkipping</a> = true</td></tr>
 <tr class="memdesc:ab67edf5e26448635f38b58ffb4cd2a41 inherit pro_attribs_class_d_psim_1_1_solver"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skip exact zero contributions during matrix assembly (enabled by default).  <br /></td></tr>
 <tr class="separator:ab67edf5e26448635f38b58ffb4cd2a41 inherit pro_attribs_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ef0a11fce40d931b7ed6d0f72d35e38 inherit pro_attribs_class_d_psim_1_1_solver" id="r_a5ef0a11fce40d931b7ed6d0f72d35e38"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a5ef0a11fce40d931b7ed6d0f72d35e38">mVariableTimeStep</a> = false</td></tr>
+<tr class="memdesc:a5ef0a11fce40d931b7ed6d0f72d35e38 inherit pro_attribs_class_d_psim_1_1_solver"><td class="mdescLeft">&#160;</td><td class="mdescRight">The timestep may change during the run.  <br /></td></tr>
+<tr class="separator:a5ef0a11fce40d931b7ed6d0f72d35e38 inherit pro_attribs_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abda9bf4ad3648bba5c8de09f4b1986b4 inherit pro_attribs_class_d_psim_1_1_solver" id="r_abda9bf4ad3648bba5c8de09f4b1986b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#abda9bf4ad3648bba5c8de09f4b1986b4">mAllowTimeStepDecline</a> = false</td></tr>
+<tr class="memdesc:abda9bf4ad3648bba5c8de09f4b1986b4 inherit pro_attribs_class_d_psim_1_1_solver"><td class="mdescLeft">&#160;</td><td class="mdescRight">Warn instead of throwing when a component cannot follow a timestep change.  <br /></td></tr>
+<tr class="separator:abda9bf4ad3648bba5c8de09f4b1986b4 inherit pro_attribs_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2978a74153340b65c3f3efd0a0617dda inherit pro_attribs_class_d_psim_1_1_solver" id="r_a2978a74153340b65c3f3efd0a0617dda"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_d_psim_1_1_solver.html#abf97ba7da8f4320061ac8101ef45cf2f">Behaviour</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_d_psim_1_1_solver.html#a2978a74153340b65c3f3efd0a0617dda">mBehaviour</a> = <a class="el" href="class_d_psim_1_1_solver.html#abf97ba7da8f4320061ac8101ef45cf2fa0280f4fd824860a5c40d033b0395522d">Solver::Behaviour::Simulation</a></td></tr>
 <tr class="memdesc:a2978a74153340b65c3f3efd0a0617dda inherit pro_attribs_class_d_psim_1_1_solver"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_d_psim_1_1_solver.html" title="Base class for more specific solvers such as MNA, ODE or IDA.">Solver</a> behaviour initialization or simulation.  <br /></td></tr>
 <tr class="separator:a2978a74153340b65c3f3efd0a0617dda inherit pro_attribs_class_d_psim_1_1_solver"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -671,7 +692,39 @@ template&lt;typename VarType&gt; </div>
 
 <p>Assign simulation node index according to index in the vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00581">581</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00654">654</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad0c0cd96182853a699e26bfa0049a0b0" name="ad0c0cd96182853a699e26bfa0049a0b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0c0cd96182853a699e26bfa0049a0b0">&#9670;&#160;</a></span>checkTimeStepUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename VarType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_d_psim_1_1_mna_solver.html">DPsim::MnaSolver</a>&lt; VarType &gt;::checkTimeStepUpdate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Asks every component once with the current step, which changes nothing, and names those that cannot follow. </p>
+
+<p>Reimplemented from <a class="el" href="class_d_psim_1_1_solver.html#afa3093e4d1866a094a51ded7065d48d3">DPsim::Solver</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00081">81</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -701,7 +754,7 @@ template&lt;typename VarType&gt; </div>
 </div><div class="memdoc">
 <p>Collects virtual nodes inside components. The MNA algorithm handles these nodes in the same way as network nodes. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00647">647</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00720">720</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -788,7 +841,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00625">625</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00698">698</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -815,7 +868,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00630">630</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00703">703</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1016,7 +1069,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Read-only access to the MNA state-space extractor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00083">83</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00149">149</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1051,7 +1104,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Reimplemented in <a class="el" href="class_d_psim_1_1_mna_solver_plugin.html#a0e287458a058ca0a34b2feac28535ca0">DPsim::MnaSolverPlugin&lt; VarType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00823">823</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00896">896</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1082,7 +1135,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Checks whether the status of variable MNA elements have changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00446">446</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00512">512</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1113,7 +1166,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Identify Nodes and SimPowerComps and SimSignalComps. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00525">525</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00598">598</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1149,7 +1202,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Reimplemented in <a class="el" href="class_d_psim_1_1_mna_solver_plugin.html#afdb444e4c698ecac4fa68059cbf7624c">DPsim::MnaSolverPlugin&lt; VarType &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00091">91</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00157">157</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1205,7 +1258,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00216">216</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00282">282</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1232,7 +1285,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00252">252</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00318">318</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1263,7 +1316,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Initialization of state-space extraction. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00414">414</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00480">480</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1294,7 +1347,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Initialization of system matrices and source vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00310">310</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00376">376</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1325,7 +1378,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Initialization of system matrices and source vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00332">332</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00398">398</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1356,7 +1409,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Initialization of system matrices and source vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00352">352</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00418">418</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1387,7 +1440,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Initialization of system matrices and source vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00385">385</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00451">451</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1453,7 +1506,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Reimplemented from <a class="el" href="class_d_psim_1_1_solver.html#ab809bab8e470b23d3fbedb056197eeb6">DPsim::Solver</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00869">869</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00942">942</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1488,6 +1541,38 @@ template&lt;typename VarType&gt; </div>
 
 </div>
 </div>
+<a id="ac90e00fa64b9586a682853885a004cc3" name="ac90e00fa64b9586a682853885a004cc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac90e00fa64b9586a682853885a004cc3">&#9670;&#160;</a></span>refreshStaticMatrixStamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename VarType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="class_d_psim_1_1_mna_solver.html">DPsim::MnaSolver</a>&lt; VarType &gt;::refreshStaticMatrixStamp </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Re-stamps what a timestep change invalidates without a variable component reporting it. </p>
+
+<p>Reimplemented in <a class="el" href="class_d_psim_1_1_mna_solver_direct.html#a79a841b806646a4f119f014e4da7d734">DPsim::MnaSolverDirect&lt; VarType &gt;</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8h_source.html#l00265">265</a> of file <a class="el" href="_m_n_a_solver_8h_source.html">MNASolver.h</a>.</p>
+
+</div>
+</div>
 <a id="a077d48c70718b3f3a69ae58a2646aa90" name="a077d48c70718b3f3a69ae58a2646aa90"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a077d48c70718b3f3a69ae58a2646aa90">&#9670;&#160;</a></span>resolveSystemMatrixRecomputationMode()</h2>
 
@@ -1515,7 +1600,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Resolve the requested system-matrix recomputation mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00467">467</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00533">533</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1745,7 +1830,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00719">719</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00792">792</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -1924,7 +2009,40 @@ template&lt;typename VarType&gt; </div>
 
 <p>Collects the status of switches to select correct system matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00460">460</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00526">526</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad89e0b99e7ea1d100b69dcc301b7bce9" name="ad89e0b99e7ea1d100b69dcc301b7bce9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad89e0b99e7ea1d100b69dcc301b7bce9">&#9670;&#160;</a></span>updateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename VarType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#aca275dbce4c75f8e270755c373b13d5d">UInt</a> <a class="el" href="class_d_psim_1_1_mna_solver.html">DPsim::MnaSolver</a>&lt; VarType &gt;::updateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Asks every component to re-derive its discretisation. </p>
+
+<p>Reimplemented from <a class="el" href="class_d_psim_1_1_solver.html#a186809ea38c80ac5de427638618ea819">DPsim::Solver</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8cpp_source.html#l00126">126</a> of file <a class="el" href="_m_n_a_solver_8cpp_source.html">MNASolver.cpp</a>.</p>
 
 </div>
 </div>
@@ -2991,6 +3109,32 @@ template&lt;typename VarType&gt; </div>
 <p>System topology. </p>
 
 <p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8h_source.html#l00065">65</a> of file <a class="el" href="_m_n_a_solver_8h_source.html">MNASolver.h</a>.</p>
+
+</div>
+</div>
+<a id="add17cde43bd501c9fb5870911af98e9d" name="add17cde43bd501c9fb5870911af98e9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add17cde43bd501c9fb5870911af98e9d">&#9670;&#160;</a></span>mTimeStepUpdateChecked</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename VarType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> <a class="el" href="class_d_psim_1_1_mna_solver.html">DPsim::MnaSolver</a>&lt; VarType &gt;::mTimeStepUpdateChecked = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_m_n_a_solver_8h_source.html#l00262">262</a> of file <a class="el" href="_m_n_a_solver_8h_source.html">MNASolver.h</a>.</p>
 
 </div>
 </div>

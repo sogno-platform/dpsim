@@ -14,6 +14,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt =
     [ "mnaParentInitialize", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt.html#adbfc35eb14bce7eb0a8f6582a759be1f", null ],
     [ "mnaParentPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt.html#add6f346d0c3276101eb942dc0abbd1f7", null ],
     [ "mnaParentPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt.html#a2e5086751ba5927272911566bb538fe5", null ],
+    [ "mnaParentUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt.html#a6956c1efb2c4d6339b0d7c6bc0fbc7db", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt.html#a8956424bc714130f9ffe699888efb8c4", null ],
     [ "mConductance", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt.html#a1716b8bce8fa749ff4e798edd4fad1b6", null ],
     [ "mSubCapacitor", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_shunt.html#ab29747e28279d04ac80e7b272fd78d75", null ],

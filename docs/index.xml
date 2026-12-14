@@ -333,6 +333,9 @@ practice, since the enumeration grows as two to the power of that number.&lt;/p>
 &lt;p>&lt;code>solveWithSystemMatrixRecomputation&lt;/code> is the other path. It asks &lt;code>hasVariableComponentChanged&lt;/code> each
 step and rebuilds and refactorises only when something reports a change, which is the expensive but
 general case used by variable components such as the SSN models.&lt;/p>
+&lt;p>Both paths hold the time step fixed. Changing it during a run is covered under
+&lt;a href="https://sogno.energy/dpsim/docs/developer-guide/solvers/variable-time-step/">variable time step&lt;/a>, which needs the recomputation path,
+since the precomputed factorisations carry the step they were built with.&lt;/p>
 &lt;h2 id="iterative-components">Iterative components&lt;/h2>
 &lt;p>After the solve, the solver checks whether any synchronous generator reports &lt;code>requiresIteration&lt;/code>.
 If so it repeats the solve step until none does, which is how the predictor-corrector and two-stage
@@ -1087,7 +1090,139 @@ $$
 $$
 \tau_m(k) = x_{g3}(k) + \frac{T_4}{T_5} \left(x_{g2}(k) + \frac{T_3}{T_c} x_{g1}(k)\right).
 $$
-Since all variables at $t=k-\Delta t$ are known, $\tau_m(k)$ is computed in the &lt;code>preStep&lt;/code> of the generator and used to approximate the mechanical equations at time $k+\Delta t$.&lt;/p></description></item><item><title>Docs: Adding Dynamics</title><link>https://sogno.energy/dpsim/docs/tutorials/python/adding-dynamics/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/tutorials/python/adding-dynamics/</guid><description>
+Since all variables at $t=k-\Delta t$ are known, $\tau_m(k)$ is computed in the &lt;code>preStep&lt;/code> of the generator and used to approximate the mechanical equations at time $k+\Delta t$.&lt;/p></description></item><item><title>Docs: Variable Time Step in MNA</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/variable-time-step/</link><pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/variable-time-step/</guid><description>
+&lt;!--
+SPDX-FileCopyrightText: 2026 FGH e.V.
+SPDX-License-Identifier: MPL-2.0
+-->
+&lt;p>An extension of the &lt;a href="https://sogno.energy/dpsim/docs/developer-guide/solvers/mna-solver/">MNA solver&lt;/a> rather than a solver of its own:
+assembly, stepping and the linear backends are unchanged, and a run that never changes its step
+never enters this path.&lt;/p>
+&lt;p>&lt;code>setTimeStep()&lt;/code> is an initialisation setting. Components derive their companion models from the step
+in &lt;code>mnaCompInitialize()&lt;/code> and keep the result, so writing the step later changes only how far the
+simulation advances per step and leaves every discretisation behind.&lt;/p>
+&lt;p>&lt;code>Simulation::updateTimeStep(Real)&lt;/code> changes it properly, between steps. Announce it with
+&lt;code>Simulation::doVariableTimeStep(true)&lt;/code> before &lt;code>initialize()&lt;/code>; &lt;code>setEventRefinement()&lt;/code> does that on its
+own.&lt;/p>
+&lt;h2 id="how-a-change-reaches-the-components">How a change reaches the components&lt;/h2>
+&lt;pre tabindex="0">&lt;code>Simulation::updateTimeStep() calls every solver, writes the step
+Solver::updateTimeStep() base, throws: the solver cannot follow
+MnaSolver::updateTimeStep() checks once, asks every component, re-stamps, refactorises
+MNAInterface::mnaUpdateTimeStep() per power component
+SimSignalComp::updateTimeStep() per signal component
+&lt;/code>&lt;/pre>&lt;p>A component returns &lt;code>false&lt;/code> when it cannot follow. &lt;code>MnaSolver::checkTimeStepUpdate()&lt;/code> finds those
+before anything changes: it asks every component once with the step already in use, which
+re-derives the same values and changes no state, and throws a &lt;code>SystemError&lt;/code> naming each declining
+component by type and name. With &lt;code>doVariableTimeStep(true)&lt;/code> this happens in &lt;code>initialize()&lt;/code>,
+otherwise at the first &lt;code>updateTimeStep()&lt;/code>. Either way no component is left half converted, which
+matters for a composite whose sub-components could follow while the parent cannot.&lt;/p>
+&lt;p>&lt;code>Simulation::allowTimeStepDecline(true)&lt;/code> turns the error into a warning. The declining components
+then keep their old discretisation, and &lt;code>updateTimeStep()&lt;/code> returns how many there are.&lt;/p>
+&lt;p>&lt;code>CompositePowerComp&lt;/code> asks every sub-component and then its own
+&lt;code>mnaParentUpdateTimeStep()&lt;/code>, which defaults to &lt;code>false&lt;/code>. A composite that owns no step-dependent
+state overrides it to return &lt;code>true&lt;/code>; one that owns a controller or its own discretisation converts
+that state first. The result is the conjunction, so a composite declines if any part of it does.&lt;/p>
+&lt;div class="alert alert-warning" role="alert">
+&lt;h4 class="alert-heading">Watch out: the base matrix is not refreshed by a step change on its own&lt;/h4>
+&lt;code>recomputeSystemMatrix()&lt;/code> runs only when a &lt;em>variable&lt;/em> component reports a change, and a step change
+is not that. &lt;code>MnaSolverDirect::refreshStaticMatrixStamp()&lt;/code> therefore re-stamps the base matrix,
+which carries the static components with the old step, and factorises &lt;strong>fully&lt;/strong> rather than through
+&lt;code>partialRefactorize()&lt;/code>, whose entry list covers only the variable components.
+&lt;/div>
+&lt;p>Precomputed switch matrices were all factorised with the old step, so a step change needs
+system-matrix recomputation. In &lt;code>SystemMatrixRecomputationMode::Auto&lt;/code>, &lt;code>doVariableTimeStep(true)&lt;/code>
+selects it. &lt;code>Disabled&lt;/code> together with a variable step throws in &lt;code>initialize()&lt;/code>, and so does an
+&lt;code>updateTimeStep()&lt;/code> on a solver that runs without recomputation.&lt;/p>
+&lt;h2 id="what-a-component-has-to-do">What a component has to do&lt;/h2>
+&lt;p>Three shapes cover almost everything:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Nothing depends on the step.&lt;/strong> Return &lt;code>timeStep &amp;gt; 0&lt;/code>. Resistors, ideal sources, series switches.&lt;/li>
+&lt;li>&lt;strong>A companion model.&lt;/strong> Re-derive the factors and rebuild the history term from the &lt;em>present&lt;/em>
+voltage and current. &lt;code>DP::Ph1::Inductor&lt;/code> and &lt;code>ResIndSeries&lt;/code> call &lt;code>initVars()&lt;/code> for this but
+preserve &lt;code>mIntfCurrent&lt;/code> across the call: &lt;code>initVars()&lt;/code> overwrites it, which is right at startup
+where the current comes from the load flow and wrong mid-run where it is the state. The &lt;code>Ph3&lt;/code>
+inductor and capacitor need no such care, since their &lt;code>initVars()&lt;/code> leaves the interface current
+alone.&lt;/li>
+&lt;li>&lt;strong>A rotating machine.&lt;/strong> Re-derive the constants, and re-anchor the rotor angle by
+&lt;code>mBase_OmMech * (oldTimeStep - timeStep)&lt;/code>. &lt;code>mnaCompPreStep()&lt;/code> advances &lt;code>mThetaMech&lt;/code> to the end of
+the step and then passes the start time, so the dq transform argument carries a &lt;code>w0*dt&lt;/code> term. That
+term is constant while the step is, and jumps once when it changes, rotating the machine against
+the network. The correction takes no factor &lt;code>w&lt;/code>, so the real slip against the shift frame
+survives. The VBR models additionally correct the history EMF through
+&lt;code>adjustVBRHistoryForNewTimeStep()&lt;/code>. The transient EMF is the history term &lt;code>mEh_t&lt;/code> plus
+&lt;code>mAd_t&lt;/code>/&lt;code>mAq_t&lt;/code> times the dq current, and those coefficients depend on the step. The history term
+is shifted by &lt;code>(old - new)&lt;/code> times the current, so the EMF stays the same across the change instead
+of jumping with the coefficients.&lt;/li>
+&lt;/ul>
+&lt;h2 id="signal-components">Signal components&lt;/h2>
+&lt;p>&lt;code>SimSignalComp::updateTimeStep()&lt;/code> defaults to &lt;code>false&lt;/code> as well, and no signal component overrides it
+yet. A decoupling line holds a delay buffer sized from the step, and controllers integrate with a
+step stored at initialisation, so declining is correct for all of them. This covers signal
+components added to the topology, such as &lt;code>Signal::DecouplingLine&lt;/code> and the decoupling ideal
+transformers. Controllers owned by a power component, such as the PLL of a converter, are that
+component&amp;rsquo;s business: its &lt;code>mnaParentUpdateTimeStep()&lt;/code> has to pass the step on.&lt;/p>
+&lt;h2 id="refining-the-step-around-events">Refining the step around events&lt;/h2>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-cpp" data-lang="cpp">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">setEventRefinement&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">fineTimeStep&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span> &lt;span style="color:#000">leadTime&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span> &lt;span style="color:#000">followTime&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>The fine step is used from &lt;code>leadTime&lt;/code> before a scheduled event until &lt;code>followTime&lt;/code> after it, and the
+step given to &lt;code>setTimeStep()&lt;/code> outside that window. &lt;code>fineTimeStep &amp;lt;= 0&lt;/code> disables it. Event times are
+collected when the event is added, so no trigger logic is needed. &lt;code>applyEventRefinement()&lt;/code> evaluates
+the window at the start of each step and goes through &lt;code>updateTimeStep()&lt;/code>. Declining components
+already stopped the run in &lt;code>initialize()&lt;/code>. Without refinement it costs one comparison per step.&lt;/p>
+&lt;h2 id="scope">Scope&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>DP only.&lt;/strong> &lt;code>mnaUpdateTimeStep()&lt;/code> defaults to &lt;code>false&lt;/code>, so an EMT or SP run declines everything
+and throws. Coverage is &lt;code>DP::Ph1&lt;/code> and &lt;code>DP::Ph3&lt;/code>: passive elements, ideal sources, the passive
+containers, the switches, and the reduced-order and PCM/TPM machines.&lt;/li>
+&lt;li>&lt;strong>Still declining in DP&lt;/strong>, deliberately: the converter families, &lt;code>SynchronGeneratorTrStab&lt;/code>,
+&lt;code>SynchronGeneratorIdeal&lt;/code>, &lt;code>PQLoadCS&lt;/code>, &lt;code>RXLoadSwitch&lt;/code>, &lt;code>VoltageSourceRamp&lt;/code> and
+&lt;code>Ph3::SynchronGeneratorDQODE&lt;/code>, whose ODE solver holds its own step-dependent state.&lt;/li>
+&lt;li>&lt;strong>Scheduled events only.&lt;/strong> A switching action driven from inside a component, such as a protection
+trip, never enters the event queue and opens no window.&lt;/li>
+&lt;/ul>
+&lt;h2 id="the-test">The test&lt;/h2>
+&lt;p>&lt;code>DP_VarTimeStep&lt;/code> (&lt;code>dpsim/examples/cxx/Components/&lt;/code>) checks seven things and returns a non-zero exit
+code on failure. CI runs it with the other example binaries.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>check&lt;/th>
+&lt;th>measured&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>a change to the step already in use is a no-op&lt;/td>
+&lt;td>deviation &lt;code>0&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a coarse-to-fine change matches a run held fine&lt;/td>
+&lt;td>&lt;code>4.4e-10&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>declining components are counted, with &lt;code>allowTimeStepDecline&lt;/code>&lt;/td>
+&lt;td>&lt;code>0&lt;/code> passive, &lt;code>1&lt;/code> with a ramped source&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a refined window recovers a switching transient&lt;/td>
+&lt;td>peak error &lt;code>2.9e-2&lt;/code> at the base step, &lt;code>5.3e-8&lt;/code> refined&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a &lt;code>Ph3&lt;/code> network converts completely&lt;/td>
+&lt;td>&lt;code>0&lt;/code> declining&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a machine keeps its rotor angle&lt;/td>
+&lt;td>terminal voltage deviation &lt;code>2.3e-11&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a declining component stops the run in &lt;code>initialize()&lt;/code>&lt;/td>
+&lt;td>ramped source and decoupling line&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>The machine check is a 24 kV SMIB with a 4th-order VBR generator. With the rotor re-anchoring
+removed the same check reads &lt;code>2.3e-1&lt;/code>, so it measures that correction rather than passing by
+construction.&lt;/p></description></item><item><title>Docs: Adding Dynamics</title><link>https://sogno.energy/dpsim/docs/tutorials/python/adding-dynamics/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/tutorials/python/adding-dynamics/</guid><description>
 &lt;p>The circuit in &lt;a href="https://sogno.energy/dpsim/docs/tutorials/python/first-simulation/">your first simulation&lt;/a> reaches its final value in
 a single step. A resistor is a purely algebraic element: it stores no energy, so the circuit has no
 state variable and its response to a change is instantaneous.&lt;/p>
@@ -1794,72 +1929,7 @@ the privileged job runs only trusted base-repository code, so untrusted pull
 request code never executes with the secret in scope. The PR metadata read from
 the collect artifact is validated (numeric PR number, hexadecimal SHAs) before
 use. For this to operate, both the workflows and the secret must reside on the
-repository the pull requests target.&lt;/p></description></item><item><title>Docs: Power Flow Solvers</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</guid><description>
-&lt;p>What DPsim implements. For the underlying formulation, the mismatch function and the Jacobian,
-see &lt;a href="https://sogno.energy/dpsim/docs/concepts/powerflow/">power flow&lt;/a>.&lt;/p>
-&lt;h2 id="solver-implementations">Solver Implementations&lt;/h2>
-&lt;p>DPsim ships two implementations of the Newton-Raphson power flow solver with power
-mismatch and polar coordinates. Both produce identical results (to round-off); they
-differ only in how the Jacobian is stored and factorized:&lt;/p>
-&lt;ul>
-&lt;li>&lt;code>PFSolverPowerPolar&lt;/code> (dense): assembles a dense Jacobian and computes a fresh
-factorization every Newton iteration. This is the default.&lt;/li>
-&lt;li>&lt;code>PFSolverPowerPolarSparse&lt;/code> (sparse): assembles the Jacobian into a sparse matrix
-whose sparsity pattern is fixed (derived once from the network admittance matrix).
-The symbolic factorization (ordering) is analyzed once and reused; only the numeric
-values are recomputed each Newton iteration. The first iteration of every power flow
-solve does a full factorization with pivoting, and subsequent iterations refactorize
-while reusing that ordering (via KLU when available). This scales better on large,
-sparse grids.&lt;/li>
-&lt;/ul>
-&lt;p>The dense solver is used by default. To opt in to the sparse solver:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-python" data-lang="python">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_pf_solver_use_sparse&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87;font-weight:bold">True&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>The flag is ignored and the dense solver is used if DPsim was built without a sparse
-linear solver. The benchmark notebook
-&lt;code>examples/Notebooks/Grids/PF_Sparse_vs_Dense.ipynb&lt;/code> runs a range of network sizes both
-ways, verifies the converged voltages match, and compares run time.&lt;/p>
-&lt;h2 id="generator-reactive-power-limits">Generator Reactive Power Limits&lt;/h2>
-&lt;p>A PV bus assumes its generator can produce whatever reactive power the Newton-Raphson
-solution asks for, holding $\vert V_k \vert$ at its setpoint. Real generators cannot: Q
-is bounded by $Q_{min}$ and $Q_{max}$. DPsim can enforce these bounds with a
-bidirectional PV↔PQ outer loop:&lt;/p>
-&lt;ol>
-&lt;li>Run the inner Newton-Raphson solve to convergence (as described above).&lt;/li>
-&lt;li>For every PV bus, compute the generator&amp;rsquo;s actual reactive output. If it exceeds
-$Q_{max}$ or falls below $Q_{min}$, pin the injection at the violated limit and
-convert the bus to PQ.&lt;/li>
-&lt;li>For every bus pinned this way in an earlier pass, check whether the constraint has
-relaxed: if $\vert V_k \vert$ has moved past its original setpoint in the releasing
-direction, restore voltage control and convert the bus back to PV.&lt;/li>
-&lt;li>Repeat from step 1 until no bus switches, an outer-iteration cap is hit, or a
-per-bus switch counter trips (an anti-oscillation guard, since a bus can otherwise
-toggle PV↔PQ indefinitely near the boundary).&lt;/li>
-&lt;/ol>
-&lt;p>Enforcement is opt-in and defaults off, so a system with no limits configured behaves
-exactly as before:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-python" data-lang="python">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_pf_solver_enforce_q_limits&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87;font-weight:bold">True&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>$Q_{min}$/$Q_{max}$ are set per generator via &lt;code>SynchronGenerator.set_parameters(..., q_limit_max=..., q_limit_min=...)&lt;/code>; the defaults are $\pm\infty$ (unlimited).
-Generators sharing a bus have their limits summed. The two limits are enforced
-independently, with no assumption about sign or relative magnitude: asymmetric bounds
-(e.g. $Q_{max}=150$ MVAr, $Q_{min}=-30$ MVAr) and same-sign bounds (e.g. a generator
-restricted to $Q \in [20, 150]$ MVAr, always producing, or $Q \in [-150, -20]$ MVAr,
-always absorbing) are both enforced correctly.&lt;/p>
-&lt;p>&lt;strong>Limitation: no P-dependent capability curve.&lt;/strong> $Q_{min}$ and $Q_{max}$ are constants
-set once per generator, not a function of active power output $P$. A real synchronous
-generator&amp;rsquo;s reactive capability is a &amp;ldquo;D-curve&amp;rdquo; bounded by three physically distinct
-mechanisms: the stator (armature) current limit $\sqrt{P^2+Q^2} \le S_{rated}$, the
-rotor (field) current / heating limit on the over-excited (Q-providing) side, and the
-under-excitation limiter (UEL) / steady-state stability limit on the under-excited
-(Q-absorbing) side. All three tighten as $P$ approaches rated output, and the over- and
-under-excited bounds come from unrelated physical limits, so the true feasible region is
-neither symmetric in $Q$ nor independent of $P$. DPsim does not model this curve; a
-generator&amp;rsquo;s $Q$ headroom is the same regardless of how much $P$ it is producing at the
-time. Flat per-generator limits are a common baseline in power-flow tools generally, so
-this is not a regression, but a P-dependent capability curve is not currently
-implemented.&lt;/p>
-&lt;p>The notebook &lt;code>examples/Notebooks/Grids/PF_Generator_Qlimits.ipynb&lt;/code> validates the
-switching behavior on a small hand-wired case (binding and non-binding limits, dense vs.
-sparse agreement).&lt;/p></description></item><item><title>Docs: Turbines and Governors</title><link>https://sogno.energy/dpsim/docs/concepts/models/synchronous-generator-regulators/turbines-governors/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/concepts/models/synchronous-generator-regulators/turbines-governors/</guid><description>
+repository the pull requests target.&lt;/p></description></item><item><title>Docs: Turbines and Governors</title><link>https://sogno.energy/dpsim/docs/concepts/models/synchronous-generator-regulators/turbines-governors/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/concepts/models/synchronous-generator-regulators/turbines-governors/</guid><description>
 &lt;h2 id="steam-governor">Steam Governor&lt;/h2>
 &lt;center>
 &lt;figure margin=30%>
@@ -2023,110 +2093,7 @@ $$&lt;/p>
 &lt;p>Assuming the simulation starts in steady state (all derivatives zero), the initial values are:
 $$
 x_{1}(t=0) = p_{gv}(t=0), \quad p_{m}(t=0) = p_{gv}(t=0).
-$$&lt;/p></description></item><item><title>Docs: Alternative Solver Implementation</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/alternative-solvers/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/alternative-solvers/</guid><description>
-&lt;p>The methods are derived under
-&lt;a href="https://sogno.energy/dpsim/docs/concepts/alternative-solvers/">alternative solution methods&lt;/a>. This page
-covers the code and the configuration.&lt;/p>
-&lt;h2 id="daesolver">&lt;code>DAESolver&lt;/code>&lt;/h2>
-&lt;p>Wraps the IDA integrator from Sundials. &lt;code>initialize&lt;/code> builds the state and derivative vectors,
-registers each component&amp;rsquo;s residual function, then creates the solver with &lt;code>IDACreate&lt;/code>, passes the
-solver instance as user data so the residual callbacks can reach it, and sets scalar relative and
-absolute tolerances with &lt;code>IDASStolerances&lt;/code>.&lt;/p>
-&lt;p>Components take part by implementing &lt;code>DAEInterface&lt;/code> and contributing their residual. The offset
-vector recorded at the top of the file defines how each component&amp;rsquo;s block is laid out within the
-global residual.&lt;/p>
-&lt;p>Two practical notes. The solver chooses its own steps, so a run&amp;rsquo;s cost is not predictable and it
-cannot be used under a real-time timer. And several &lt;code>std::cout&lt;/code> calls remain in the initialization
-path, so it prints to standard output independently of the logger.&lt;/p>
-&lt;h2 id="odesolver-and-odeintsolver">&lt;code>ODESolver&lt;/code> and &lt;code>ODEintSolver&lt;/code>&lt;/h2>
-&lt;p>&lt;code>ODESolver&lt;/code> wraps CVODE from Sundials for a single component, sizing the problem from
-&lt;code>mOdePreState&lt;/code> and attaching a dense linear solver. &lt;code>ODEintSolver&lt;/code> does the same job with boost&amp;rsquo;s
-odeint, calling &lt;code>comp-&amp;gt;odeint(y, ydot, t)&lt;/code>.&lt;/p>
-&lt;p>Both integrate one component across a network step while the network itself stays on its fixed step,
-so the coupling is staggered and first-order accurate regardless of the inner integrator&amp;rsquo;s order.&lt;/p>
-&lt;h2 id="diakopticssolver">&lt;code>DiakopticsSolver&lt;/code>&lt;/h2>
-&lt;p>Constructed with the system and an explicit list of components to tear, which must implement
-&lt;code>MNATearInterface&lt;/code>. &lt;code>system.splitSubnets&lt;/code> performs the partition, &lt;code>initSubnets&lt;/code> builds the
-per-subnetwork node and component lists, and &lt;code>mNodeSubnetMap&lt;/code> records which subnetwork owns each
-node.&lt;/p>
-&lt;p>&lt;code>createTearMatrices&lt;/code> is specialised per value type, and the sizes differ in a way worth noting: the
-&lt;code>Real&lt;/code> specialisation allocates &lt;code>tearComponents * phaseMultiplier&lt;/code>, while the &lt;code>Complex&lt;/code> one
-allocates &lt;strong>twice&lt;/strong> that, because a complex quantity is carried as a real-augmented pair. The phase
-multiplier is 3 when the subnetwork phase type is &lt;code>ABC&lt;/code> and 1 otherwise, taken from the first node
-of the system.&lt;/p>
-&lt;p>The removed-branch system is dense and small. A comment in the source notes that the reduction could
-still be sped up by exploiting the block diagonal structure of the inverse, so the present
-implementation is correct rather than optimal.&lt;/p>
-&lt;h2 id="linear-backends-under-mna">Linear backends under MNA&lt;/h2>
-&lt;div class="alert alert-info" role="alert">
-&lt;h4 class="alert-heading">Requires the matching build options&lt;/h4>
-The nodal solver does not implement its factorisation. &lt;code>MNASolverFactory&lt;/code> selects an adapter, and
-&lt;code>mSupportedSolverImpls&lt;/code> is compiled conditionally, so which of the implementations below exist
-depends entirely on how DPsim was configured. The GPU adapters need a CUDA build.
-&lt;/div>
-&lt;table>
-&lt;thead>
-&lt;tr>
-&lt;th>Implementation&lt;/th>
-&lt;th>Adapter&lt;/th>
-&lt;th>Notes&lt;/th>
-&lt;/tr>
-&lt;/thead>
-&lt;tbody>
-&lt;tr>
-&lt;td>&lt;code>KLU&lt;/code>&lt;/td>
-&lt;td>&lt;code>KLUAdapter&lt;/code>&lt;/td>
-&lt;td>Default, and the fallback when the choice is &lt;code>Undef&lt;/code>&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>SparseLU&lt;/code>&lt;/td>
-&lt;td>&lt;code>SparseLUAdapter&lt;/code>&lt;/td>
-&lt;td>Eigen&amp;rsquo;s sparse LU&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>DenseLU&lt;/code>&lt;/td>
-&lt;td>&lt;code>DenseLUAdapter&lt;/code>&lt;/td>
-&lt;td>Dense, for small systems&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>CUDADense&lt;/code>&lt;/td>
-&lt;td>&lt;code>GpuDenseAdapter&lt;/code>&lt;/td>
-&lt;td>Requires a CUDA build&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>CUDASparse&lt;/code>&lt;/td>
-&lt;td>&lt;code>GpuSparseAdapter&lt;/code>&lt;/td>
-&lt;td>Requires a CUDA build&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>CUDAMagma&lt;/code>&lt;/td>
-&lt;td>&lt;code>GpuMagmaAdapter&lt;/code>&lt;/td>
-&lt;td>Requires a CUDA build with Magma&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>Plugin&lt;/code>&lt;/td>
-&lt;td>loaded at runtime&lt;/td>
-&lt;td>For a solver outside the tree&lt;/td>
-&lt;/tr>
-&lt;/tbody>
-&lt;/table>
-&lt;p>&lt;code>DirectLinearSolverConfiguration&lt;/code> tunes the chosen backend, and not every option applies to every
-one:&lt;/p>
-&lt;ul>
-&lt;li>&lt;code>SCALING_METHOD&lt;/code>: none, sum or max&lt;/li>
-&lt;li>&lt;code>FILL_IN_REDUCTION_METHOD&lt;/code>: &lt;code>AMD&lt;/code>, &lt;code>AMD_NV&lt;/code>, &lt;code>AMD_RA&lt;/code> or &lt;code>COLAMD&lt;/code>. The &lt;code>NV&lt;/code> and &lt;code>RA&lt;/code> variants take
-the set of time-varying entries into account when ordering, which is what makes partial
-refactorization effective for a network with switching elements.&lt;/li>
-&lt;li>&lt;code>PARTIAL_REFACTORIZATION_METHOD&lt;/code>: none, factorization path, or refactorization restart. This is the
-lever that matters when a switch or a variable component changes the matrix every step.&lt;/li>
-&lt;li>&lt;code>USE_BTF&lt;/code>: block triangular form on or off&lt;/li>
-&lt;/ul>
-&lt;p>The defaults are chosen for a general network. The combination of an ordering that knows about
-varying entries with partial refactorization is what makes repeated switching affordable, and it is
-inert if the matrix never changes.&lt;/p>
-&lt;h2 id="source">Source&lt;/h2>
-&lt;p>Under &lt;code>dpsim/src/&lt;/code>: &lt;code>DAESolver.cpp&lt;/code>, &lt;code>ODESolver.cpp&lt;/code>, &lt;code>ODEintSolver.cpp&lt;/code>, &lt;code>DiakopticsSolver.cpp&lt;/code>,
-and the six &lt;code>*Adapter.cpp&lt;/code> files.&lt;/p></description></item><item><title>Docs: A Network, and Where It Starts From</title><link>https://sogno.energy/dpsim/docs/tutorials/python/two-bus-network/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/tutorials/python/two-bus-network/</guid><description>
+$$&lt;/p></description></item><item><title>Docs: A Network, and Where It Starts From</title><link>https://sogno.energy/dpsim/docs/tutorials/python/two-bus-network/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/tutorials/python/two-bus-network/</guid><description>
 &lt;p>The circuits so far started from nothing and settled. That is fine for a resistor and an inductor,
 and useless for a network: a real system is already running when you start looking at it, and the
 transient you care about is the one caused by an event, not by switching the whole grid on.&lt;/p>
@@ -3868,7 +3835,175 @@ model, so the table cannot fall behind the code. For the equations behind a mode
 &lt;/tr>
 &lt;/tbody>
 &lt;/table>
-&lt;!-- END GENERATED --></description></item><item><title>Docs: Applying a Fault</title><link>https://sogno.energy/dpsim/docs/tutorials/python/applying-a-fault/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/tutorials/python/applying-a-fault/</guid><description>
+&lt;!-- END GENERATED --></description></item><item><title>Docs: Power Flow Solvers</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</guid><description>
+&lt;p>What DPsim implements. For the underlying formulation, the mismatch function and the Jacobian,
+see &lt;a href="https://sogno.energy/dpsim/docs/concepts/powerflow/">power flow&lt;/a>.&lt;/p>
+&lt;h2 id="solver-implementations">Solver Implementations&lt;/h2>
+&lt;p>DPsim ships two implementations of the Newton-Raphson power flow solver with power
+mismatch and polar coordinates. Both produce identical results (to round-off); they
+differ only in how the Jacobian is stored and factorized:&lt;/p>
+&lt;ul>
+&lt;li>&lt;code>PFSolverPowerPolar&lt;/code> (dense): assembles a dense Jacobian and computes a fresh
+factorization every Newton iteration. This is the default.&lt;/li>
+&lt;li>&lt;code>PFSolverPowerPolarSparse&lt;/code> (sparse): assembles the Jacobian into a sparse matrix
+whose sparsity pattern is fixed (derived once from the network admittance matrix).
+The symbolic factorization (ordering) is analyzed once and reused; only the numeric
+values are recomputed each Newton iteration. The first iteration of every power flow
+solve does a full factorization with pivoting, and subsequent iterations refactorize
+while reusing that ordering (via KLU when available). This scales better on large,
+sparse grids.&lt;/li>
+&lt;/ul>
+&lt;p>The dense solver is used by default. To opt in to the sparse solver:&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-python" data-lang="python">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_pf_solver_use_sparse&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87;font-weight:bold">True&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>The flag is ignored and the dense solver is used if DPsim was built without a sparse
+linear solver. The benchmark notebook
+&lt;code>examples/Notebooks/Grids/PF_Sparse_vs_Dense.ipynb&lt;/code> runs a range of network sizes both
+ways, verifies the converged voltages match, and compares run time.&lt;/p>
+&lt;h2 id="generator-reactive-power-limits">Generator Reactive Power Limits&lt;/h2>
+&lt;p>A PV bus assumes its generator can produce whatever reactive power the Newton-Raphson
+solution asks for, holding $\vert V_k \vert$ at its setpoint. Real generators cannot: Q
+is bounded by $Q_{min}$ and $Q_{max}$. DPsim can enforce these bounds with a
+bidirectional PV↔PQ outer loop:&lt;/p>
+&lt;ol>
+&lt;li>Run the inner Newton-Raphson solve to convergence (as described above).&lt;/li>
+&lt;li>For every PV bus, compute the generator&amp;rsquo;s actual reactive output. If it exceeds
+$Q_{max}$ or falls below $Q_{min}$, pin the injection at the violated limit and
+convert the bus to PQ.&lt;/li>
+&lt;li>For every bus pinned this way in an earlier pass, check whether the constraint has
+relaxed: if $\vert V_k \vert$ has moved past its original setpoint in the releasing
+direction, restore voltage control and convert the bus back to PV.&lt;/li>
+&lt;li>Repeat from step 1 until no bus switches, an outer-iteration cap is hit, or a
+per-bus switch counter trips (an anti-oscillation guard, since a bus can otherwise
+toggle PV↔PQ indefinitely near the boundary).&lt;/li>
+&lt;/ol>
+&lt;p>Enforcement is opt-in and defaults off, so a system with no limits configured behaves
+exactly as before:&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-python" data-lang="python">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_pf_solver_enforce_q_limits&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87;font-weight:bold">True&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>$Q_{min}$/$Q_{max}$ are set per generator via &lt;code>SynchronGenerator.set_parameters(..., q_limit_max=..., q_limit_min=...)&lt;/code>; the defaults are $\pm\infty$ (unlimited).
+Generators sharing a bus have their limits summed. The two limits are enforced
+independently, with no assumption about sign or relative magnitude: asymmetric bounds
+(e.g. $Q_{max}=150$ MVAr, $Q_{min}=-30$ MVAr) and same-sign bounds (e.g. a generator
+restricted to $Q \in [20, 150]$ MVAr, always producing, or $Q \in [-150, -20]$ MVAr,
+always absorbing) are both enforced correctly.&lt;/p>
+&lt;p>&lt;strong>Limitation: no P-dependent capability curve.&lt;/strong> $Q_{min}$ and $Q_{max}$ are constants
+set once per generator, not a function of active power output $P$. A real synchronous
+generator&amp;rsquo;s reactive capability is a &amp;ldquo;D-curve&amp;rdquo; bounded by three physically distinct
+mechanisms: the stator (armature) current limit $\sqrt{P^2+Q^2} \le S_{rated}$, the
+rotor (field) current / heating limit on the over-excited (Q-providing) side, and the
+under-excitation limiter (UEL) / steady-state stability limit on the under-excited
+(Q-absorbing) side. All three tighten as $P$ approaches rated output, and the over- and
+under-excited bounds come from unrelated physical limits, so the true feasible region is
+neither symmetric in $Q$ nor independent of $P$. DPsim does not model this curve; a
+generator&amp;rsquo;s $Q$ headroom is the same regardless of how much $P$ it is producing at the
+time. Flat per-generator limits are a common baseline in power-flow tools generally, so
+this is not a regression, but a P-dependent capability curve is not currently
+implemented.&lt;/p>
+&lt;p>The notebook &lt;code>examples/Notebooks/Grids/PF_Generator_Qlimits.ipynb&lt;/code> validates the
+switching behavior on a small hand-wired case (binding and non-binding limits, dense vs.
+sparse agreement).&lt;/p></description></item><item><title>Docs: Alternative Solver Implementation</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/alternative-solvers/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/alternative-solvers/</guid><description>
+&lt;p>The methods are derived under
+&lt;a href="https://sogno.energy/dpsim/docs/concepts/alternative-solvers/">alternative solution methods&lt;/a>. This page
+covers the code and the configuration.&lt;/p>
+&lt;h2 id="daesolver">&lt;code>DAESolver&lt;/code>&lt;/h2>
+&lt;p>Wraps the IDA integrator from Sundials. &lt;code>initialize&lt;/code> builds the state and derivative vectors,
+registers each component&amp;rsquo;s residual function, then creates the solver with &lt;code>IDACreate&lt;/code>, passes the
+solver instance as user data so the residual callbacks can reach it, and sets scalar relative and
+absolute tolerances with &lt;code>IDASStolerances&lt;/code>.&lt;/p>
+&lt;p>Components take part by implementing &lt;code>DAEInterface&lt;/code> and contributing their residual. The offset
+vector recorded at the top of the file defines how each component&amp;rsquo;s block is laid out within the
+global residual.&lt;/p>
+&lt;p>Two practical notes. The solver chooses its own steps, so a run&amp;rsquo;s cost is not predictable and it
+cannot be used under a real-time timer. And several &lt;code>std::cout&lt;/code> calls remain in the initialization
+path, so it prints to standard output independently of the logger.&lt;/p>
+&lt;h2 id="odesolver-and-odeintsolver">&lt;code>ODESolver&lt;/code> and &lt;code>ODEintSolver&lt;/code>&lt;/h2>
+&lt;p>&lt;code>ODESolver&lt;/code> wraps CVODE from Sundials for a single component, sizing the problem from
+&lt;code>mOdePreState&lt;/code> and attaching a dense linear solver. &lt;code>ODEintSolver&lt;/code> does the same job with boost&amp;rsquo;s
+odeint, calling &lt;code>comp-&amp;gt;odeint(y, ydot, t)&lt;/code>.&lt;/p>
+&lt;p>Both integrate one component across a network step while the network itself stays on its fixed step,
+so the coupling is staggered and first-order accurate regardless of the inner integrator&amp;rsquo;s order.&lt;/p>
+&lt;h2 id="diakopticssolver">&lt;code>DiakopticsSolver&lt;/code>&lt;/h2>
+&lt;p>Constructed with the system and an explicit list of components to tear, which must implement
+&lt;code>MNATearInterface&lt;/code>. &lt;code>system.splitSubnets&lt;/code> performs the partition, &lt;code>initSubnets&lt;/code> builds the
+per-subnetwork node and component lists, and &lt;code>mNodeSubnetMap&lt;/code> records which subnetwork owns each
+node.&lt;/p>
+&lt;p>&lt;code>createTearMatrices&lt;/code> is specialised per value type, and the sizes differ in a way worth noting: the
+&lt;code>Real&lt;/code> specialisation allocates &lt;code>tearComponents * phaseMultiplier&lt;/code>, while the &lt;code>Complex&lt;/code> one
+allocates &lt;strong>twice&lt;/strong> that, because a complex quantity is carried as a real-augmented pair. The phase
+multiplier is 3 when the subnetwork phase type is &lt;code>ABC&lt;/code> and 1 otherwise, taken from the first node
+of the system.&lt;/p>
+&lt;p>The removed-branch system is dense and small. A comment in the source notes that the reduction could
+still be sped up by exploiting the block diagonal structure of the inverse, so the present
+implementation is correct rather than optimal.&lt;/p>
+&lt;h2 id="linear-backends-under-mna">Linear backends under MNA&lt;/h2>
+&lt;div class="alert alert-info" role="alert">
+&lt;h4 class="alert-heading">Requires the matching build options&lt;/h4>
+The nodal solver does not implement its factorisation. &lt;code>MNASolverFactory&lt;/code> selects an adapter, and
+&lt;code>mSupportedSolverImpls&lt;/code> is compiled conditionally, so which of the implementations below exist
+depends entirely on how DPsim was configured. The GPU adapters need a CUDA build.
+&lt;/div>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>Implementation&lt;/th>
+&lt;th>Adapter&lt;/th>
+&lt;th>Notes&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>KLU&lt;/code>&lt;/td>
+&lt;td>&lt;code>KLUAdapter&lt;/code>&lt;/td>
+&lt;td>Default, and the fallback when the choice is &lt;code>Undef&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>SparseLU&lt;/code>&lt;/td>
+&lt;td>&lt;code>SparseLUAdapter&lt;/code>&lt;/td>
+&lt;td>Eigen&amp;rsquo;s sparse LU&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DenseLU&lt;/code>&lt;/td>
+&lt;td>&lt;code>DenseLUAdapter&lt;/code>&lt;/td>
+&lt;td>Dense, for small systems&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>CUDADense&lt;/code>&lt;/td>
+&lt;td>&lt;code>GpuDenseAdapter&lt;/code>&lt;/td>
+&lt;td>Requires a CUDA build&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>CUDASparse&lt;/code>&lt;/td>
+&lt;td>&lt;code>GpuSparseAdapter&lt;/code>&lt;/td>
+&lt;td>Requires a CUDA build&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>CUDAMagma&lt;/code>&lt;/td>
+&lt;td>&lt;code>GpuMagmaAdapter&lt;/code>&lt;/td>
+&lt;td>Requires a CUDA build with Magma&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>Plugin&lt;/code>&lt;/td>
+&lt;td>loaded at runtime&lt;/td>
+&lt;td>For a solver outside the tree&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>&lt;code>DirectLinearSolverConfiguration&lt;/code> tunes the chosen backend, and not every option applies to every
+one:&lt;/p>
+&lt;ul>
+&lt;li>&lt;code>SCALING_METHOD&lt;/code>: none, sum or max&lt;/li>
+&lt;li>&lt;code>FILL_IN_REDUCTION_METHOD&lt;/code>: &lt;code>AMD&lt;/code>, &lt;code>AMD_NV&lt;/code>, &lt;code>AMD_RA&lt;/code> or &lt;code>COLAMD&lt;/code>. The &lt;code>NV&lt;/code> and &lt;code>RA&lt;/code> variants take
+the set of time-varying entries into account when ordering, which is what makes partial
+refactorization effective for a network with switching elements.&lt;/li>
+&lt;li>&lt;code>PARTIAL_REFACTORIZATION_METHOD&lt;/code>: none, factorization path, or refactorization restart. This is the
+lever that matters when a switch or a variable component changes the matrix every step.&lt;/li>
+&lt;li>&lt;code>USE_BTF&lt;/code>: block triangular form on or off&lt;/li>
+&lt;/ul>
+&lt;p>The defaults are chosen for a general network. The combination of an ordering that knows about
+varying entries with partial refactorization is what makes repeated switching affordable, and it is
+inert if the matrix never changes.&lt;/p>
+&lt;h2 id="source">Source&lt;/h2>
+&lt;p>Under &lt;code>dpsim/src/&lt;/code>: &lt;code>DAESolver.cpp&lt;/code>, &lt;code>ODESolver.cpp&lt;/code>, &lt;code>ODEintSolver.cpp&lt;/code>, &lt;code>DiakopticsSolver.cpp&lt;/code>,
+and the six &lt;code>*Adapter.cpp&lt;/code> files.&lt;/p></description></item><item><title>Docs: Applying a Fault</title><link>https://sogno.energy/dpsim/docs/tutorials/python/applying-a-fault/</link><pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/tutorials/python/applying-a-fault/</guid><description>
 &lt;p>The network from &lt;a href="https://sogno.energy/dpsim/docs/tutorials/python/two-bus-network/">the previous tutorial&lt;/a> starts in steady state,
 so anything that happens to it now is a response to the event rather than to startup. This tutorial
 applies a fault at the load bus, clears it, and looks at what the clearing does.&lt;/p>
@@ -4233,68 +4368,7 @@ V-type and I-type components and a three-phase fault transient.&lt;/p>
 &lt;li>C. Dufour, J. Mahseredjian, and J. Bélanger, &lt;em>A Combined State-Space Nodal Method for the Simulation of Power System Transients&lt;/em>, &lt;em>IEEE Transactions on Power Delivery&lt;/em>, vol. 26, no. 2, pp. 928–935, 2011. &lt;a href="https://doi.org/10.1109/TPWRD.2010.2090364">https://doi.org/10.1109/TPWRD.2010.2090364&lt;/a>&lt;/li>
 &lt;li>C. Dufour and D. S. Nasrallah, &lt;em>State-space-nodal rotating machine models with improved numerical stability&lt;/em>, &lt;em>IECON 2016 – 42nd Annual Conference of the IEEE Industrial Electronics Society&lt;/em>, 2016. &lt;a href="https://doi.org/10.1109/IECON.2016.7793690">https://doi.org/10.1109/IECON.2016.7793690&lt;/a>&lt;/li>
 &lt;li>A. A. Kida, A. C. S. Lima, F. A. Moreira, J. R. Martí, and J. Tarazona, &lt;em>Inaccuracies due to the frequency warping in simulation of electrical systems using combined state–space nodal analysis&lt;/em>, &lt;em>Electric Power Systems Research&lt;/em>, vol. 223, art. 109657, 2023. &lt;a href="https://doi.org/10.1016/j.epsr.2023.109657">https://doi.org/10.1016/j.epsr.2023.109657&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Docs: State-Space Extraction</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/state-space-extraction/</link><pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/state-space-extraction/</guid><description>
-&lt;p>The method itself, what the extracted model means and where it is valid, is derived under
-&lt;a href="https://sogno.energy/dpsim/docs/concepts/state-space-extraction-theory/">state-space extraction&lt;/a>.
-This page covers enabling it and reading the result.&lt;/p>
-&lt;p>State-space extraction is optional and can be enabled through the &lt;code>Simulation&lt;/code> API. During simulation setup, the MNA solver creates an &lt;code>MNAStateSpaceExtractor&lt;/code>. During the solver task flow, a state-space extraction task uses the active direct linear solver to update the extracted discrete-time state matrix.&lt;/p>
-&lt;h2 id="main-classes">Main classes&lt;/h2>
-&lt;p>The implementation is organized around three main parts:&lt;/p>
-&lt;ul>
-&lt;li>&lt;code>MNAStateSpaceExtractor&lt;/code> assembles and stores the extracted discrete-time state matrix.&lt;/li>
-&lt;li>&lt;code>MNAStateSpaceContributor&lt;/code> represents the state-space contribution of one supported component.&lt;/li>
-&lt;li>&lt;code>MNAStateSpaceContributorFactory&lt;/code> creates contributors for supported MNA components.&lt;/li>
-&lt;/ul>
-&lt;p>The extractor is owned by the MNA solver. Component contributors are created during solver initialization and are used to stamp the local matrices needed for the MNA-coupled state-space formulation.&lt;/p>
-&lt;p>For the components that support extraction in each domain, see
-&lt;a href="https://sogno.energy/dpsim/docs/reference/state-space-extraction-support/">state-space extraction support&lt;/a>.&lt;/p>
-&lt;h2 id="usage">Usage&lt;/h2>
-&lt;p>In C++, state-space extraction can be enabled as follows. The example below
-uses EMT Ph3; replace &lt;code>Domain::EMT&lt;/code> with &lt;code>Domain::DP&lt;/code> for DP Ph1:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-cpp" data-lang="cpp">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">Simulation&lt;/span> &lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Example&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">setDomain&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">Domain&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">::&lt;/span>&lt;span style="color:#000">EMT&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">setSolverType&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">Solver&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">::&lt;/span>&lt;span style="color:#000">Type&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">::&lt;/span>&lt;span style="color:#000">MNA&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">doStateSpaceExtraction&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87">true&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">run&lt;/span>&lt;span style="color:#000;font-weight:bold">();&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">const&lt;/span> &lt;span style="color:#204a87;font-weight:bold">auto&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">&amp;amp;&lt;/span>&lt;span style="color:#000">extractor&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">getStateSpaceExtractor&lt;/span>&lt;span style="color:#000;font-weight:bold">();&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">const&lt;/span> &lt;span style="color:#000">Matrix&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">&amp;amp;&lt;/span>&lt;span style="color:#000">Ad&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">extractor&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">getDiscreteStateMatrix&lt;/span>&lt;span style="color:#000;font-weight:bold">();&lt;/span>
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>In Python, the corresponding API is shown below. Replace
-&lt;code>dpsimpy.Domain.EMT&lt;/code> with &lt;code>dpsimpy.Domain.DP&lt;/code> for DP Ph1:&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-python" data-lang="python">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">dpsimpy&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">Simulation&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Example&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_domain&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">dpsimpy&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">Domain&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">EMT&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_solver&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">dpsimpy&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">Solver&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">MNA&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">do_state_space_extraction&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87;font-weight:bold">True&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">run&lt;/span>&lt;span style="color:#000;font-weight:bold">()&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">extractor&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">get_state_space_extractor&lt;/span>&lt;span style="color:#000;font-weight:bold">()&lt;/span>
-&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">Ad&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">extractor&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">get_discrete_state_matrix&lt;/span>&lt;span style="color:#000;font-weight:bold">()&lt;/span>
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="modal-analysis-of-the-extracted-model">Modal analysis of the extracted model&lt;/h2>
-&lt;p>&lt;code>StateSpaceModalAnalysis&lt;/code> is constructed from an &lt;code>MNAStateSpaceExtractor&lt;/code> and computes the modes of
-whatever the extractor last produced. The method is described under
-&lt;a href="https://sogno.energy/dpsim/docs/concepts/modal-analysis/">modal analysis&lt;/a>.&lt;/p>
-&lt;p>&lt;code>update()&lt;/code> runs &lt;code>Eigen::EigenSolver&lt;/code> on the discrete state matrix and throws if it does not converge.
-It then maps each discrete eigenvalue to the continuous plane with &lt;code>2 / dt * (z - 1) / (z + 1)&lt;/code> and
-keeps both sets, retrievable through &lt;code>getDiscreteEigenvalues&lt;/code> and &lt;code>getContinuousEigenvalues&lt;/code>.&lt;/p>
-&lt;p>Participation factors are the elementwise product of the right eigenvectors with the transpose of the
-left ones. They require inverting the right eigenvector matrix, so &lt;code>update()&lt;/code> throws with an explicit
-message when that matrix is singular. That happens for a defective state matrix, which is a property
-of the system rather than a numerical problem; the eigenvalues are still valid in that case, only the
-participation factors are unavailable.&lt;/p>
-&lt;p>&lt;code>setAnalysisFrame&lt;/code> selects between &lt;code>StateSpaceAnalysisFrame::Native&lt;/code>, which analyses the states as the
-components hold them, and &lt;code>GlobalDQ0&lt;/code>, which transforms into one common frame first. The second needs
-&lt;code>setGlobalDq0Frame(omega, theta0)&lt;/code>. &lt;code>getStateNames&lt;/code> returns names matching the frame in use, so a
-participation factor can be attributed to a named state rather than to an index.&lt;/p>
-&lt;h2 id="examples">Examples&lt;/h2>
-&lt;p>The feature is demonstrated in:&lt;/p>
-&lt;ul>
-&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/EMT_Ph3_RLC_StateSpaceExtraction.cpp">EMT Ph3 RLC extraction&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/EMT_Ph3_Composite_StateSpaceExtraction.cpp">EMT Ph3 composite extraction&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/DP_Ph1_RLC_StateSpaceExtraction.cpp">DP Ph1 RLC extraction&lt;/a>&lt;/li>
-&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/DP_Ph1_Composite_StateSpaceExtraction.cpp">DP Ph1 composite extraction&lt;/a>&lt;/li>
-&lt;/ul>
-&lt;p>Equivalent Python notebooks are available in
-&lt;a href="https://github.com/sogno-platform/dpsim/tree/master/examples/Notebooks/StateSpace">&lt;code>examples/Notebooks/StateSpace&lt;/code>&lt;/a>.&lt;/p></description></item><item><title>Docs: Attribute Usage Guidelines</title><link>https://sogno.energy/dpsim/docs/developer-guide/attributes-and-scheduling/attribute-usage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/attributes-and-scheduling/attribute-usage/</guid><description>
+&lt;/ul></description></item><item><title>Docs: Attribute Usage Guidelines</title><link>https://sogno.energy/dpsim/docs/developer-guide/attributes-and-scheduling/attribute-usage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/attributes-and-scheduling/attribute-usage/</guid><description>
 &lt;p>This page gives practical rules for deciding when a model variable should be a DPsim attribute. For details on the attribute mechanism itself, see &lt;a href="https://sogno.energy/dpsim/docs/developer-guide/attributes-and-scheduling/attributes/">attributes&lt;/a>.&lt;/p>
 &lt;h2 id="rule-of-thumb">Rule of Thumb&lt;/h2>
 &lt;p>Use an attribute if the value must be visible to DPsim infrastructure, for example logging, interfaces, Python access, string-based lookup, or scheduling.&lt;/p>
@@ -5119,7 +5193,68 @@ resolving the oscillation with small steps. For a component whose envelope varie
 fast carrier, the step size is then set by the envelope&amp;rsquo;s own bandwidth rather than by the carrier
 frequency. That is the entire accuracy argument for using an envelope domain here, and it fails for
 exactly the reason it succeeds: content outside the retained band around $\omega_s$ has no
-representation at all.&lt;/p></description></item><item><title>Docs: Real-Time</title><link>https://sogno.energy/dpsim/docs/user-guide/real-time/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/user-guide/real-time/</guid><description>
+representation at all.&lt;/p></description></item><item><title>Docs: State-Space Extraction</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/state-space-extraction/</link><pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/state-space-extraction/</guid><description>
+&lt;p>The method itself, what the extracted model means and where it is valid, is derived under
+&lt;a href="https://sogno.energy/dpsim/docs/concepts/state-space-extraction-theory/">state-space extraction&lt;/a>.
+This page covers enabling it and reading the result.&lt;/p>
+&lt;p>State-space extraction is optional and can be enabled through the &lt;code>Simulation&lt;/code> API. During simulation setup, the MNA solver creates an &lt;code>MNAStateSpaceExtractor&lt;/code>. During the solver task flow, a state-space extraction task uses the active direct linear solver to update the extracted discrete-time state matrix.&lt;/p>
+&lt;h2 id="main-classes">Main classes&lt;/h2>
+&lt;p>The implementation is organized around three main parts:&lt;/p>
+&lt;ul>
+&lt;li>&lt;code>MNAStateSpaceExtractor&lt;/code> assembles and stores the extracted discrete-time state matrix.&lt;/li>
+&lt;li>&lt;code>MNAStateSpaceContributor&lt;/code> represents the state-space contribution of one supported component.&lt;/li>
+&lt;li>&lt;code>MNAStateSpaceContributorFactory&lt;/code> creates contributors for supported MNA components.&lt;/li>
+&lt;/ul>
+&lt;p>The extractor is owned by the MNA solver. Component contributors are created during solver initialization and are used to stamp the local matrices needed for the MNA-coupled state-space formulation.&lt;/p>
+&lt;p>For the components that support extraction in each domain, see
+&lt;a href="https://sogno.energy/dpsim/docs/reference/state-space-extraction-support/">state-space extraction support&lt;/a>.&lt;/p>
+&lt;h2 id="usage">Usage&lt;/h2>
+&lt;p>In C++, state-space extraction can be enabled as follows. The example below
+uses EMT Ph3; replace &lt;code>Domain::EMT&lt;/code> with &lt;code>Domain::DP&lt;/code> for DP Ph1:&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-cpp" data-lang="cpp">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">Simulation&lt;/span> &lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Example&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">setDomain&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">Domain&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">::&lt;/span>&lt;span style="color:#000">EMT&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">setSolverType&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">Solver&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">::&lt;/span>&lt;span style="color:#000">Type&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">::&lt;/span>&lt;span style="color:#000">MNA&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">doStateSpaceExtraction&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87">true&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">run&lt;/span>&lt;span style="color:#000;font-weight:bold">();&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">const&lt;/span> &lt;span style="color:#204a87;font-weight:bold">auto&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">&amp;amp;&lt;/span>&lt;span style="color:#000">extractor&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">getStateSpaceExtractor&lt;/span>&lt;span style="color:#000;font-weight:bold">();&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#204a87;font-weight:bold">const&lt;/span> &lt;span style="color:#000">Matrix&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">&amp;amp;&lt;/span>&lt;span style="color:#000">Ad&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">extractor&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">getDiscreteStateMatrix&lt;/span>&lt;span style="color:#000;font-weight:bold">();&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>In Python, the corresponding API is shown below. Replace
+&lt;code>dpsimpy.Domain.EMT&lt;/code> with &lt;code>dpsimpy.Domain.DP&lt;/code> for DP Ph1:&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-python" data-lang="python">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">dpsimpy&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">Simulation&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#4e9a06">&amp;#34;Example&amp;#34;&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_domain&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">dpsimpy&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">Domain&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">EMT&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">set_solver&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">dpsimpy&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">Solver&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">MNA&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">do_state_space_extraction&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#204a87;font-weight:bold">True&lt;/span>&lt;span style="color:#000;font-weight:bold">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">run&lt;/span>&lt;span style="color:#000;font-weight:bold">()&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">extractor&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">get_state_space_extractor&lt;/span>&lt;span style="color:#000;font-weight:bold">()&lt;/span>
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">Ad&lt;/span> &lt;span style="color:#ce5c00;font-weight:bold">=&lt;/span> &lt;span style="color:#000">extractor&lt;/span>&lt;span style="color:#ce5c00;font-weight:bold">.&lt;/span>&lt;span style="color:#000">get_discrete_state_matrix&lt;/span>&lt;span style="color:#000;font-weight:bold">()&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="modal-analysis-of-the-extracted-model">Modal analysis of the extracted model&lt;/h2>
+&lt;p>&lt;code>StateSpaceModalAnalysis&lt;/code> is constructed from an &lt;code>MNAStateSpaceExtractor&lt;/code> and computes the modes of
+whatever the extractor last produced. The method is described under
+&lt;a href="https://sogno.energy/dpsim/docs/concepts/modal-analysis/">modal analysis&lt;/a>.&lt;/p>
+&lt;p>&lt;code>update()&lt;/code> runs &lt;code>Eigen::EigenSolver&lt;/code> on the discrete state matrix and throws if it does not converge.
+It then maps each discrete eigenvalue to the continuous plane with &lt;code>2 / dt * (z - 1) / (z + 1)&lt;/code> and
+keeps both sets, retrievable through &lt;code>getDiscreteEigenvalues&lt;/code> and &lt;code>getContinuousEigenvalues&lt;/code>.&lt;/p>
+&lt;p>Participation factors are the elementwise product of the right eigenvectors with the transpose of the
+left ones. They require inverting the right eigenvector matrix, so &lt;code>update()&lt;/code> throws with an explicit
+message when that matrix is singular. That happens for a defective state matrix, which is a property
+of the system rather than a numerical problem; the eigenvalues are still valid in that case, only the
+participation factors are unavailable.&lt;/p>
+&lt;p>&lt;code>setAnalysisFrame&lt;/code> selects between &lt;code>StateSpaceAnalysisFrame::Native&lt;/code>, which analyses the states as the
+components hold them, and &lt;code>GlobalDQ0&lt;/code>, which transforms into one common frame first. The second needs
+&lt;code>setGlobalDq0Frame(omega, theta0)&lt;/code>. &lt;code>getStateNames&lt;/code> returns names matching the frame in use, so a
+participation factor can be attributed to a named state rather than to an index.&lt;/p>
+&lt;h2 id="examples">Examples&lt;/h2>
+&lt;p>The feature is demonstrated in:&lt;/p>
+&lt;ul>
+&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/EMT_Ph3_RLC_StateSpaceExtraction.cpp">EMT Ph3 RLC extraction&lt;/a>&lt;/li>
+&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/EMT_Ph3_Composite_StateSpaceExtraction.cpp">EMT Ph3 composite extraction&lt;/a>&lt;/li>
+&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/DP_Ph1_RLC_StateSpaceExtraction.cpp">DP Ph1 RLC extraction&lt;/a>&lt;/li>
+&lt;li>&lt;a href="https://github.com/sogno-platform/dpsim/blob/master/dpsim/examples/cxx/StateSpace/DP_Ph1_Composite_StateSpaceExtraction.cpp">DP Ph1 composite extraction&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;p>Equivalent Python notebooks are available in
+&lt;a href="https://github.com/sogno-platform/dpsim/tree/master/examples/Notebooks/StateSpace">&lt;code>examples/Notebooks/StateSpace&lt;/code>&lt;/a>.&lt;/p></description></item><item><title>Docs: Real-Time</title><link>https://sogno.energy/dpsim/docs/user-guide/real-time/</link><pubDate>Thu, 13 Feb 2025 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/user-guide/real-time/</guid><description>
 &lt;p>Normally a simulation runs as fast as it can: a one-second study finishes in whatever time the
 solver needs. In a real-time simulation, one second of simulated time takes one second of wall clock
 time, no faster and no slower.&lt;/p>
@@ -5839,354 +5974,4 @@ reference is read as an input rather than solved simultaneously, it is the value
 step, which introduces a delay of one step into whatever loop the source closes. For a control loop
 that is usually acceptable and always worth knowing about; for a coupling between two solvers it is
 the central property of the method, and it is the subject of
-&lt;a href="https://sogno.energy/dpsim/docs/concepts/models/branches/">branches&lt;/a> where the same delay is used deliberately.&lt;/p></description></item><item><title>Docs: Component and Solver Initialization</title><link>https://sogno.energy/dpsim/docs/developer-guide/writing-a-model/initialization/</link><pubDate>Thu, 18 Jun 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/writing-a-model/initialization/</guid><description>
-&lt;p>Initialization is the phase between constructing the system topology and running the first timestep.
-Its job is to size the system matrices, derive initial state from power-flow results, register MNA tasks, and stamp static conductances.
-Two constraints drive its structure:&lt;/p>
-&lt;ul>
-&lt;li>The system matrix size depends on the total number of simulation nodes, including &lt;strong>virtual nodes&lt;/strong> declared by composite components and their sub-components. All virtual nodes must therefore be known &lt;em>before&lt;/em> the matrices are allocated.&lt;/li>
-&lt;li>Component parameter values (impedances, initial phasors) depend on terminal voltages and powers, which are only available &lt;em>after&lt;/em> a power-flow solve.&lt;/li>
-&lt;/ul>
-&lt;p>These two constraints impose an ordering that is captured in the solver&amp;rsquo;s initialization sequence.&lt;/p>
-&lt;hr>
-&lt;h2 id="mna-solver-initialization-sequence">MNA Solver Initialization Sequence&lt;/h2>
-&lt;p>&lt;code>MnaSolver::initialize()&lt;/code> executes the following steps in order.&lt;/p>
-&lt;div class="mermaid">
-flowchart TD
-start([Simulation::run]) --> init[MnaSolver::initialize]
-init --> s1["S1: identifyTopologyObjects()\nSort into mMNAComponents,\nmSimSignalComps, ..."]
-s1 --> s2["S2: createSubComponents() pre-pass\nRecursively instantiate sub-components\nso all virtual nodes exist"]
-s2 --> s3["S3: collectVirtualNodes()\nassignMatrixNodeIndices()\nMatrix size is now fixed"]
-s3 --> s4["S4: createEmptyVectors()\ncreateEmptySystemMatrix()"]
-s4 --> s5a["S5a: initializeFromNodesAndTerminals(freq)\nfor each SimPowerComp"]
-s5a --> s5b["S5b: initialize(omega, dt)\nfor each SimSignalComp"]
-s5b --> s5c["S5c: mnaInitialize(omega, dt, v)\nfor each MNAInterface component"]
-s5c --> cond{mSteadyStateInit?}
-cond -- yes --> s6["S6: steadyStateInitialization()\nIterate MNA until phasors converge"]
-s6 --> s7
-cond -- no --> s7["S7: setBehaviour(MNASimulation)\non all components"]
-s7 --> s8["S8: initializeSystem()\nStamp static elements,\ncompute LU factorizations"]
-s8 --> done([Ready for timesteps])
-&lt;/div>
-&lt;h3 id="step-1--identify-topology-objects">Step 1 — Identify topology objects&lt;/h3>
-&lt;p>&lt;code>identifyTopologyObjects()&lt;/code> iterates over &lt;code>SystemTopology::mComponents&lt;/code> and sorts each component into one of four lists:&lt;/p>
-&lt;table>
-&lt;thead>
-&lt;tr>
-&lt;th>List&lt;/th>
-&lt;th>Contents&lt;/th>
-&lt;/tr>
-&lt;/thead>
-&lt;tbody>
-&lt;tr>
-&lt;td>&lt;code>mMNAComponents&lt;/code>&lt;/td>
-&lt;td>Static MNA power components&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>mMNAIntfVariableComps&lt;/code>&lt;/td>
-&lt;td>Variable-stamp MNA components (e.g. under &lt;code>MNAVariableCompInterface&lt;/code>)&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>mMNAIntfSwitches&lt;/code>&lt;/td>
-&lt;td>Components with a switch interface&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>mSimSignalComps&lt;/code>&lt;/td>
-&lt;td>Signal components (&lt;code>SimSignalComp&lt;/code>)&lt;/td>
-&lt;/tr>
-&lt;/tbody>
-&lt;/table>
-&lt;p>Ground nodes are excluded here.&lt;/p>
-&lt;h3 id="step-2--create-sub-components-pre-pass">Step 2 — Create sub-components (pre-pass)&lt;/h3>
-&lt;p>Before the matrix can be sized, every composite component&amp;rsquo;s sub-component tree must be fully instantiated so that all virtual nodes are visible.
-The solver calls &lt;code>createSubComponents()&lt;/code> recursively on every MNA component:&lt;/p>
-&lt;ul>
-&lt;li>Only sub-components &lt;em>newly registered&lt;/em> by this call are recursed into, because eagerly-constructed sub-components (created in the constructor before &lt;code>connect()&lt;/code> has run) are not yet safe to recurse into.&lt;/li>
-&lt;li>This step is a pre-pass only — it must not set parameter values derived from terminal data or frequency.&lt;/li>
-&lt;/ul>
-&lt;p>For details on the three-stage composite lifecycle (&lt;code>createSubComponents&lt;/code>, &lt;code>initializeParentFromNodesAndTerminals&lt;/code>, &lt;code>mnaCompInitialize&lt;/code>), see &lt;a href="https://sogno.energy/dpsim/docs/developer-guide/writing-a-model/subcomponents/">Subcomponent Handling&lt;/a>.&lt;/p>
-&lt;h3 id="step-3--collect-virtual-nodes-and-assign-indices">Step 3 — Collect virtual nodes and assign indices&lt;/h3>
-&lt;p>&lt;code>collectVirtualNodes()&lt;/code> visits every component and calls &lt;code>virtualNodes()&lt;/code> to collect all virtual &lt;code>SimNode&lt;/code> objects, then appends them to the solver&amp;rsquo;s node list.
-&lt;code>assignMatrixNodeIndices()&lt;/code> then assigns a contiguous integer index to every simulation node (real and virtual), which determines the row/column layout of the system matrices.&lt;/p>
-&lt;p>After this step the matrix size is fixed.&lt;/p>
-&lt;h3 id="step-4--allocate-empty-matrices">Step 4 — Allocate empty matrices&lt;/h3>
-&lt;p>&lt;code>createEmptyVectors()&lt;/code> and &lt;code>createEmptySystemMatrix()&lt;/code> allocate the left-side vector, right-side vector, system matrix (dense or sparse depending on the solver variant), and switch-variant copies.
-For sparse solvers, &lt;code>mBaseSystemMatrix&lt;/code> and &lt;code>mLuFactorizations&lt;/code> are also allocated here, with one variant per switch combination.&lt;/p>
-&lt;h3 id="step-5--initialize-components-initializecomponents">Step 5 — Initialize components (&lt;code>initializeComponents&lt;/code>)&lt;/h3>
-&lt;p>This step has three sub-passes over the component lists.&lt;/p>
-&lt;h4 id="5a--power-components-initializefromnodesandterminals">5a — Power components: &lt;code>initializeFromNodesAndTerminals&lt;/code>&lt;/h4>
-&lt;p>For every &lt;code>SimPowerComp&amp;lt;VarType&amp;gt;&lt;/code> in &lt;code>mMNAComponents&lt;/code> and &lt;code>mMNAIntfVariableComps&lt;/code>:&lt;/p>
-&lt;ol>
-&lt;li>&lt;code>checkForUnconnectedTerminals()&lt;/code> validates connectivity.&lt;/li>
-&lt;li>If &lt;code>mInitFromNodesAndTerminals&lt;/code> is set (the default), &lt;code>initializeFromNodesAndTerminals(mSystem.mSystemFrequency)&lt;/code> is called.&lt;/li>
-&lt;/ol>
-&lt;p>This is where components read their terminal voltages and powers and derive physical parameters (impedances, initial phasor values, per-unit quantities).
-For composite components &lt;code>initializeFromNodesAndTerminals()&lt;/code> is &lt;code>final&lt;/code> in &lt;code>CompositePowerComp&lt;/code> and sequences the three lifecycle stages automatically; non-composite power components override it directly.&lt;/p>
-&lt;h4 id="5b--signal-components-initializeomega-timestep">5b — Signal components: &lt;code>initialize(omega, timeStep)&lt;/code>&lt;/h4>
-&lt;p>Each &lt;code>SimSignalComp&lt;/code> in &lt;code>mSimSignalComps&lt;/code> receives &lt;code>initialize(mSystem.mSystemOmega, mTimeStep)&lt;/code>.
-This is the hook for signal-domain components (regulators, governors, PSS blocks) to allocate their state buffers, set initial values, and wire up attribute connections.&lt;/p>
-&lt;div class="alert alert-warning" role="alert">
-&lt;h4 class="alert-heading">Watch out: do not name a hook initialize(Real)&lt;/h4>
-Do not use &lt;code>initialize(Real)&lt;/code> or &lt;code>initialize(Real, Real)&lt;/code> as a user-facing initialization hook
-for power components. Those signatures match the solver&amp;rsquo;s signal-component hook, so the solver
-calls them rather than the component author&amp;rsquo;s intent. Use &lt;code>initializeFromNodesAndTerminals()&lt;/code>
-or a named method such as &lt;code>initializeStates()&lt;/code> instead.
-&lt;/div>
-&lt;h4 id="5c--mna-components-mnainitialize">5c — MNA components: &lt;code>mnaInitialize&lt;/code>&lt;/h4>
-&lt;p>Each MNA component (including switches) receives &lt;code>mnaInitialize(omega, timeStep, leftVector)&lt;/code>.
-In &lt;code>MNASimPowerComp&lt;/code> this method:&lt;/p>
-&lt;ol>
-&lt;li>Clears and re-registers &lt;code>MNAPreStep&lt;/code> / &lt;code>MNAPostStep&lt;/code> tasks according to the &lt;code>hasPreStep&lt;/code> / &lt;code>hasPostStep&lt;/code> flags.&lt;/li>
-&lt;li>Initializes &lt;code>mRightVector&lt;/code> to zero with the correct size.&lt;/li>
-&lt;li>Calls &lt;code>mnaCompInitialize(omega, timeStep, leftVector)&lt;/code> on the component.&lt;/li>
-&lt;/ol>
-&lt;p>In &lt;code>mnaCompInitialize&lt;/code>, component classes call &lt;code>updateMatrixNodeIndices()&lt;/code> and perform any one-time MNA setup that requires the final node layout (e.g. allocating per-component history vectors sized to the system).&lt;/p>
-&lt;p>Nodes are initialized last via &lt;code>SimNode::initialize()&lt;/code>, which zeros the node voltage.&lt;/p>
-&lt;h3 id="step-6--optional-steady-state-initialization">Step 6 — Optional steady-state initialization&lt;/h3>
-&lt;p>If &lt;code>mSteadyStateInit&lt;/code> is set, &lt;code>steadyStateInitialization()&lt;/code> iterates the MNA solve until the phasor solution converges.
-The flag &lt;code>mIsInInitialization&lt;/code> is set to &lt;code>true&lt;/code> for this sub-phase so that components can distinguish initialization solves from simulation solves via &lt;code>mBehaviour&lt;/code> (see below).&lt;/p>
-&lt;h3 id="step-7--set-simulation-behaviour">Step 7 — Set simulation behaviour&lt;/h3>
-&lt;p>After initialization solves are complete, the solver calls &lt;code>setBehaviour(TopologicalPowerComp::Behaviour::MNASimulation)&lt;/code> on every &lt;code>TopologicalPowerComp&lt;/code> and &lt;code>setBehaviour(SimSignalComp::Behaviour::Simulation)&lt;/code> on every &lt;code>SimSignalComp&lt;/code>.&lt;/p>
-&lt;p>The &lt;code>Behaviour&lt;/code> enum (defined in &lt;code>TopologicalPowerComp&lt;/code>) has three values:&lt;/p>
-&lt;table>
-&lt;thead>
-&lt;tr>
-&lt;th>Value&lt;/th>
-&lt;th>When active&lt;/th>
-&lt;th>Typical use&lt;/th>
-&lt;/tr>
-&lt;/thead>
-&lt;tbody>
-&lt;tr>
-&lt;td>&lt;code>Behaviour::Initialization&lt;/code>&lt;/td>
-&lt;td>During PF steady-state init pass&lt;/td>
-&lt;td>Components may disable transient update equations&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>Behaviour::PFSimulation&lt;/code>&lt;/td>
-&lt;td>During PFSolver run&lt;/td>
-&lt;td>Activates power-flow-specific stamping&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>Behaviour::MNASimulation&lt;/code>&lt;/td>
-&lt;td>After &lt;code>initialize()&lt;/code> completes&lt;/td>
-&lt;td>Normal simulation; components should be in their run-time mode&lt;/td>
-&lt;/tr>
-&lt;/tbody>
-&lt;/table>
-&lt;p>Components that need different behaviour between initialization and simulation check &lt;code>mBehaviour&lt;/code> in their pre/post-step methods or in &lt;code>mnaCompPreStep&lt;/code>.&lt;/p>
-&lt;h3 id="step-8--initialize-system-matrices-initializesystem">Step 8 — Initialize system matrices (&lt;code>initializeSystem&lt;/code>)&lt;/h3>
-&lt;p>&lt;code>initializeSystem()&lt;/code> selects one of three paths:&lt;/p>
-&lt;ul>
-&lt;li>&lt;strong>Parallel frequencies&lt;/strong> (&lt;code>initializeSystemWithParallelFrequencies&lt;/code>): stamps each frequency into a separate thread.&lt;/li>
-&lt;li>&lt;strong>Variable matrix&lt;/strong> (&lt;code>initializeSystemWithVariableMatrix&lt;/code>): used by &lt;code>MnaSolverSysRecomp&lt;/code>; saves static switch matrices as base matrices and adds variable elements on top.&lt;/li>
-&lt;li>&lt;strong>Precomputed matrices&lt;/strong> (&lt;code>initializeSystemWithPrecomputedMatrices&lt;/code>): the common path. Calls &lt;code>switchedMatrixStamp()&lt;/code> for each switch combination, which iterates over all static MNA components and calls &lt;code>mnaApplySystemMatrixStamp()&lt;/code> and &lt;code>mnaApplyRightSideVectorStamp()&lt;/code>. LU factorizations are computed for each variant.&lt;/li>
-&lt;/ul>
-&lt;p>After this step the solver is ready to execute timesteps.&lt;/p>
-&lt;hr>
-&lt;h2 id="component-class-hierarchy-and-init-hooks">Component Class Hierarchy and Init Hooks&lt;/h2>
-&lt;p>The following diagram shows which initialization methods live in which class, and the override points for component authors.&lt;/p>
-&lt;div class="mermaid">
-classDiagram
-class TopologicalPowerComp {
-+Behaviour mBehaviour
-+setBehaviour(b)
-}
-class SimPowerComp~T~ {
-+initialize(Matrix frequencies)
-+initializeFromNodesAndTerminals(Real freq)
-+virtualNodes()
-}
-class MNASimPowerComp~T~ {
-+mnaInitialize(omega, dt, v) final
-+mnaCompInitialize(omega, dt, v)*
-+mnaCompApplySystemMatrixStamp()*
-+mnaCompPreStep()*
-+mnaCompPostStep()*
-}
-class CompositePowerComp~T~ {
-+createSubComponents()*
-+initializeFromNodesAndTerminals(freq) final
-+initializeParentFromNodesAndTerminals(freq)*
-+mnaParentInitialize(omega, dt, v)*
-+mnaParentPreStep()*
-+mnaParentPostStep()*
-}
-class SimSignalComp {
-+initialize(Real omega, Real dt)*
-}
-TopologicalPowerComp &lt;|-- SimPowerComp
-SimPowerComp &lt;|-- MNASimPowerComp
-MNASimPowerComp &lt;|-- CompositePowerComp
-&lt;/div>
-&lt;p>Methods marked &lt;code>*&lt;/code> are the virtual override points for component authors.
-Methods marked &lt;code>final&lt;/code> must not be overridden; the base class sequences them correctly.&lt;/p>
-&lt;hr>
-&lt;h2 id="component-method-contracts">Component Method Contracts&lt;/h2>
-&lt;p>The table below summarizes which initialization method has which responsibilities. A tick means the operation &lt;em>belongs&lt;/em> in that method; a cross means it must not appear there.&lt;/p>
-&lt;table>
-&lt;thead>
-&lt;tr>
-&lt;th>Responsibility&lt;/th>
-&lt;th style="text-align:center">Constructor / &lt;code>setParameters&lt;/code>&lt;/th>
-&lt;th style="text-align:center">&lt;code>createSubComponents&lt;/code>&lt;/th>
-&lt;th style="text-align:center">&lt;code>initializeFromNodesAndTerminals&lt;/code>&lt;/th>
-&lt;th style="text-align:center">&lt;code>mnaCompInitialize&lt;/code>&lt;/th>
-&lt;/tr>
-&lt;/thead>
-&lt;tbody>
-&lt;tr>
-&lt;td>Declare virtual node count&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Allocate sub-component objects&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>connect()&lt;/code> sub-components to virtual nodes&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>&lt;code>addMNASubComponent()&lt;/code> registration&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Read terminal voltage / power&lt;/td>
-&lt;td style="text-align:center">✗&lt;/td>
-&lt;td style="text-align:center">✗&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Read system frequency&lt;/td>
-&lt;td style="text-align:center">✗&lt;/td>
-&lt;td style="text-align:center">✗&lt;/td>
-&lt;td style="text-align:center">✓ (via argument)&lt;/td>
-&lt;td style="text-align:center">✓ (via &lt;code>omega&lt;/code>)&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Compute impedance / admittance&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✗&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Call &lt;code>setParameters()&lt;/code> on sub-components&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Call &lt;code>updateMatrixNodeIndices()&lt;/code>&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Allocate per-step vectors (history, right vector)&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✓&lt;/td>
-&lt;/tr>
-&lt;tr>
-&lt;td>Register MNA tasks (handled by base class)&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">—&lt;/td>
-&lt;td style="text-align:center">✓ (via &lt;code>mnaCompInitialize&lt;/code>)&lt;/td>
-&lt;/tr>
-&lt;/tbody>
-&lt;/table>
-&lt;h3 id="common-pitfalls">Common pitfalls&lt;/h3>
-&lt;ul>
-&lt;li>&lt;strong>Accessing terminals in the constructor or &lt;code>createSubComponents&lt;/code>&lt;/strong>: terminal data (initial voltage, connected power) is not yet populated. The topology is set up but power-flow has not run.&lt;/li>
-&lt;li>&lt;strong>Accessing &lt;code>mFrequencies(0,0)&lt;/code> in &lt;code>createSubComponents&lt;/code>&lt;/strong>: the system frequency matrix is set on &lt;code>SimPowerComp&lt;/code> via &lt;code>initialize(Matrix)&lt;/code> which only runs later. Use the &lt;code>frequency&lt;/code> argument passed to &lt;code>initializeParentFromNodesAndTerminals&lt;/code> or the &lt;code>omega&lt;/code> argument in &lt;code>mnaCompInitialize&lt;/code>.&lt;/li>
-&lt;li>&lt;strong>Zero-valued shunt branches&lt;/strong>: a capacitor or reactor with zero admittance injects a zero row/column into the system matrix, which makes the LU factorization singular. Guard with a strict &lt;code>&amp;gt; 0&lt;/code> check and omit the branch rather than inserting a zero stamp.&lt;/li>
-&lt;/ul>
-&lt;div class="alert alert-warning" role="alert">
-&lt;h4 class="alert-heading">Watch out: virtual nodes must exist before the solver collects them&lt;/h4>
-A virtual node created for the first time &lt;em>after&lt;/em> &lt;code>collectVirtualNodes()&lt;/code> (step 3) never gets a
-matrix index, and the solver then crashes or silently produces wrong results. Declare every virtual
-node in the constructor or in &lt;code>setParameters()&lt;/code>.
-&lt;/div>
-&lt;hr>
-&lt;h2 id="composite-component-initialization-sequence">Composite Component Initialization Sequence&lt;/h2>
-&lt;p>The following diagram shows how the solver and a composite component interact during initialization. For further details see &lt;a href="https://sogno.energy/dpsim/docs/developer-guide/writing-a-model/subcomponents/">Subcomponent Handling&lt;/a>.&lt;/p>
-&lt;div class="mermaid">
-sequenceDiagram
-participant MNA as MnaSolver
-participant CC as CompositePowerComp
-participant SC as SubComponent
-Note over MNA,SC: Step 2 - pre-pass (topology only)
-MNA->>CC: createSubComponents()
-CC->>SC: make_shared + connect() + addMNASubComponent()
-Note over MNA,SC: Step 3 - matrix sizing
-MNA->>CC: collectVirtualNodes()
-MNA->>MNA: assignMatrixNodeIndices()
-Note over MNA,SC: Step 5a - parameterization
-MNA->>CC: initializeFromNodesAndTerminals(freq)
-CC->>CC: createSubComponents() idempotent guard
-CC->>CC: initializeParentFromNodesAndTerminals(freq)
-CC->>SC: initialize(frequencies)
-CC->>SC: initializeFromNodesAndTerminals(freq)
-Note over MNA,SC: Step 5c - MNA setup
-MNA->>CC: mnaInitialize(omega, dt, v)
-CC->>SC: mnaInitialize(omega, dt, v)
-CC->>CC: mnaParentInitialize(omega, dt, v)
-&lt;/div>
-&lt;hr>
-&lt;h2 id="pfsolver-initialization">PFSolver Initialization&lt;/h2>
-&lt;p>&lt;code>PFSolver::initialize()&lt;/code> follows a simpler sequence because it operates only on single-phase SP components with no sub-component tree and does not need a &lt;code>createSubComponents&lt;/code> pre-pass.&lt;/p>
-&lt;div class="mermaid">
-flowchart TD
-pf[PFSolver::initialize] --> p1[Classify components\ninto generator/load/line/... lists]
-p1 --> p2[setBaseApparentPower\nCompute per-unit base]
-p2 --> p3[assignMatrixNodeIndices]
-p3 --> p4[initializeComponents\ninitializeFromNodesAndTerminals\ncalculatePerUnitParameters]
-p4 --> p5[determinePFBusType\nPQ / PV / VD]
-p5 --> p6[determineNodeBaseVoltages]
-p6 --> p7[composeAdmittanceMatrix\nBuild Y-bus]
-p7 --> done([Ready to solve power flow])
-&lt;/div>
-&lt;p>&lt;code>PFSolver::setSolverAndComponentBehaviour()&lt;/code> is the equivalent of Step 7 for the MNA solver: it calls &lt;code>setBehaviour(Behaviour::PFSimulation)&lt;/code> or &lt;code>setBehaviour(Behaviour::Initialization)&lt;/code> on all components to allow them to switch stamping modes.&lt;/p>
-&lt;hr>
-&lt;h2 id="known-design-issues-issue-59">Known Design Issues (issue #59)&lt;/h2>
-&lt;p>The following areas were identified in &lt;a href="https://github.com/sogno-platform/dpsim/issues/59">GitHub issue #59&lt;/a> as needing improvement.&lt;/p>
-&lt;h3 id="simpowercompinitializematrix-frequencies-naming-clash">&lt;code>SimPowerComp::initialize(Matrix frequencies)&lt;/code> naming clash&lt;/h3>
-&lt;p>&lt;code>SimPowerComp&amp;lt;T&amp;gt;::initialize(Matrix frequencies)&lt;/code> is called by the solver to propagate frequency information down the component tree.
-&lt;div class="alert alert-warning" role="alert">
-&lt;h4 class="alert-heading">Watch out: overriding this hook makes you responsible for the base call&lt;/h4>
-It is &lt;em>not&lt;/em> a hook for component authors — a component that overrides it takes over responsibility for calling the base class version, which is easy to forget.
-&lt;/div>
-The recommended path is:&lt;/p>
-&lt;ul>
-&lt;li>For power components, use &lt;code>initializeFromNodesAndTerminals()&lt;/code> or &lt;code>initializeParentFromNodesAndTerminals()&lt;/code>.&lt;/li>
-&lt;li>For signal components, use the &lt;code>initialize(Real omega, Real timeStep)&lt;/code> hook provided by &lt;code>SimSignalComp&lt;/code>.&lt;/li>
-&lt;li>For anything else (e.g. setting up state-space matrices), add a named helper called from one of the above.&lt;/li>
-&lt;/ul>
-&lt;p>The base implementation of &lt;code>SimPowerComp::initialize(Matrix)&lt;/code> should be renamed to something that cannot be accidentally overridden (e.g. &lt;code>propagateFrequencies()&lt;/code>), and an &lt;code>override&lt;/code> guard should be added to catch accidental overrides.&lt;/p>
-&lt;h3 id="sub-component-construction-in-constructors">Sub-component construction in constructors&lt;/h3>
-&lt;p>Some components create and register sub-components eagerly in their constructor before &lt;code>connect()&lt;/code> has been called on those sub-components.
-This works today because the solver&amp;rsquo;s &lt;code>createSubComponents&lt;/code> pre-pass skips already-registered sub-components, but it couples topology creation to object construction and makes components harder to reason about.
-The long-term goal is to migrate all sub-component construction to &lt;code>createSubComponents()&lt;/code>, giving a clear rule: the constructor only allocates and the topology stage wires.&lt;/p>
-&lt;h3 id="signal-component-initialize-not-sequenced-with-power-flow">Signal component &lt;code>initialize&lt;/code> not sequenced with power flow&lt;/h3>
-&lt;p>Signal components receive &lt;code>initialize(omega, timeStep)&lt;/code> &lt;em>after&lt;/em> &lt;code>initializeFromNodesAndTerminals&lt;/code> on power components but &lt;em>before&lt;/em> the MNA tasks are registered.
-If a signal component&amp;rsquo;s initial state depends on the power-flow solution (e.g. an exciter initializing to match the generator terminal voltage), it must read the relevant attribute values directly — there is no formal mechanism today to express this dependency in the initialization sequence.
-A future improvement would be to give signal components access to the settled power-flow solution before their &lt;code>initialize&lt;/code> is called.&lt;/p></description></item></channel></rss>
+&lt;a href="https://sogno.energy/dpsim/docs/concepts/models/branches/">branches&lt;/a> where the same delay is used deliberately.&lt;/p></description></item></channel></rss>

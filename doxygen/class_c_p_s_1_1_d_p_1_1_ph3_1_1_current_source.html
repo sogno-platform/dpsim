@@ -139,8 +139,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab2ac7c4c0ee8bd787d4f0f5e55506f2d" id="r_ab2ac7c4c0ee8bd787d4f0f5e55506f2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2ac7c4c0ee8bd787d4f0f5e55506f2d">setCurrentRef</a> (<a class="el" href="namespace_c_p_s.html#ab73adea852da41581c8fb6965d891567">MatrixComp</a> currentRef)</td></tr>
 <tr class="memdesc:ab2ac7c4c0ee8bd787d4f0f5e55506f2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the reference through the public attribute interface and mark it explicit.  <br /></td></tr>
 <tr class="separator:ab2ac7c4c0ee8bd787d4f0f5e55506f2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3feb6f5239296707995b83e00ff3fa53" id="r_a3feb6f5239296707995b83e00ff3fa53"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3feb6f5239296707995b83e00ff3fa53">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="separator:a3feb6f5239296707995b83e00ff3fa53"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1c074abd6540add4563318c4f485638" id="r_aa1c074abd6540add4563318c4f485638"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1c074abd6540add4563318c4f485638">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aab0bf0401a097ee2b253a9a6fc328101">::Ptr</a> leftVector) override</td></tr>
-<tr class="memdesc:aa1c074abd6540add4563318c4f485638"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes internal variables of the component.  <br /></td></tr>
 <tr class="separator:aa1c074abd6540add4563318c4f485638"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8112c7b1614aff4606763f6f8a2ace72" id="r_a8112c7b1614aff4606763f6f8a2ace72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8112c7b1614aff4606763f6f8a2ace72">mnaCompApplyRightSideVectorStamp</a> (<a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &amp;rightVector) override</td></tr>
 <tr class="memdesc:a8112c7b1614aff4606763f6f8a2ace72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps right side (source) vector.  <br /></td></tr>
@@ -834,8 +835,6 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Initializes internal variables of the component. </p>
-
 <p class="definition">Definition at line <a class="el" href="_d_p___ph3___current_source_8cpp_source.html#l00075">75</a> of file <a class="el" href="_d_p___ph3___current_source_8cpp_source.html">DP_Ph3_CurrentSource.cpp</a>.</p>
 
 </div>
@@ -970,7 +969,37 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#ad8eddb2e8ba54f907e9b31a4b2864f2e">CPS::MNAInterface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph3___current_source_8h_source.html#l00051">51</a> of file <a class="el" href="_d_p___ph3___current_source_8h_source.html">DP_Ph3_CurrentSource.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___current_source_8h_source.html#l00053">53</a> of file <a class="el" href="_d_p___ph3___current_source_8h_source.html">DP_Ph3_CurrentSource.h</a>.</p>
+
+</div>
+</div>
+<a id="a3feb6f5239296707995b83e00ff3fa53" name="a3feb6f5239296707995b83e00ff3fa53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3feb6f5239296707995b83e00ff3fa53">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph3::CurrentSource::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Initializes internal variables of the component Nothing here depends on the timestep. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___current_source_8h_source.html#l00048">48</a> of file <a class="el" href="_d_p___ph3___current_source_8h_source.html">DP_Ph3_CurrentSource.h</a>.</p>
 
 </div>
 </div>

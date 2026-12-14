@@ -125,6 +125,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a9a538922bd2b41d2c7cd3e360173faf3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac528c9eb95eff98a99a5611df2117a6f" id="r_ac528c9eb95eff98a99a5611df2117a6f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac528c9eb95eff98a99a5611df2117a6f">setMultisamplingRate</a> (<a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> rate)</td></tr>
 <tr class="separator:ac528c9eb95eff98a99a5611df2117a6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace27e4f14a668f7b7564fe8e0ab9b170" id="r_ace27e4f14a668f7b7564fe8e0ab9b170"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace27e4f14a668f7b7564fe8e0ab9b170">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="separator:ace27e4f14a668f7b7564fe8e0ab9b170"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afefb8b94f3b5804d04081f21468d52df" id="r_afefb8b94f3b5804d04081f21468d52df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afefb8b94f3b5804d04081f21468d52df">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aab0bf0401a097ee2b253a9a6fc328101">::Ptr</a> leftVector) override</td></tr>
 <tr class="memdesc:afefb8b94f3b5804d04081f21468d52df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes variables of component.  <br /></td></tr>
 <tr class="separator:afefb8b94f3b5804d04081f21468d52df"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1091,6 +1093,36 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="ace27e4f14a668f7b7564fe8e0ab9b170" name="ace27e4f14a668f7b7564fe8e0ab9b170"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace27e4f14a668f7b7564fe8e0ab9b170">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph3::SynchronGeneratorDQTrapez::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Re-derives the timestep-dependent quantities and converts the history terms. False if the component cannot follow. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___synchron_generator_d_q_trapez_8h_source.html#l00028">28</a> of file <a class="el" href="_d_p___ph3___synchron_generator_d_q_trapez_8h_source.html">DP_Ph3_SynchronGeneratorDQTrapez.h</a>.</p>
+
+</div>
+</div>
 <a id="ac528c9eb95eff98a99a5611df2117a6f" name="ac528c9eb95eff98a99a5611df2117a6f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac528c9eb95eff98a99a5611df2117a6f">&#9670;&#160;</a></span>setMultisamplingRate()</h2>
 
@@ -1159,7 +1191,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph3___synchron_generator_d_q_trapez_8h_source.html#l00040">40</a> of file <a class="el" href="_d_p___ph3___synchron_generator_d_q_trapez_8h_source.html">DP_Ph3_SynchronGeneratorDQTrapez.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___synchron_generator_d_q_trapez_8h_source.html#l00047">47</a> of file <a class="el" href="_d_p___ph3___synchron_generator_d_q_trapez_8h_source.html">DP_Ph3_SynchronGeneratorDQTrapez.h</a>.</p>
 
 </div>
 </div>

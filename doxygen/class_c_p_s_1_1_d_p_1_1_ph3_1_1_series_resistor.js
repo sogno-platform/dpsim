@@ -9,5 +9,6 @@ var class_c_p_s_1_1_d_p_1_1_ph3_1_1_series_resistor =
     [ "mnaCompInitialize", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_series_resistor.html#afb2f11fc72c641e04c6397b4ff1d6196", null ],
     [ "mnaCompPostStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_series_resistor.html#a84ae92ba1cb448fbf04c4a75493e7761", null ],
     [ "mnaCompUpdateCurrent", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_series_resistor.html#a76f7938627b76f840b46fbfa05db3c8a", null ],
-    [ "mnaCompUpdateVoltage", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_series_resistor.html#a8c6d08e7c7093097321dc41e2f930903", null ]
+    [ "mnaCompUpdateVoltage", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_series_resistor.html#a8c6d08e7c7093097321dc41e2f930903", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_series_resistor.html#a8715af35b41ab689999fcc8001d64918", null ]
 ];

@@ -15,6 +15,7 @@ For worked examples of finished models, see
 &lt;p>The &lt;a href="https://sogno.energy/dpsim/docs/developer-guide/solvers/mna-solver/">MNA solver&lt;/a> is the default and the one almost every simulation
 uses; a component&amp;rsquo;s side of it is under
 &lt;a href="https://sogno.energy/dpsim/docs/developer-guide/writing-a-model/mnainterface/">interfacing with the MNA solver&lt;/a>.
+Changing its time step during a run is an extension of it rather than a solver of its own.
 The remaining pages cover the powerflow solver, the alternatives to nodal analysis, the linear
 algebra backends, and the state-space model that can be recovered from a running simulation.&lt;/p>
 &lt;p>The methods themselves are derived under

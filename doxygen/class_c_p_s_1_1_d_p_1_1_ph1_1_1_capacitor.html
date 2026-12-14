@@ -153,6 +153,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aaaf21f59cb097dd919e7653ad36c8981" id="r_aaaf21f59cb097dd919e7653ad36c8981"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaaf21f59cb097dd919e7653ad36c8981">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aab0bf0401a097ee2b253a9a6fc328101">::Ptr</a> leftVector) override</td></tr>
 <tr class="memdesc:aaaf21f59cb097dd919e7653ad36c8981"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes internal variables of the component.  <br /></td></tr>
 <tr class="separator:aaaf21f59cb097dd919e7653ad36c8981"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace6b6c9b3779a9d5a0f3106751f90d60" id="r_ace6b6c9b3779a9d5a0f3106751f90d60"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace6b6c9b3779a9d5a0f3106751f90d60">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="separator:ace6b6c9b3779a9d5a0f3106751f90d60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a78ac54a121eeea9dc01cd94f6acb6298" id="r_a78ac54a121eeea9dc01cd94f6acb6298"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78ac54a121eeea9dc01cd94f6acb6298">mnaCompInitializeHarm</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, std::vector&lt; <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#aab0bf0401a097ee2b253a9a6fc328101">::Ptr</a> &gt; leftVector) override</td></tr>
 <tr class="separator:a78ac54a121eeea9dc01cd94f6acb6298"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a17cbe27984cec5a647429c42a0015862" id="r_a17cbe27984cec5a647429c42a0015862"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17cbe27984cec5a647429c42a0015862">mnaCompApplySystemMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix) override</td></tr>
@@ -778,7 +780,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Add MNA post step dependencies. </p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00240">240</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00263">263</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -818,7 +820,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a4a50587b34a513feb30110967229e38f">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00226">226</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00249">249</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -849,7 +851,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a792887c047e5740eacf1bbd4c272b148">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00163">163</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00186">186</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -882,7 +884,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a88055290646b0598be46697f5993e205">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00211">211</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00234">234</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -911,7 +913,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a96e280820f92dab6d230346dc76ed41b">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00193">193</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00216">216</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -942,7 +944,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a6b9663a235e9de1dc1997513ae343353">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00145">145</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00168">168</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -975,7 +977,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#af5dd27ac9cab452af8d19376e05cce87">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00155">155</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00178">178</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1013,7 +1015,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Initializes internal variables of the component. </p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00085">85</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00108">108</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1049,7 +1051,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00118">118</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00141">141</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1087,7 +1089,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>MNA post step operations. </p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00250">250</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00273">273</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1122,7 +1124,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a0da06b857423f40b6a8143e5a5abff3d">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00236">236</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00259">259</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1153,7 +1155,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a82fb36cf23e8e2eca8d52fc1f02ba473">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00302">302</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00325">325</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1172,7 +1174,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00312">312</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00335">335</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1203,7 +1205,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#a3e08c6d99dbfc258bf62d81a53e12776">CPS::MNASimPowerComp&lt; Complex &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00267">267</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00290">290</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>
@@ -1226,7 +1228,37 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00286">286</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00309">309</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ace6b6c9b3779a9d5a0f3106751f90d60" name="ace6b6c9b3779a9d5a0f3106751f90d60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace6b6c9b3779a9d5a0f3106751f90d60">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool DP::Ph1::Capacitor::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Re-derives the timestep-dependent quantities and converts the history terms. False if the component cannot follow. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html#l00085">85</a> of file <a class="el" href="_d_p___ph1___capacitor_8cpp_source.html">DP_Ph1_Capacitor.cpp</a>.</p>
 
 </div>
 </div>

@@ -144,8 +144,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:add861ade63b8ad154da38274ad729c02" id="r_add861ade63b8ad154da38274ad729c02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add861ade63b8ad154da38274ad729c02">setParameters</a> (<a class="el" href="namespace_c_p_s.html#ab73adea852da41581c8fb6965d891567">MatrixComp</a> voltageRef, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> srcFreq=0.0)</td></tr>
 <tr class="memdesc:add861ade63b8ad154da38274ad729c02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Setter for reference voltage parameters.  <br /></td></tr>
 <tr class="separator:add861ade63b8ad154da38274ad729c02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90bad175fd5331b4c9b24e739c383eee" id="r_a90bad175fd5331b4c9b24e739c383eee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90bad175fd5331b4c9b24e739c383eee">mnaParentUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="separator:a90bad175fd5331b4c9b24e739c383eee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9f52fd76efe514ff655e9c2f4ef7a16a" id="r_a9f52fd76efe514ff655e9c2f4ef7a16a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f52fd76efe514ff655e9c2f4ef7a16a">mnaParentApplyRightSideVectorStamp</a> (<a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &amp;rightVector) override</td></tr>
-<tr class="memdesc:a9f52fd76efe514ff655e9c2f4ef7a16a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps right side (source) vector.  <br /></td></tr>
 <tr class="separator:a9f52fd76efe514ff655e9c2f4ef7a16a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab9f995e104c6b4e6a92e09ce68ed37ea" id="r_ab9f995e104c6b4e6a92e09ce68ed37ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9f995e104c6b4e6a92e09ce68ed37ea">mnaCompUpdateCurrent</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector) override</td></tr>
 <tr class="memdesc:ab9f995e104c6b4e6a92e09ce68ed37ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns current through the component.  <br /></td></tr>
@@ -208,6 +209,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4715fb765c88e13259cb2a6492450c91 inherit pub_methods_class_c_p_s_1_1_composite_power_comp" id="r_a4715fb765c88e13259cb2a6492450c91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_c_p_s_1_1_composite_power_comp.html#a4715fb765c88e13259cb2a6492450c91">mnaCompAddPostStepDependencies</a> (<a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;prevStepDependencies, <a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;attributeDependencies, <a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;modifiedAttributes, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_composite_power_comp.html#a707ca832f3ea093c4cb430c5466cc823">::Ptr</a> &amp;leftVector) override</td></tr>
 <tr class="memdesc:a4715fb765c88e13259cb2a6492450c91 inherit pub_methods_class_c_p_s_1_1_composite_power_comp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add MNA post step dependencies.  <br /></td></tr>
 <tr class="separator:a4715fb765c88e13259cb2a6492450c91 inherit pub_methods_class_c_p_s_1_1_composite_power_comp"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5aec6e6645aaf651b2b198f4ecf009c inherit pub_methods_class_c_p_s_1_1_composite_power_comp" id="r_ab5aec6e6645aaf651b2b198f4ecf009c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_c_p_s_1_1_composite_power_comp.html#ab5aec6e6645aaf651b2b198f4ecf009c">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override final</td></tr>
+<tr class="separator:ab5aec6e6645aaf651b2b198f4ecf009c inherit pub_methods_class_c_p_s_1_1_composite_power_comp"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abbc033aef2d5b43ca47ca80d6e2c7f96 inherit pub_methods_class_c_p_s_1_1_composite_power_comp" id="r_abbc033aef2d5b43ca47ca80d6e2c7f96"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_c_p_s_1_1_composite_power_comp.html#abbc033aef2d5b43ca47ca80d6e2c7f96">mnaParentInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_composite_power_comp.html#a707ca832f3ea093c4cb430c5466cc823">::Ptr</a> leftVector)</td></tr>
 <tr class="separator:abbc033aef2d5b43ca47ca80d6e2c7f96 inherit pub_methods_class_c_p_s_1_1_composite_power_comp"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaf6925fdfa9537fd49985a00b8dfa8df inherit pub_methods_class_c_p_s_1_1_composite_power_comp" id="r_aaf6925fdfa9537fd49985a00b8dfa8df"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_c_p_s_1_1_composite_power_comp.html#aaf6925fdfa9537fd49985a00b8dfa8df">mnaParentPostStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> time, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> timeStepCount, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_composite_power_comp.html#a707ca832f3ea093c4cb430c5466cc823">::Ptr</a> &amp;leftVector)</td></tr>
@@ -949,8 +952,6 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Stamps right side (source) vector. </p>
-
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_composite_power_comp.html#a20ad08b7ba5e3ea61dcf186498afd795">CPS::CompositePowerComp&lt; Complex &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph3___network_injection_8cpp_source.html#l00107">107</a> of file <a class="el" href="_d_p___ph3___network_injection_8cpp_source.html">DP_Ph3_NetworkInjection.cpp</a>.</p>
@@ -1092,6 +1093,36 @@ Additional Inherited Members</h2></td></tr>
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_composite_power_comp.html#aec0167e51c7ef78899a86b0c7f3746cc">CPS::CompositePowerComp&lt; Complex &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph3___network_injection_8cpp_source.html#l00129">129</a> of file <a class="el" href="_d_p___ph3___network_injection_8cpp_source.html">DP_Ph3_NetworkInjection.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a90bad175fd5331b4c9b24e739c383eee" name="a90bad175fd5331b4c9b24e739c383eee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90bad175fd5331b4c9b24e739c383eee">&#9670;&#160;</a></span>mnaParentUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph3::NetworkInjection::mnaParentUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Stamps right side (source) vector Holds nothing derived from the timestep. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_composite_power_comp.html#a397460fd07aaafd59087dc53984101cd">CPS::CompositePowerComp&lt; Complex &gt;</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___network_injection_8h_source.html#l00062">62</a> of file <a class="el" href="_d_p___ph3___network_injection_8h_source.html">DP_Ph3_NetworkInjection.h</a>.</p>
 
 </div>
 </div>

@@ -14,6 +14,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series =
     [ "mnaCompPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series.html#a53d4d4142c4ac92595edb4a98daeb0a9", null ],
     [ "mnaCompUpdateCurrent", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series.html#afce01ae7286eb9fce613214b769605b6", null ],
     [ "mnaCompUpdateVoltage", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series.html#abc83075cade61602d92fa9f98b7903b9", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series.html#aaf07b23e435fe7d68ed9b56c036b8d4d", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series.html#ac03e7c1e9316f851878fe5562867074a", null ],
     [ "mEquivCond", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series.html#af63d850f85a895834a1a1e48e60ead59", null ],
     [ "mEquivCurrent", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_res_ind_series.html#ab6fb4b36c8be5183a3a90de76c6ce801", null ],

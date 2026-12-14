@@ -5,6 +5,7 @@ var class_d_psim_1_1_mna_solver =
     [ "addRightVectorStamp", "class_d_psim_1_1_mna_solver.html#ac110c4eeda3dcd602930346a11830b6e", null ],
     [ "addRightVectorStamps", "class_d_psim_1_1_mna_solver.html#a1cdd6f447ecb9500acc0d1bfefc918b9", null ],
     [ "assignMatrixNodeIndices", "class_d_psim_1_1_mna_solver.html#abefb21e1d88c529189f275d80879d64f", null ],
+    [ "checkTimeStepUpdate", "class_d_psim_1_1_mna_solver.html#ad0c0cd96182853a699e26bfa0049a0b0", null ],
     [ "collectVirtualNodes", "class_d_psim_1_1_mna_solver.html#ab03dffed32cf486aeb00bd454f6d4a78", null ],
     [ "createEmptySystemMatrix", "class_d_psim_1_1_mna_solver.html#accbf908bfd0ea3b2d5ac8dbd94ad5ced", null ],
     [ "createEmptyVectors", "class_d_psim_1_1_mna_solver.html#aec6cf31c8645bf255277beb85ce812ea", null ],
@@ -32,6 +33,7 @@ var class_d_psim_1_1_mna_solver =
     [ "leftSideVector", "class_d_psim_1_1_mna_solver.html#a3057d0fa75dd3f3ca41c54281842c478", null ],
     [ "log", "class_d_psim_1_1_mna_solver.html#a5e1ed4449c74fcbfe4f68e8576aee3d4", null ],
     [ "logSystemMatrices", "class_d_psim_1_1_mna_solver.html#a3f3289675b396ccbe3a4f72437631377", null ],
+    [ "refreshStaticMatrixStamp", "class_d_psim_1_1_mna_solver.html#ac90e00fa64b9586a682853885a004cc3", null ],
     [ "resolveSystemMatrixRecomputationMode", "class_d_psim_1_1_mna_solver.html#a077d48c70718b3f3a69ae58a2646aa90", null ],
     [ "rightSideVector", "class_d_psim_1_1_mna_solver.html#a0e807ac5a9b4de28508b916b7d70a8af", null ],
     [ "setSystem", "class_d_psim_1_1_mna_solver.html#a04a2257153fd76d465b78131c73fd4f7", null ],
@@ -45,6 +47,7 @@ var class_d_psim_1_1_mna_solver =
     [ "switchedMatrixStamp", "class_d_psim_1_1_mna_solver.html#a57fea0cb76da46085539b59b0e87e8c2", null ],
     [ "switchedMatrixStamp", "class_d_psim_1_1_mna_solver.html#a712caed0fbf4c18dd53dc6fc069fe4c9", null ],
     [ "updateSwitchStatus", "class_d_psim_1_1_mna_solver.html#a7bf9fb141c483f932de2073ca8f64547", null ],
+    [ "updateTimeStep", "class_d_psim_1_1_mna_solver.html#ad89e0b99e7ea1d100b69dcc301b7bce9", null ],
     [ "mCurrentSwitchStatus", "class_d_psim_1_1_mna_solver.html#a007a6293fcda4cdc47be380685b4fc9b", null ],
     [ "mDomain", "class_d_psim_1_1_mna_solver.html#a04b00295551c86652e0d35078f475357", null ],
     [ "mFactorizeTimes", "class_d_psim_1_1_mna_solver.html#a411dde59b4d9733b99875ef6f411d3f3", null ],
@@ -84,6 +87,7 @@ var class_d_psim_1_1_mna_solver =
     [ "mSwitchTimeIndex", "class_d_psim_1_1_mna_solver.html#a6a8be8b5d1fc96ec711742d348139764", null ],
     [ "mSyncGen", "class_d_psim_1_1_mna_solver.html#a640ee78c6e1a5c2237702c4dfc9d41fb", null ],
     [ "mSystem", "class_d_psim_1_1_mna_solver.html#a27f136ea59231eb91018f0c3f69661c3", null ],
+    [ "mTimeStepUpdateChecked", "class_d_psim_1_1_mna_solver.html#add17cde43bd501c9fb5870911af98e9d", null ],
     [ "mVariableCompAlwaysDirty", "class_d_psim_1_1_mna_solver.html#a330dd3c3dd7b6dcaf1527290a7134f6d", null ],
     [ "mVariableComps", "class_d_psim_1_1_mna_solver.html#a89871661065c310cb04d19b3d7983f7a", null ]
 ];

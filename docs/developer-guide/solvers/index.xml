@@ -36,6 +36,9 @@ practice, since the enumeration grows as two to the power of that number.&lt;/p>
 &lt;p>&lt;code>solveWithSystemMatrixRecomputation&lt;/code> is the other path. It asks &lt;code>hasVariableComponentChanged&lt;/code> each
 step and rebuilds and refactorises only when something reports a change, which is the expensive but
 general case used by variable components such as the SSN models.&lt;/p>
+&lt;p>Both paths hold the time step fixed. Changing it during a run is covered under
+&lt;a href="https://sogno.energy/dpsim/docs/developer-guide/solvers/variable-time-step/">variable time step&lt;/a>, which needs the recomputation path,
+since the precomputed factorisations carry the step they were built with.&lt;/p>
 &lt;h2 id="iterative-components">Iterative components&lt;/h2>
 &lt;p>After the solve, the solver checks whether any synchronous generator reports &lt;code>requiresIteration&lt;/code>.
 If so it repeats the solve step until none does, which is how the predictor-corrector and two-stage
@@ -52,7 +55,139 @@ partial-refactorisation options that matter most when the matrix changes every s
 the measurement to use when comparing backends or step sizes rather than timing the whole run.&lt;/p>
 &lt;h2 id="source">Source&lt;/h2>
 &lt;p>&lt;code>dpsim/src/MNASolver.cpp&lt;/code>, &lt;code>dpsim/src/MNASolverDirect.cpp&lt;/code>, and
-&lt;code>dpsim/include/dpsim/MNASolverFactory.h&lt;/code>.&lt;/p></description></item><item><title>Docs: Power Flow Solvers</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</guid><description>
+&lt;code>dpsim/include/dpsim/MNASolverFactory.h&lt;/code>.&lt;/p></description></item><item><title>Docs: Variable Time Step in MNA</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/variable-time-step/</link><pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/variable-time-step/</guid><description>
+&lt;!--
+SPDX-FileCopyrightText: 2026 FGH e.V.
+SPDX-License-Identifier: MPL-2.0
+-->
+&lt;p>An extension of the &lt;a href="https://sogno.energy/dpsim/docs/developer-guide/solvers/mna-solver/">MNA solver&lt;/a> rather than a solver of its own:
+assembly, stepping and the linear backends are unchanged, and a run that never changes its step
+never enters this path.&lt;/p>
+&lt;p>&lt;code>setTimeStep()&lt;/code> is an initialisation setting. Components derive their companion models from the step
+in &lt;code>mnaCompInitialize()&lt;/code> and keep the result, so writing the step later changes only how far the
+simulation advances per step and leaves every discretisation behind.&lt;/p>
+&lt;p>&lt;code>Simulation::updateTimeStep(Real)&lt;/code> changes it properly, between steps. Announce it with
+&lt;code>Simulation::doVariableTimeStep(true)&lt;/code> before &lt;code>initialize()&lt;/code>; &lt;code>setEventRefinement()&lt;/code> does that on its
+own.&lt;/p>
+&lt;h2 id="how-a-change-reaches-the-components">How a change reaches the components&lt;/h2>
+&lt;pre tabindex="0">&lt;code>Simulation::updateTimeStep() calls every solver, writes the step
+Solver::updateTimeStep() base, throws: the solver cannot follow
+MnaSolver::updateTimeStep() checks once, asks every component, re-stamps, refactorises
+MNAInterface::mnaUpdateTimeStep() per power component
+SimSignalComp::updateTimeStep() per signal component
+&lt;/code>&lt;/pre>&lt;p>A component returns &lt;code>false&lt;/code> when it cannot follow. &lt;code>MnaSolver::checkTimeStepUpdate()&lt;/code> finds those
+before anything changes: it asks every component once with the step already in use, which
+re-derives the same values and changes no state, and throws a &lt;code>SystemError&lt;/code> naming each declining
+component by type and name. With &lt;code>doVariableTimeStep(true)&lt;/code> this happens in &lt;code>initialize()&lt;/code>,
+otherwise at the first &lt;code>updateTimeStep()&lt;/code>. Either way no component is left half converted, which
+matters for a composite whose sub-components could follow while the parent cannot.&lt;/p>
+&lt;p>&lt;code>Simulation::allowTimeStepDecline(true)&lt;/code> turns the error into a warning. The declining components
+then keep their old discretisation, and &lt;code>updateTimeStep()&lt;/code> returns how many there are.&lt;/p>
+&lt;p>&lt;code>CompositePowerComp&lt;/code> asks every sub-component and then its own
+&lt;code>mnaParentUpdateTimeStep()&lt;/code>, which defaults to &lt;code>false&lt;/code>. A composite that owns no step-dependent
+state overrides it to return &lt;code>true&lt;/code>; one that owns a controller or its own discretisation converts
+that state first. The result is the conjunction, so a composite declines if any part of it does.&lt;/p>
+&lt;div class="alert alert-warning" role="alert">
+&lt;h4 class="alert-heading">Watch out: the base matrix is not refreshed by a step change on its own&lt;/h4>
+&lt;code>recomputeSystemMatrix()&lt;/code> runs only when a &lt;em>variable&lt;/em> component reports a change, and a step change
+is not that. &lt;code>MnaSolverDirect::refreshStaticMatrixStamp()&lt;/code> therefore re-stamps the base matrix,
+which carries the static components with the old step, and factorises &lt;strong>fully&lt;/strong> rather than through
+&lt;code>partialRefactorize()&lt;/code>, whose entry list covers only the variable components.
+&lt;/div>
+&lt;p>Precomputed switch matrices were all factorised with the old step, so a step change needs
+system-matrix recomputation. In &lt;code>SystemMatrixRecomputationMode::Auto&lt;/code>, &lt;code>doVariableTimeStep(true)&lt;/code>
+selects it. &lt;code>Disabled&lt;/code> together with a variable step throws in &lt;code>initialize()&lt;/code>, and so does an
+&lt;code>updateTimeStep()&lt;/code> on a solver that runs without recomputation.&lt;/p>
+&lt;h2 id="what-a-component-has-to-do">What a component has to do&lt;/h2>
+&lt;p>Three shapes cover almost everything:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Nothing depends on the step.&lt;/strong> Return &lt;code>timeStep &amp;gt; 0&lt;/code>. Resistors, ideal sources, series switches.&lt;/li>
+&lt;li>&lt;strong>A companion model.&lt;/strong> Re-derive the factors and rebuild the history term from the &lt;em>present&lt;/em>
+voltage and current. &lt;code>DP::Ph1::Inductor&lt;/code> and &lt;code>ResIndSeries&lt;/code> call &lt;code>initVars()&lt;/code> for this but
+preserve &lt;code>mIntfCurrent&lt;/code> across the call: &lt;code>initVars()&lt;/code> overwrites it, which is right at startup
+where the current comes from the load flow and wrong mid-run where it is the state. The &lt;code>Ph3&lt;/code>
+inductor and capacitor need no such care, since their &lt;code>initVars()&lt;/code> leaves the interface current
+alone.&lt;/li>
+&lt;li>&lt;strong>A rotating machine.&lt;/strong> Re-derive the constants, and re-anchor the rotor angle by
+&lt;code>mBase_OmMech * (oldTimeStep - timeStep)&lt;/code>. &lt;code>mnaCompPreStep()&lt;/code> advances &lt;code>mThetaMech&lt;/code> to the end of
+the step and then passes the start time, so the dq transform argument carries a &lt;code>w0*dt&lt;/code> term. That
+term is constant while the step is, and jumps once when it changes, rotating the machine against
+the network. The correction takes no factor &lt;code>w&lt;/code>, so the real slip against the shift frame
+survives. The VBR models additionally correct the history EMF through
+&lt;code>adjustVBRHistoryForNewTimeStep()&lt;/code>. The transient EMF is the history term &lt;code>mEh_t&lt;/code> plus
+&lt;code>mAd_t&lt;/code>/&lt;code>mAq_t&lt;/code> times the dq current, and those coefficients depend on the step. The history term
+is shifted by &lt;code>(old - new)&lt;/code> times the current, so the EMF stays the same across the change instead
+of jumping with the coefficients.&lt;/li>
+&lt;/ul>
+&lt;h2 id="signal-components">Signal components&lt;/h2>
+&lt;p>&lt;code>SimSignalComp::updateTimeStep()&lt;/code> defaults to &lt;code>false&lt;/code> as well, and no signal component overrides it
+yet. A decoupling line holds a delay buffer sized from the step, and controllers integrate with a
+step stored at initialisation, so declining is correct for all of them. This covers signal
+components added to the topology, such as &lt;code>Signal::DecouplingLine&lt;/code> and the decoupling ideal
+transformers. Controllers owned by a power component, such as the PLL of a converter, are that
+component&amp;rsquo;s business: its &lt;code>mnaParentUpdateTimeStep()&lt;/code> has to pass the step on.&lt;/p>
+&lt;h2 id="refining-the-step-around-events">Refining the step around events&lt;/h2>
+&lt;div class="highlight">&lt;pre tabindex="0" style="background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-cpp" data-lang="cpp">&lt;span style="display:flex;">&lt;span>&lt;span style="color:#000">sim&lt;/span>&lt;span style="color:#000;font-weight:bold">.&lt;/span>&lt;span style="color:#000">setEventRefinement&lt;/span>&lt;span style="color:#000;font-weight:bold">(&lt;/span>&lt;span style="color:#000">fineTimeStep&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span> &lt;span style="color:#000">leadTime&lt;/span>&lt;span style="color:#000;font-weight:bold">,&lt;/span> &lt;span style="color:#000">followTime&lt;/span>&lt;span style="color:#000;font-weight:bold">);&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>The fine step is used from &lt;code>leadTime&lt;/code> before a scheduled event until &lt;code>followTime&lt;/code> after it, and the
+step given to &lt;code>setTimeStep()&lt;/code> outside that window. &lt;code>fineTimeStep &amp;lt;= 0&lt;/code> disables it. Event times are
+collected when the event is added, so no trigger logic is needed. &lt;code>applyEventRefinement()&lt;/code> evaluates
+the window at the start of each step and goes through &lt;code>updateTimeStep()&lt;/code>. Declining components
+already stopped the run in &lt;code>initialize()&lt;/code>. Without refinement it costs one comparison per step.&lt;/p>
+&lt;h2 id="scope">Scope&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>DP only.&lt;/strong> &lt;code>mnaUpdateTimeStep()&lt;/code> defaults to &lt;code>false&lt;/code>, so an EMT or SP run declines everything
+and throws. Coverage is &lt;code>DP::Ph1&lt;/code> and &lt;code>DP::Ph3&lt;/code>: passive elements, ideal sources, the passive
+containers, the switches, and the reduced-order and PCM/TPM machines.&lt;/li>
+&lt;li>&lt;strong>Still declining in DP&lt;/strong>, deliberately: the converter families, &lt;code>SynchronGeneratorTrStab&lt;/code>,
+&lt;code>SynchronGeneratorIdeal&lt;/code>, &lt;code>PQLoadCS&lt;/code>, &lt;code>RXLoadSwitch&lt;/code>, &lt;code>VoltageSourceRamp&lt;/code> and
+&lt;code>Ph3::SynchronGeneratorDQODE&lt;/code>, whose ODE solver holds its own step-dependent state.&lt;/li>
+&lt;li>&lt;strong>Scheduled events only.&lt;/strong> A switching action driven from inside a component, such as a protection
+trip, never enters the event queue and opens no window.&lt;/li>
+&lt;/ul>
+&lt;h2 id="the-test">The test&lt;/h2>
+&lt;p>&lt;code>DP_VarTimeStep&lt;/code> (&lt;code>dpsim/examples/cxx/Components/&lt;/code>) checks seven things and returns a non-zero exit
+code on failure. CI runs it with the other example binaries.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>check&lt;/th>
+&lt;th>measured&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>a change to the step already in use is a no-op&lt;/td>
+&lt;td>deviation &lt;code>0&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a coarse-to-fine change matches a run held fine&lt;/td>
+&lt;td>&lt;code>4.4e-10&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>declining components are counted, with &lt;code>allowTimeStepDecline&lt;/code>&lt;/td>
+&lt;td>&lt;code>0&lt;/code> passive, &lt;code>1&lt;/code> with a ramped source&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a refined window recovers a switching transient&lt;/td>
+&lt;td>peak error &lt;code>2.9e-2&lt;/code> at the base step, &lt;code>5.3e-8&lt;/code> refined&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a &lt;code>Ph3&lt;/code> network converts completely&lt;/td>
+&lt;td>&lt;code>0&lt;/code> declining&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a machine keeps its rotor angle&lt;/td>
+&lt;td>terminal voltage deviation &lt;code>2.3e-11&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>a declining component stops the run in &lt;code>initialize()&lt;/code>&lt;/td>
+&lt;td>ramped source and decoupling line&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>The machine check is a 24 kV SMIB with a 4th-order VBR generator. With the rotor re-anchoring
+removed the same check reads &lt;code>2.3e-1&lt;/code>, so it measures that correction rather than passing by
+construction.&lt;/p></description></item><item><title>Docs: Power Flow Solvers</title><link>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sogno.energy/dpsim/docs/developer-guide/solvers/powerflow-solvers/</guid><description>
 &lt;p>What DPsim implements. For the underlying formulation, the mismatch function and the Jacobian,
 see &lt;a href="https://sogno.energy/dpsim/docs/concepts/powerflow/">power flow&lt;/a>.&lt;/p>
 &lt;h2 id="solver-implementations">Solver Implementations&lt;/h2>

@@ -16,6 +16,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line =
     [ "mnaParentInitialize", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line.html#a7f2ff3930a17239dcead7ac1681e861b", null ],
     [ "mnaParentPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line.html#ad6e1ceb36c6032170494f2614642a26f", null ],
     [ "mnaParentPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line.html#abb6671ebf6a7c706b6a248508373967c", null ],
+    [ "mnaParentUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line.html#af0c116b25bdb432e325f2e02ac523bd9", null ],
     [ "mDirectCurrent", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line.html#a94f862419430c6f1dcc33c981b2fe96c", null ],
     [ "mDirectHistory", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line.html#a87c8e441e612aa0b8edbde503426ba0c", null ],
     [ "mDirectInductorCond", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_rx_line.html#a2e09ad7147a8a8908a03532a3c65eaf4", null ],

@@ -152,6 +152,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a4d407713350acb4eaa93049ca4960672"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39aa9f7a81ecaccbb8933fbdf8c09041" id="r_a39aa9f7a81ecaccbb8933fbdf8c09041"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="class_c_p_s_1_1_task.html#ad081ca27190e0b2e1887a8d6cb612a66">Task::List</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39aa9f7a81ecaccbb8933fbdf8c09041">getTasks</a> ()</td></tr>
 <tr class="separator:a39aa9f7a81ecaccbb8933fbdf8c09041"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29be0d9a556e8497a30740aa3fce87a4" id="r_a29be0d9a556e8497a30740aa3fce87a4"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29be0d9a556e8497a30740aa3fce87a4">updateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep)</td></tr>
+<tr class="memdesc:a29be0d9a556e8497a30740aa3fce87a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-derives what depends on the timestep. False if it cannot follow.  <br /></td></tr>
+<tr class="separator:a29be0d9a556e8497a30740aa3fce87a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36683fa7c374d9010a7c24bbb7f83d88" id="r_a36683fa7c374d9010a7c24bbb7f83d88"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36683fa7c374d9010a7c24bbb7f83d88">setBehaviour</a> (<a class="el" href="#a854e17a6d4e3e9decaaceac82b61b9fe">Behaviour</a> behaviour)</td></tr>
 <tr class="memdesc:a36683fa7c374d9010a7c24bbb7f83d88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set behavior of component, e.g. initialization.  <br /></td></tr>
 <tr class="separator:a36683fa7c374d9010a7c24bbb7f83d88"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -488,6 +491,35 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set behavior of component, e.g. initialization. </p>
+
+<p class="definition">Definition at line <a class="el" href="_sim_signal_comp_8h_source.html#l00049">49</a> of file <a class="el" href="_sim_signal_comp_8h_source.html">SimSignalComp.h</a>.</p>
+
+</div>
+</div>
+<a id="a29be0d9a556e8497a30740aa3fce87a4" name="a29be0d9a556e8497a30740aa3fce87a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29be0d9a556e8497a30740aa3fce87a4">&#9670;&#160;</a></span>updateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool CPS::SimSignalComp::updateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-derives what depends on the timestep. False if it cannot follow. </p>
 
 <p class="definition">Definition at line <a class="el" href="_sim_signal_comp_8h_source.html#l00047">47</a> of file <a class="el" href="_sim_signal_comp_8h_source.html">SimSignalComp.h</a>.</p>
 

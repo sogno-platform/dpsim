@@ -12,7 +12,7 @@ var searchData=
   ['threadlistscheduler_9',['ThreadListScheduler',['../class_d_psim_1_1_thread_list_scheduler.html#ae5fd182afbdf55e2340108a6bda66ccf',1,'DPsim::ThreadListScheduler']]],
   ['threadscheduler_10',['ThreadScheduler',['../class_d_psim_1_1_thread_scheduler.html#ae3196d210ffcb000e9b644ca8b1f1913',1,'DPsim::ThreadScheduler']]],
   ['ticks_11',['ticks',['../class_d_psim_1_1_timer.html#a59c1b0d327b5b03833dc5c294453ebee',1,'DPsim::Timer']]],
-  ['time_12',['time',['../class_d_psim_1_1_simulation.html#afa5e53478838f54d6729cdc419371dd5',1,'DPsim::Simulation']]],
+  ['time_12',['time',['../class_d_psim_1_1_event.html#a70a428263b68f04286b1676eac3c888d',1,'DPsim::Event::time()'],['../class_d_psim_1_1_simulation.html#afa5e53478838f54d6729cdc419371dd5',1,'DPsim::Simulation::time()']]],
   ['time_5fformat_5fconvert_13',['time_format_convert',['../class_c_p_s_1_1_c_s_v_reader.html#af6eca102a05b639d2c39c829f3fac506',1,'CPS::CSVReader']]],
   ['timer_14',['Timer',['../class_d_psim_1_1_timer.html#aaa800d2559bd632a9b4de80c02aa62a7',1,'DPsim::Timer']]],
   ['timestep_15',['timeStep',['../class_d_psim_1_1_simulation.html#acc96470c2ae45007abb05ffe3fed2f23',1,'DPsim::Simulation']]],

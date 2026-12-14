@@ -15,6 +15,7 @@ var class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection =
     [ "mnaParentInitialize", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection.html#a6c1a4d6be14b133023835b099337fc06", null ],
     [ "mnaParentPostStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection.html#af0f5801e2f0097568a72cddc232e1290", null ],
     [ "mnaParentPreStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection.html#a5ef2cb09e745165cc2ee5cd8d89af832", null ],
+    [ "mnaParentUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection.html#a90bad175fd5331b4c9b24e739c383eee", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection.html#add861ade63b8ad154da38274ad729c02", null ],
     [ "mSrcFreq", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection.html#afd5062011a9241fec87afbf9d109c6dd", null ],
     [ "mVoltageRef", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_network_injection.html#aa8b3b0968cf97ce708e2006beff16deb", null ]

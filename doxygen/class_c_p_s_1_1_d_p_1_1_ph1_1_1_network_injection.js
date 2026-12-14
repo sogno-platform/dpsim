@@ -17,6 +17,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection =
     [ "mnaParentApplySystemMatrixStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection.html#ac988da49641509dcd9e413d0bf97ca09", null ],
     [ "mnaParentPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection.html#aef42652f78f79c0ebd5b7ad5c5f3afac", null ],
     [ "mnaParentPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection.html#a56a6580e12587f094b3737de4c0bc98f", null ],
+    [ "mnaParentUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection.html#ad4246de1fccad7579ee18299d74cbb32", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection.html#a50920784a323ec68a5766a6a66ce82e6", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection.html#a92bdb9536e65d40369fd8f44cf9f943c", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_network_injection.html#a4fbd78361372f1ae8949962a359e1f59", null ],

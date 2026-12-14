@@ -21,6 +21,7 @@ var class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch =
     [ "mnaCompUpdateCurrent", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch.html#a4bcf346a72a0c1b6925dcbc40cf13bce", null ],
     [ "mnaCompUpdateVoltage", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch.html#a7b7ab95f0b2d429bb6f934f53159aba8", null ],
     [ "mnaIsClosed", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch.html#a8e9a941fe3324a5f05f0f2c05b558404", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch.html#a460c150c57f210f3f1c7c7255cd27499", null ],
     [ "openSwitch", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch.html#aa618559c4434fd0e742bfae800d64ff3", null ],
     [ "setExponentialSwitchingTime", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch.html#a6188505eb53d24ec7bfe3158234146ab", null ],
     [ "setSwitchingMode", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_switch.html#a957fdc6f4db8599b711311fdc37c9fcb", null ],

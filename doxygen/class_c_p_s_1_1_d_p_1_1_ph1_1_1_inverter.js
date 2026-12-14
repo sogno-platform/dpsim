@@ -22,6 +22,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter =
     [ "mnaCompInitializeHarm", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter.html#a072c93647acb037948983de431fb48c4", null ],
     [ "mnaCompPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter.html#a0f01d06fa574b8a61089c810bbf7eeaf", null ],
     [ "mnaCompPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter.html#ac90e04785142379bdd12e0d6e2b6a16e", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter.html#ad3b46c95114b3472de371e053f3f0d2f", null ],
     [ "multInvFactorial", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter.html#a3c60ce50c3aa52704ce6bc17a58eb251", null ],
     [ "multInvIntGamma", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter.html#a1cc8a5ae90819ff37f2c37e5ccedaad9", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_inverter.html#a0a87a436ff9829e3b1538a437f362618", null ],

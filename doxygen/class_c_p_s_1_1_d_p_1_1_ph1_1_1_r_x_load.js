@@ -16,6 +16,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load =
     [ "mnaParentInitialize", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load.html#a7357da4f86a348e6fd3085721d3f373f", null ],
     [ "mnaParentPostStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load.html#a32ca27702a4543a3865fbf6aa4fd6b23", null ],
     [ "mnaParentPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load.html#ac09e839b89024b05606770f293338b85", null ],
+    [ "mnaParentUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load.html#a8165ab2da89f1e5a40a0e0e67136af3b", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load.html#a9897d80991a57806d86d385feb0663c8", null ],
     [ "mActivePower", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load.html#a340e948998b756f63167629d7850e8d0", null ],
     [ "mCapacitance", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_r_x_load.html#a6015ded3e97ac1624f037ed5feea3b3e", null ],

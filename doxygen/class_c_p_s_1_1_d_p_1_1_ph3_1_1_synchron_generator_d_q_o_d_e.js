@@ -6,6 +6,7 @@ var class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e =
     [ "mnaCompAddPreStepDependencies", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e.html#a4176c5414d24033fef5ac0a895154282", null ],
     [ "mnaCompInitialize", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e.html#a0fe94eb54c729d3d2611083a1f4fc9e8", null ],
     [ "mnaCompPreStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e.html#a582f65c1899281605af378a05592f69b", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e.html#ab45923b1a174a4df00f73f4bc823d662", null ],
     [ "odeJacobian", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e.html#ad635c42c67bbbfeba3e2da5981a159b0", null ],
     [ "odePostStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e.html#a2bdc5894ccf892954cc3788e6d7ff9a2", null ],
     [ "odePreStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_synchron_generator_d_q_o_d_e.html#a6083d6e5ee3e8c0501862f586569d184", null ],

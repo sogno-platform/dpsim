@@ -15,6 +15,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source =
     [ "mnaCompPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a02bbbec9900403c44934eed5b24457c3", null ],
     [ "mnaCompUpdateVoltage", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a6159a8ef078f951fb1c12622242a6f63", null ],
     [ "mnaHasCompactRightSideVectorStamp", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a2a014b250558050286ce483dc8ad8e17", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#ac46c7f55985cbb880f8d9b03ed04fd9b", null ],
     [ "setCurrentRef", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a77ae5fa5b91c8e62d0120ea1af6023d3", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#ad3e269ddb4279f456795dd8a2c194049", null ],
     [ "mCurrentRef", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_current_source.html#a21408132c36b4ad37487c30e17105133", null ]

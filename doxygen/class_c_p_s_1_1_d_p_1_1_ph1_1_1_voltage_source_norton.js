@@ -13,6 +13,7 @@ var class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton =
     [ "mnaCompPreStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton.html#a07df8d5764d5803013900c167cdae22f", null ],
     [ "mnaCompUpdateCurrent", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton.html#a8938ea23db78acc1d5f3e96a144069c6", null ],
     [ "mnaCompUpdateVoltage", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton.html#adadab1f6090e811ae2a8752785d3f017", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton.html#a7e8deaff645d3a15b23cbfa46f71ba3f", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton.html#a67c5dba3ac49486a530c8c68fb160f5e", null ],
     [ "setParameters", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton.html#a29f7a0a7292ceae66d118f10cf3db5be", null ],
     [ "setVoltageRef", "class_c_p_s_1_1_d_p_1_1_ph1_1_1_voltage_source_norton.html#a0c31566c47b9a05cadaee5e8f0cc3388", null ],

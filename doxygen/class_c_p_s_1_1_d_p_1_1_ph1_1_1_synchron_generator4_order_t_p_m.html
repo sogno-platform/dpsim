@@ -146,6 +146,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a0d964bc0bfcfe79d8fca9cfccc591ec3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0ff2e5633add4be8938afd182f3e546b" id="r_a0ff2e5633add4be8938afd182f3e546b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ff2e5633add4be8938afd182f3e546b">initializeResistanceMatrix</a> () final</td></tr>
 <tr class="separator:a0ff2e5633add4be8938afd182f3e546b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab57c7ff16252cdbc3e22998ac18bcc6c" id="r_ab57c7ff16252cdbc3e22998ac18bcc6c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab57c7ff16252cdbc3e22998ac18bcc6c">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="memdesc:ab57c7ff16252cdbc3e22998ac18bcc6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuilds the state space and re-anchors the rotor angle.  <br /></td></tr>
+<tr class="separator:ab57c7ff16252cdbc3e22998ac18bcc6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed8b5d257aea6d6f8e86ec94528af405" id="r_aed8b5d257aea6d6f8e86ec94528af405"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed8b5d257aea6d6f8e86ec94528af405">mnaCompApplyRightSideVectorStamp</a> (<a class="el" href="namespace_c_p_s.html#a91dd49d8060ae0d6417fe2c46ddb162b">RhsVector</a> &amp;rightVector) override</td></tr>
 <tr class="separator:aed8b5d257aea6d6f8e86ec94528af405"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac76daaeff2994d354ffee20815aae3fe" id="r_ac76daaeff2994d354ffee20815aae3fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac76daaeff2994d354ffee20815aae3fe">mnaCompPostStep</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector) override</td></tr>
@@ -1145,6 +1148,37 @@ Additional Inherited Members</h2></td></tr>
 <p>Implements <a class="el" href="class_c_p_s_1_1_base_1_1_reduced_order_synchron_generator.html#a39f7cfcd90529c34c78f16951c1396be">CPS::Base::ReducedOrderSynchronGenerator&lt; Complex &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph1___synchron_generator4_order_t_p_m_8cpp_source.html#l00279">279</a> of file <a class="el" href="_d_p___ph1___synchron_generator4_order_t_p_m_8cpp_source.html">DP_Ph1_SynchronGenerator4OrderTPM.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab57c7ff16252cdbc3e22998ac18bcc6c" name="ab57c7ff16252cdbc3e22998ac18bcc6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab57c7ff16252cdbc3e22998ac18bcc6c">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph1::SynchronGenerator4OrderTPM::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rebuilds the state space and re-anchors the rotor angle. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___synchron_generator4_order_t_p_m_8h_source.html#l00104">104</a> of file <a class="el" href="_d_p___ph1___synchron_generator4_order_t_p_m_8h_source.html">DP_Ph1_SynchronGenerator4OrderTPM.h</a>.</p>
 
 </div>
 </div>

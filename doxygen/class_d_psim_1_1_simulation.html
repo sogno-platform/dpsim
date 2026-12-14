@@ -151,6 +151,13 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a158f4bb7e1c515f515329da16114b0eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a468c5bf0c5f1e7265379b43ac0e45fcb" id="r_a468c5bf0c5f1e7265379b43ac0e45fcb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a468c5bf0c5f1e7265379b43ac0e45fcb">setTimeStep</a> (<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> <a class="el" href="#acc96470c2ae45007abb05ffe3fed2f23">timeStep</a>)</td></tr>
 <tr class="separator:a468c5bf0c5f1e7265379b43ac0e45fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7074aa5f89a272c7293602a0feacebc9" id="r_a7074aa5f89a272c7293602a0feacebc9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7074aa5f89a272c7293602a0feacebc9">doVariableTimeStep</a> (<a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> value)</td></tr>
+<tr class="separator:a7074aa5f89a272c7293602a0feacebc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c40af9a6e294f834795be543c7efce1" id="r_a9c40af9a6e294f834795be543c7efce1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c40af9a6e294f834795be543c7efce1">allowTimeStepDecline</a> (<a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> value)</td></tr>
+<tr class="memdesc:a9c40af9a6e294f834795be543c7efce1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Warn instead of throwing when a component cannot follow a timestep change.  <br /></td></tr>
+<tr class="separator:a9c40af9a6e294f834795be543c7efce1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff909c039b1cb972661a4cecd9e18f5e" id="r_aff909c039b1cb972661a4cecd9e18f5e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aca275dbce4c75f8e270755c373b13d5d">UInt</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff909c039b1cb972661a4cecd9e18f5e">updateTimeStep</a> (<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> <a class="el" href="#acc96470c2ae45007abb05ffe3fed2f23">timeStep</a>)</td></tr>
+<tr class="separator:aff909c039b1cb972661a4cecd9e18f5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2374b542d65190a68a8053650e95fa0f" id="r_a2374b542d65190a68a8053650e95fa0f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2374b542d65190a68a8053650e95fa0f">setFinalTime</a> (<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> <a class="el" href="#a5eb1db9b18d52357cb74c6e5f8aa92e6">finalTime</a>)</td></tr>
 <tr class="separator:a2374b542d65190a68a8053650e95fa0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a889d887d33be13932db05ee235e2c457" id="r_a889d887d33be13932db05ee235e2c457"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a889d887d33be13932db05ee235e2c457">setDomain</a> (<a class="el" href="namespace_c_p_s.html#a710c4a8c0fce7ae7e20dc314a913f6c9">CPS::Domain</a> domain=<a class="el" href="namespace_c_p_s.html#a710c4a8c0fce7ae7e20dc314a913f6c9ae2fca8135c2fadca093abd79a6b1c0d2">CPS::Domain::DP</a>)</td></tr>
@@ -257,6 +264,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad4c419f1b7baccc3eefa059b3e052e7f" id="r_ad4c419f1b7baccc3eefa059b3e052e7f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4c419f1b7baccc3eefa059b3e052e7f">addEvent</a> (<a class="el" href="class_d_psim_1_1_event.html#a7792e265bd546c9690ec7335ef152cbf">Event::Ptr</a> e)</td></tr>
 <tr class="memdesc:ad4c419f1b7baccc3eefa059b3e052e7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schedule an event in the simulation.  <br /></td></tr>
 <tr class="separator:ad4c419f1b7baccc3eefa059b3e052e7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ad171c19bf653ade1a71bc4f2dc9352" id="r_a2ad171c19bf653ade1a71bc4f2dc9352"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ad171c19bf653ade1a71bc4f2dc9352">setEventRefinement</a> (<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> fineTimeStep, <a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> leadTime, <a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> followTime)</td></tr>
+<tr class="separator:a2ad171c19bf653ade1a71bc4f2dc9352"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a63a4772e43122e1412acfb2f5b7b646e" id="r_a63a4772e43122e1412acfb2f5b7b646e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63a4772e43122e1412acfb2f5b7b646e">addLogger</a> (<a class="el" href="class_d_psim_1_1_data_logger_interface.html#a6856aa5ff8bfa17fbaf8c4b8a002b036">DataLoggerInterface::Ptr</a> logger)</td></tr>
 <tr class="memdesc:a63a4772e43122e1412acfb2f5b7b646e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a new data logger.  <br /></td></tr>
 <tr class="separator:a63a4772e43122e1412acfb2f5b7b646e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -357,6 +366,9 @@ Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:a2b2ee33fb098ff07f229e37e14a0b0da" id="r_a2b2ee33fb098ff07f229e37e14a0b0da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aca275dbce4c75f8e270755c373b13d5d">UInt</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b2ee33fb098ff07f229e37e14a0b0da">applyEventRefinement</a> ()</td></tr>
+<tr class="memdesc:a2b2ee33fb098ff07f229e37e14a0b0da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects the fine or the base step for the coming step.  <br /></td></tr>
+<tr class="separator:a2b2ee33fb098ff07f229e37e14a0b0da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aac7874054edf12b51be2ac58752f5c9c" id="r_aac7874054edf12b51be2ac58752f5c9c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac7874054edf12b51be2ac58752f5c9c">create</a> ()</td></tr>
 <tr class="memdesc:aac7874054edf12b51be2ac58752f5c9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper function for constructors.  <br /></td></tr>
 <tr class="separator:aac7874054edf12b51be2ac58752f5c9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -427,6 +439,25 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:aee7b9a00e92b8ed867314a65d0d8b976" id="r_aee7b9a00e92b8ed867314a65d0d8b976"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee7b9a00e92b8ed867314a65d0d8b976">mZeroSkipping</a> = true</td></tr>
 <tr class="memdesc:aee7b9a00e92b8ed867314a65d0d8b976"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skip exact zero matrix contributions. Enabled by default for all solvers.  <br /></td></tr>
 <tr class="separator:aee7b9a00e92b8ed867314a65d0d8b976"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ada8c95449df527357bd01b3ee73f6f" id="r_a4ada8c95449df527357bd01b3ee73f6f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ada8c95449df527357bd01b3ee73f6f">mVariableTimeStep</a> = false</td></tr>
+<tr class="memdesc:a4ada8c95449df527357bd01b3ee73f6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The timestep may change during the run.  <br /></td></tr>
+<tr class="separator:a4ada8c95449df527357bd01b3ee73f6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d364341d382f5dd3238f373ca3a45ee" id="r_a0d364341d382f5dd3238f373ca3a45ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d364341d382f5dd3238f373ca3a45ee">mAllowTimeStepDecline</a> = false</td></tr>
+<tr class="memdesc:a0d364341d382f5dd3238f373ca3a45ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Warn instead of throwing when a component cannot follow a timestep change.  <br /></td></tr>
+<tr class="separator:a0d364341d382f5dd3238f373ca3a45ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd20dd7cf248c2ad25f6573da4bf39b3" id="r_acd20dd7cf248c2ad25f6573da4bf39b3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd20dd7cf248c2ad25f6573da4bf39b3">mEventTimes</a></td></tr>
+<tr class="memdesc:acd20dd7cf248c2ad25f6573da4bf39b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scheduled event times, for the refinement windows.  <br /></td></tr>
+<tr class="separator:acd20dd7cf248c2ad25f6573da4bf39b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc73b0cc43b3111a8394e902aa0ac300" id="r_adc73b0cc43b3111a8394e902aa0ac300"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc73b0cc43b3111a8394e902aa0ac300">mRefineTimeStep</a> = -1.0</td></tr>
+<tr class="separator:adc73b0cc43b3111a8394e902aa0ac300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff2e74927922e8fcfd319576415e8600" id="r_aff2e74927922e8fcfd319576415e8600"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff2e74927922e8fcfd319576415e8600">mRefineLeadTime</a> = 0.0</td></tr>
+<tr class="separator:aff2e74927922e8fcfd319576415e8600"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43021aa96b75779d74bf36ee50579716" id="r_a43021aa96b75779d74bf36ee50579716"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43021aa96b75779d74bf36ee50579716">mRefineFollowTime</a> = 0.0</td></tr>
+<tr class="separator:a43021aa96b75779d74bf36ee50579716"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58e4305884122b67b73b5dd1f5f4bcc7" id="r_a58e4305884122b67b73b5dd1f5f4bcc7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58e4305884122b67b73b5dd1f5f4bcc7">mRefineBaseTimeStep</a> = -1.0</td></tr>
+<tr class="separator:a58e4305884122b67b73b5dd1f5f4bcc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d21656a3155854f9dc8f8ac338f0838" id="r_a1d21656a3155854f9dc8f8ac338f0838"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d21656a3155854f9dc8f8ac338f0838">mRefineInWindow</a> = false</td></tr>
+<tr class="separator:a1d21656a3155854f9dc8f8ac338f0838"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a246bb10a1562c5f704ecf90f94c5c4a7" id="r_a246bb10a1562c5f704ecf90f94c5c4a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_c_p_s_1_1_identified_object.html#a981a607f5a619bbc40c916fcf7048a24">CPS::IdentifiedObject::List</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a246bb10a1562c5f704ecf90f94c5c4a7">mTearComponents</a> = <a class="el" href="class_c_p_s_1_1_identified_object.html#a981a607f5a619bbc40c916fcf7048a24">CPS::IdentifiedObject::List</a>()</td></tr>
 <tr class="separator:a246bb10a1562c5f704ecf90f94c5c4a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a97413e383d0601735e7587d61a5f983f" id="r_a97413e383d0601735e7587d61a5f983f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97413e383d0601735e7587d61a5f983f">mFreqParallel</a> = false</td></tr>
@@ -563,7 +594,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Desctructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00190">190</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00205">205</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -593,7 +624,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Schedule an event in the simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00321">321</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00351">351</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -620,7 +651,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00335">335</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00378">378</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -649,7 +680,65 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Add a new data logger. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00323">323</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00366">366</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a9c40af9a6e294f834795be543c7efce1" name="a9c40af9a6e294f834795be543c7efce1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c40af9a6e294f834795be543c7efce1">&#9670;&#160;</a></span>allowTimeStepDecline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DPsim::Simulation::allowTimeStepDecline </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Warn instead of throwing when a component cannot follow a timestep change. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00217">217</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a2b2ee33fb098ff07f229e37e14a0b0da" name="a2b2ee33fb098ff07f229e37e14a0b0da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b2ee33fb098ff07f229e37e14a0b0da">&#9670;&#160;</a></span>applyEventRefinement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#aca275dbce4c75f8e270755c373b13d5d">UInt</a> Simulation::applyEventRefinement </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Selects the fine or the base step for the coming step. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00509">509</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -670,7 +759,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Check for overruns. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00541">541</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00581">581</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -730,7 +819,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Subroutine for MNA only because there are many MNA options. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00176">176</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00180">180</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -761,7 +850,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Create solvers depending on simulation settings. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00107">107</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00111">111</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -790,7 +879,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Compute phasors of different frequencies in parallel. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00240">240</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00270">270</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -817,7 +906,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00223">223</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00253">253</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -844,7 +933,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00227">227</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00257">257</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -873,7 +962,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Enable extraction of the MNA-coupled discrete-time state matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00254">254</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00284">284</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -902,7 +991,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>activate steady state initialization </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00263">263</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00293">293</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -930,7 +1019,35 @@ template&lt;typename VarType&gt; </div>
 </div><div class="memdoc">
 <p>DEPRECATED: Enable or disable system-matrix recomputation explicitly. This compatibility method maps true to Enabled and false to Disabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00248">248</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00278">278</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a7074aa5f89a272c7293602a0feacebc9" name="a7074aa5f89a272c7293602a0feacebc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7074aa5f89a272c7293602a0feacebc9">&#9670;&#160;</a></span>doVariableTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DPsim::Simulation::doVariableTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a></td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Announces timestep changes during the run, set before <a class="el" href="#a6e7d1624005c861948f1a07e6986770e" title="Create solver instances etc.">initialize()</a>. It selects system-matrix recomputation and checks all components up front. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00215">215</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -957,7 +1074,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00348">348</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00391">391</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -982,7 +1099,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>CHECK: Can these be deleted? getIdObjAttribute + "**attr =" should suffice. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00585">585</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00625">625</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1001,7 +1118,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00370">370</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00376">376</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1020,7 +1137,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00364">364</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00370">370</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1039,7 +1156,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00378">378</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00384">384</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1058,7 +1175,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00398">398</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00404">404</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1077,7 +1194,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00406">406</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00412">412</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1096,7 +1213,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00390">390</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00396">396</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1115,7 +1232,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00384">384</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00390">390</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1136,7 +1253,7 @@ template&lt;typename VarType&gt; </div>
 <p>Read-only access to the MNA state-space extractor of one solver.</p>
 <p>If the system is split into subnetworks, one MNA solver is created per subnet. The solverIndex selects the corresponding solver. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00563">563</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00603">603</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1163,7 +1280,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00288">288</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00318">318</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1209,7 +1326,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>CHECK: Can we store the attribute name / UID intrinsically inside the attribute? </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00613">613</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00653">653</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1236,7 +1353,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00351">351</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00394">394</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1259,7 +1376,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00607">607</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00647">647</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1280,7 +1397,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Write LU decomposition times measurements to log file. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00556">556</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00596">596</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1301,7 +1418,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Write step time measurements to log file. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00523">523</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00563">563</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1328,7 +1445,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00346">346</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00389">389</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1349,7 +1466,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Run until next time step. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00462">462</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00468">468</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1378,7 +1495,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Prepare schedule for simulation. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00244">244</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00250">250</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1399,7 +1516,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Run simulation until total time is elapsed. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00471">471</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00477">477</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1420,7 +1537,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Create the schedule for the independent tasks. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00269">269</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00275">275</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1447,7 +1564,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00352">352</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00395">395</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1474,7 +1591,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00214">214</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00244">244</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1501,7 +1618,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00210">210</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00240">240</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1528,7 +1645,44 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00200">200</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00230">230</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a2ad171c19bf653ade1a71bc4f2dc9352" name="a2ad171c19bf653ade1a71bc4f2dc9352"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ad171c19bf653ade1a71bc4f2dc9352">&#9670;&#160;</a></span>setEventRefinement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DPsim::Simulation::setEventRefinement </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a></td>          <td class="paramname"><span class="paramname"><em>fineTimeStep</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a></td>          <td class="paramname"><span class="paramname"><em>leadTime</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a></td>          <td class="paramname"><span class="paramname"><em>followTime</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Fine step from leadTime before a scheduled event to followTime after it, the step from <a class="el" href="#a468c5bf0c5f1e7265379b43ac0e45fcb">setTimeStep()</a> outside. fineTimeStep &lt;= 0 disables it. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00358">358</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1555,7 +1709,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00198">198</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00228">228</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1583,7 +1737,7 @@ template&lt;typename VarType&gt; </div>
 </div><div class="memdoc">
 <p>If logStepTimes is enabled, the time needed for every timesteps is logged and can be written to a file or the console using <a class="el" href="#a5e329000de74b24b9f24562c76932e93" title="Write step time measurements to log file.">logStepTimes()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00259">259</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00289">289</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1610,7 +1764,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00219">219</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00249">249</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1629,7 +1783,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00366">366</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00372">372</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1648,7 +1802,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00360">360</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00366">366</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1667,7 +1821,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00374">374</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00380">380</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1686,7 +1840,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00394">394</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00400">400</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1705,7 +1859,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00402">402</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00408">408</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1724,7 +1878,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00386">386</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00392">392</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1743,7 +1897,7 @@ template&lt;typename VarType&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00380">380</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00386">386</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -1772,7 +1926,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Set the scheduling method. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00236">236</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00266">266</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1801,7 +1955,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>set solver and component to initialization or simulation behaviour </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00206">206</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00236">236</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1828,7 +1982,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00202">202</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00232">232</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1857,7 +2011,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>set steady state initialization accuracy limit </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00267">267</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00297">297</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1886,7 +2040,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>set steady state initialization time limit </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00265">265</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00295">295</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1913,7 +2067,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00194">194</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00209">209</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1942,7 +2096,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Set the system-matrix recomputation mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00243">243</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00273">273</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1969,7 +2123,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00231">231</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00261">261</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -1996,7 +2150,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00196">196</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00211">211</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2025,7 +2179,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Enable or disable exact-zero skipping in matrix assembly and power flow. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00286">286</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00316">316</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2046,7 +2200,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Start simulation without advancing in time. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00410">410</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00416">416</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -2075,7 +2229,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Solve system A * x = z for x and current time. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00503">503</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00541">541</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -2102,7 +2256,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00353">353</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00396">396</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2123,7 +2277,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Stop simulation including scheduler and interfaces. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00442">442</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00448">448</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -2144,7 +2298,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Synchronize simulation with remotes by exchanging intial state over interfaces. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00232">232</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8cpp_source.html#l00238">238</a> of file <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a>.</p>
 
 </div>
 </div>
@@ -2171,7 +2325,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00347">347</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00390">390</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2198,7 +2352,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00350">350</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00393">393</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2225,11 +2379,65 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00349">349</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00392">392</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="aff909c039b1cb972661a4cecd9e18f5e" name="aff909c039b1cb972661a4cecd9e18f5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff909c039b1cb972661a4cecd9e18f5e">&#9670;&#160;</a></span>updateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#aca275dbce4c75f8e270755c373b13d5d">UInt</a> DPsim::Simulation::updateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Changes the timestep mid-run, unlike setTimeStep. Returns the number of components that could not follow, nonzero only if declines are allowed. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00220">220</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0d364341d382f5dd3238f373ca3a45ee" name="a0d364341d382f5dd3238f373ca3a45ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d364341d382f5dd3238f373ca3a45ee">&#9670;&#160;</a></span>mAllowTimeStepDecline</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> DPsim::Simulation::mAllowTimeStepDecline = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Warn instead of throwing when a component cannot follow a timestep change. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00129">129</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
 <a id="a91fbdd88ffcfa1685a16d94235fd9b95" name="a91fbdd88ffcfa1685a16d94235fd9b95"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a91fbdd88ffcfa1685a16d94235fd9b95">&#9670;&#160;</a></span>mDirectImpl</h2>
 
@@ -2328,6 +2536,32 @@ template&lt;typename VarType&gt; </div>
 
 </div>
 </div>
+<a id="acd20dd7cf248c2ad25f6573da4bf39b3" name="acd20dd7cf248c2ad25f6573da4bf39b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd20dd7cf248c2ad25f6573da4bf39b3">&#9670;&#160;</a></span>mEventTimes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a>&gt; DPsim::Simulation::mEventTimes</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Scheduled event times, for the refinement windows. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00132">132</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
 <a id="a79e5b01e62de7b2e2cdd48671f038430" name="a79e5b01e62de7b2e2cdd48671f038430"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a79e5b01e62de7b2e2cdd48671f038430">&#9670;&#160;</a></span>mFinalTime</h2>
 
@@ -2367,7 +2601,7 @@ template&lt;typename VarType&gt; </div>
 </div><div class="memdoc">
 <p>Determines if the system matrix is split into several smaller matrices, one for each frequency. This can only be done if the network is composed of linear components that do no create cross frequency coupling. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00135">135</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00150">150</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2415,7 +2649,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00137">137</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00152">152</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2441,7 +2675,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Vector of Interfaces. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00154">154</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00169">169</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2459,7 +2693,7 @@ template&lt;typename VarType&gt; </div>
 
 <p><a class="el" href="class_d_psim_1_1_simulation.html" title="The Simulation holds a SystemTopology and a Solver.">Simulation</a> logger. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00180">180</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00195">195</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2485,7 +2719,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>The data loggers. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00164">164</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00179">179</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2562,7 +2796,7 @@ template&lt;typename VarType&gt; </div>
 </div><div class="memdoc">
 <h3>SynGen <a class="el" href="class_d_psim_1_1_interface.html">Interface</a></h3>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00176">176</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00191">191</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2705,6 +2939,126 @@ template&lt;typename VarType&gt; </div>
 
 </div>
 </div>
+<a id="a58e4305884122b67b73b5dd1f5f4bcc7" name="a58e4305884122b67b73b5dd1f5f4bcc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58e4305884122b67b73b5dd1f5f4bcc7">&#9670;&#160;</a></span>mRefineBaseTimeStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> DPsim::Simulation::mRefineBaseTimeStep = -1.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00136">136</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a43021aa96b75779d74bf36ee50579716" name="a43021aa96b75779d74bf36ee50579716"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43021aa96b75779d74bf36ee50579716">&#9670;&#160;</a></span>mRefineFollowTime</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> DPsim::Simulation::mRefineFollowTime = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00135">135</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a1d21656a3155854f9dc8f8ac338f0838" name="a1d21656a3155854f9dc8f8ac338f0838"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d21656a3155854f9dc8f8ac338f0838">&#9670;&#160;</a></span>mRefineInWindow</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> DPsim::Simulation::mRefineInWindow = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00137">137</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="aff2e74927922e8fcfd319576415e8600" name="aff2e74927922e8fcfd319576415e8600"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff2e74927922e8fcfd319576415e8600">&#9670;&#160;</a></span>mRefineLeadTime</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> DPsim::Simulation::mRefineLeadTime = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00134">134</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="adc73b0cc43b3111a8394e902aa0ac300" name="adc73b0cc43b3111a8394e902aa0ac300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc73b0cc43b3111a8394e902aa0ac300">&#9670;&#160;</a></span>mRefineTimeStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#a52dcbc3a0896b912333104eb61a7b29b">Real</a> DPsim::Simulation::mRefineTimeStep = -1.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00133">133</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
 <a id="a987bfea6444e5a647924b4ea1e026e2b" name="a987bfea6444e5a647924b4ea1e026e2b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a987bfea6444e5a647924b4ea1e026e2b">&#9670;&#160;</a></span>mScheduler</h2>
 
@@ -2727,7 +3081,7 @@ template&lt;typename VarType&gt; </div>
 
 <p><a class="el" href="class_d_psim_1_1_scheduler.html">Scheduler</a> used for task scheduling. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00147">147</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00162">162</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2964,7 +3318,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>steady state initialization accuracy limit </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00143">143</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00158">158</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -2990,7 +3344,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>steady state initialization time limit </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00141">141</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00156">156</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -3114,7 +3468,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>Task dependencies as incoming / outgoing edges. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00151">151</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00166">166</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -3138,7 +3492,7 @@ template&lt;typename VarType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00151">151</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00166">166</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -3164,7 +3518,7 @@ template&lt;typename VarType&gt; </div>
 
 <p>List of all tasks to be scheduled. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00149">149</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00164">164</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -3189,7 +3543,7 @@ template&lt;typename VarType&gt; </div>
 </div><div class="memdoc">
 <p>If tearing components exist, the Diakoptics solver is selected automatically. </p>
 
-<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00129">129</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00144">144</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>
@@ -3260,6 +3614,32 @@ template&lt;typename VarType&gt; </div>
 <p>Number of step which have been executed for this simulation. </p>
 
 <p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00083">83</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
+
+</div>
+</div>
+<a id="a4ada8c95449df527357bd01b3ee73f6f" name="a4ada8c95449df527357bd01b3ee73f6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ada8c95449df527357bd01b3ee73f6f">&#9670;&#160;</a></span>mVariableTimeStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_d_psim.html#aa7f17909fba1876614c5f455ad2a453d">Bool</a> DPsim::Simulation::mVariableTimeStep = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The timestep may change during the run. </p>
+
+<p class="definition">Definition at line <a class="el" href="_simulation_8h_source.html#l00127">127</a> of file <a class="el" href="_simulation_8h_source.html">Simulation.h</a>.</p>
 
 </div>
 </div>

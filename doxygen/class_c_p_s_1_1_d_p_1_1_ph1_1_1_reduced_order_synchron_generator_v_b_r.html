@@ -513,6 +513,11 @@ Protected Member Functions</h2></td></tr>
 <tr class="separator:ac29ec83bf52fe0efddc77cce9536a42c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af036733d5a40b004471e63e59b145ce0" id="r_af036733d5a40b004471e63e59b145ce0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af036733d5a40b004471e63e59b145ce0">mnaCompPostStep</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector) override</td></tr>
 <tr class="separator:af036733d5a40b004471e63e59b145ce0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fd70a19b3919560c4eb49f543bac0dc" id="r_a5fd70a19b3919560c4eb49f543bac0dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fd70a19b3919560c4eb49f543bac0dc">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="separator:a5fd70a19b3919560c4eb49f543bac0dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92b0181a77a46b95f171496bde7acea3" id="r_a92b0181a77a46b95f171496bde7acea3"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92b0181a77a46b95f171496bde7acea3">adjustVBRHistoryForNewTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> oldAd_t, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> oldAq_t)</td></tr>
+<tr class="memdesc:a92b0181a77a46b95f171496bde7acea3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Corrects the history EMF for the new coefficients.  <br /></td></tr>
+<tr class="separator:a92b0181a77a46b95f171496bde7acea3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a057ba7a2eb70b31cb19642a46021c535" id="r_a057ba7a2eb70b31cb19642a46021c535"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a057ba7a2eb70b31cb19642a46021c535">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_variable_comp_interface.html#aa67f7e7b0da77a611fb6be0d2b4820c8">::Ptr</a> leftVector) override</td></tr>
 <tr class="separator:a057ba7a2eb70b31cb19642a46021c535"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_class_c_p_s_1_1_base_1_1_reduced_order_synchron_generator"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pro_methods_class_c_p_s_1_1_base_1_1_reduced_order_synchron_generator')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="class_c_p_s_1_1_base_1_1_reduced_order_synchron_generator.html">CPS::Base::ReducedOrderSynchronGenerator&lt; Complex &gt;</a></td></tr>
@@ -895,6 +900,41 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a92b0181a77a46b95f171496bde7acea3" name="a92b0181a77a46b95f171496bde7acea3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92b0181a77a46b95f171496bde7acea3">&#9670;&#160;</a></span>adjustVBRHistoryForNewTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void CPS::DP::Ph1::ReducedOrderSynchronGeneratorVBR::adjustVBRHistoryForNewTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>oldAd_t</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>oldAq_t</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Corrects the history EMF for the new coefficients. </p>
+
+<p>Reimplemented in <a class="el" href="class_c_p_s_1_1_d_p_1_1_ph1_1_1_synchron_generator5_order_v_b_r.html#ad3f7e4eef3bfa7dbb9f9177b8b4dbce8">CPS::DP::Ph1::SynchronGenerator5OrderVBR</a>, <a class="el" href="class_c_p_s_1_1_d_p_1_1_ph1_1_1_synchron_generator6a_order_v_b_r.html#a2befa8d7472fdbef3d0a26a8643f7333">CPS::DP::Ph1::SynchronGenerator6aOrderVBR</a>, and <a class="el" href="class_c_p_s_1_1_d_p_1_1_ph1_1_1_synchron_generator6b_order_v_b_r.html#a79ce9cd8950a231a458a030c3d809b8f">CPS::DP::Ph1::SynchronGenerator6bOrderVBR</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html#l00077">77</a> of file <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html">DP_Ph1_ReducedOrderSynchronGeneratorVBR.h</a>.</p>
+
+</div>
+</div>
 <a id="af7f0832b76e4b6bfaf56ae1494d7c5a9" name="af7f0832b76e4b6bfaf56ae1494d7c5a9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af7f0832b76e4b6bfaf56ae1494d7c5a9">&#9670;&#160;</a></span>calculateConductanceMatrix()</h2>
 
@@ -947,7 +987,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_variable_comp_interface.html#ad24cbfdeb0a61e13d21f3d4a5de97997">CPS::MNAVariableCompInterface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html#l00063">63</a> of file <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html">DP_Ph1_ReducedOrderSynchronGeneratorVBR.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html#l00084">84</a> of file <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html">DP_Ph1_ReducedOrderSynchronGeneratorVBR.h</a>.</p>
 
 </div>
 </div>
@@ -978,7 +1018,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="class_c_p_s_1_1_m_n_a_variable_comp_interface.html#ac8fd7511faa929b522f7cff647634eab">CPS::MNAVariableCompInterface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html#l00062">62</a> of file <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html">DP_Ph1_ReducedOrderSynchronGeneratorVBR.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html#l00083">83</a> of file <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html">DP_Ph1_ReducedOrderSynchronGeneratorVBR.h</a>.</p>
 
 </div>
 </div>
@@ -1133,6 +1173,36 @@ Additional Inherited Members</h2></td></tr>
 <p>Implements <a class="el" href="class_c_p_s_1_1_base_1_1_reduced_order_synchron_generator.html#a39f7cfcd90529c34c78f16951c1396be">CPS::Base::ReducedOrderSynchronGenerator&lt; Complex &gt;</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8cpp_source.html#l00175">175</a> of file <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8cpp_source.html">DP_Ph1_ReducedOrderSynchronGeneratorVBR.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5fd70a19b3919560c4eb49f543bac0dc" name="a5fd70a19b3919560c4eb49f543bac0dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fd70a19b3919560c4eb49f543bac0dc">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph1::ReducedOrderSynchronGeneratorVBR::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Re-derives the companion and re-anchors the rotor angle: the dq transform argument carries a w0*dt term that jumps when the step changes. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html#l00059">59</a> of file <a class="el" href="_d_p___ph1___reduced_order_synchron_generator_v_b_r_8h_source.html">DP_Ph1_ReducedOrderSynchronGeneratorVBR.h</a>.</p>
 
 </div>
 </div>

@@ -99,6 +99,7 @@ $(function(){initNavTree('class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch.html',''
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="#pro-static-attribs">Static Protected Attributes</a> &#124;
 <a href="class_c_p_s_1_1_d_p_1_1_ph1_1_1var_res_switch-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">CPS::DP::Ph1::varResSwitch Class Reference</div></div>
 </div><!--header-->
@@ -135,6 +136,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:adf280a76f9d500f9ffc0a2bca353be22" id="r_adf280a76f9d500f9ffc0a2bca353be22"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf280a76f9d500f9ffc0a2bca353be22">initializeFromNodesAndTerminals</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> frequency) override</td></tr>
 <tr class="memdesc:adf280a76f9d500f9ffc0a2bca353be22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes states from power flow data.  <br /></td></tr>
 <tr class="separator:adf280a76f9d500f9ffc0a2bca353be22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55574ce3efb4119248c9f6f121ab8936" id="r_a55574ce3efb4119248c9f6f121ab8936"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55574ce3efb4119248c9f6f121ab8936">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="separator:a55574ce3efb4119248c9f6f121ab8936"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abc75fa4a88240bff06261b7b549f9b8b" id="r_abc75fa4a88240bff06261b7b549f9b8b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc75fa4a88240bff06261b7b549f9b8b">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_switch_interface.html#a1278b7378718ca0053e0579ab0c1de25">::Ptr</a> leftVector) override</td></tr>
 <tr class="memdesc:abc75fa4a88240bff06261b7b549f9b8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes MNA specific variables.  <br /></td></tr>
 <tr class="separator:abc75fa4a88240bff06261b7b549f9b8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -504,6 +507,12 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a911302f945004d14da6b456d85b1f8ab inherit pro_attribs_class_c_p_s_1_1_base_1_1_ph1_1_1_switch" id="r_a911302f945004d14da6b456d85b1f8ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_c_p_s.html#ace0e6b9548abd863a1c8637775434218">Bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_c_p_s_1_1_base_1_1_ph1_1_1_switch.html#a911302f945004d14da6b456d85b1f8ab">mIsClosedPrev</a> = false</td></tr>
 <tr class="separator:a911302f945004d14da6b456d85b1f8ab inherit pro_attribs_class_c_p_s_1_1_base_1_1_ph1_1_1_switch"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-attribs" name="pro-static-attribs"></a>
+Static Protected Attributes</h2></td></tr>
+<tr class="memitem:a797a7676583882b2504434f91a25bf91" id="r_a797a7676583882b2504434f91a25bf91"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a797a7676583882b2504434f91a25bf91">mDeltaResOpenRefStep</a> = 1e-3</td></tr>
+<tr class="memdesc:a797a7676583882b2504434f91a25bf91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Step for which mDeltaResOpen = 1.5 was set; it scales linearly with dt.  <br /></td></tr>
+<tr class="separator:a797a7676583882b2504434f91a25bf91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
 <tr class="inherit_header pub_types_class_c_p_s_1_1_m_n_a_sim_power_comp"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_class_c_p_s_1_1_m_n_a_sim_power_comp')"><img src="closed.png" alt="-"/>&#160;Public Types inherited from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html">CPS::MNASimPowerComp&lt; Complex &gt;</a></td></tr>
@@ -657,7 +666,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Defines name and log level. </p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00049">49</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00051">51</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
 
 </div>
 </div>
@@ -1069,6 +1078,36 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a55574ce3efb4119248c9f6f121ab8936" name="a55574ce3efb4119248c9f6f121ab8936"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55574ce3efb4119248c9f6f121ab8936">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph1::varResSwitch::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The resistance growth per step is derived from the step, as in <a class="el" href="#a26b969911777bf488c15afb42e8c05fe">setInitParameters()</a>. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00063">63</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
+
+</div>
+</div>
 <a id="a26b969911777bf488c15afb42e8c05fe" name="a26b969911777bf488c15afb42e8c05fe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a26b969911777bf488c15afb42e8c05fe">&#9670;&#160;</a></span>setInitParameters()</h2>
 
@@ -1114,7 +1153,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_switch_interface.html#a70de41f6affd7b87d044508e6f82c5cc">CPS::MNASwitchInterface</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00088">88</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00099">99</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
 
 </div>
 </div>
@@ -1167,6 +1206,32 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a797a7676583882b2504434f91a25bf91" name="a797a7676583882b2504434f91a25bf91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a797a7676583882b2504434f91a25bf91">&#9670;&#160;</a></span>mDeltaResOpenRefStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> CPS::DP::Ph1::varResSwitch::mDeltaResOpenRefStep = 1e-3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Step for which mDeltaResOpen = 1.5 was set; it scales linearly with dt. </p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00037">37</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
+
+</div>
+</div>
 <a id="a7e010b7416d46d4d55fc07261d41ffcf" name="a7e010b7416d46d4d55fc07261d41ffcf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7e010b7416d46d4d55fc07261d41ffcf">&#9670;&#160;</a></span>mInitClosedRes</h2>
 
@@ -1187,7 +1252,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00039">39</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00041">41</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
 
 </div>
 </div>
@@ -1211,7 +1276,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00040">40</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00042">42</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
 
 </div>
 </div>
@@ -1235,7 +1300,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00036">36</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html#l00038">38</a> of file <a class="el" href="_d_p___ph1__var_res_switch_8h_source.html">DP_Ph1_varResSwitch.h</a>.</p>
 
 </div>
 </div>

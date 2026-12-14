@@ -195,6 +195,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:adc4a436516c7706f32d8bc5b83017353" id="r_adc4a436516c7706f32d8bc5b83017353"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc4a436516c7706f32d8bc5b83017353">initializeFromNodesAndTerminals</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> frequency) override</td></tr>
 <tr class="memdesc:adc4a436516c7706f32d8bc5b83017353"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes Component variables according to power flow data stored in Nodes.  <br /></td></tr>
 <tr class="separator:adc4a436516c7706f32d8bc5b83017353"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a460c150c57f210f3f1c7c7255cd27499" id="r_a460c150c57f210f3f1c7c7255cd27499"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a460c150c57f210f3f1c7c7255cd27499">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="memdesc:a460c150c57f210f3f1c7c7255cd27499"><td class="mdescLeft">&#160;</td><td class="mdescRight">mTimeStep is the lookahead the exponential ramp is evaluated at.  <br /></td></tr>
+<tr class="separator:a460c150c57f210f3f1c7c7255cd27499"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af49eb3a31705eaae3df3c831cff1cb55" id="r_af49eb3a31705eaae3df3c831cff1cb55"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af49eb3a31705eaae3df3c831cff1cb55">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_switch_interface.html#a1278b7378718ca0053e0579ab0c1de25">::Ptr</a> leftVector) override</td></tr>
 <tr class="separator:af49eb3a31705eaae3df3c831cff1cb55"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec4ec8e4aa06965467bc6356cddc5afd" id="r_aec4ec8e4aa06965467bc6356cddc5afd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec4ec8e4aa06965467bc6356cddc5afd">mnaCompInitializeHarm</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, std::vector&lt; <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_m_n_a_switch_interface.html#a1278b7378718ca0053e0579ab0c1de25">::Ptr</a> &gt; leftVectors) override</td></tr>
@@ -1180,6 +1183,37 @@ Additional Inherited Members</h2></td></tr>
 <p>Implements <a class="el" href="class_c_p_s_1_1_m_n_a_switch_interface.html#a8d1053b0f6db7e8cf3ad6432b6dcd6d8">CPS::MNASwitchInterface</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph3___switch_8cpp_source.html#l00302">302</a> of file <a class="el" href="_d_p___ph3___switch_8cpp_source.html">DP_Ph3_Switch.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a460c150c57f210f3f1c7c7255cd27499" name="a460c150c57f210f3f1c7c7255cd27499"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a460c150c57f210f3f1c7c7255cd27499">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph3::Switch::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>mTimeStep is the lookahead the exponential ramp is evaluated at. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph3___switch_8h_source.html#l00108">108</a> of file <a class="el" href="_d_p___ph3___switch_8h_source.html">DP_Ph3_Switch.h</a>.</p>
 
 </div>
 </div>

@@ -16,7 +16,9 @@ var class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor =
     [ "mnaCompUpdateCurrent", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#a7c4889325197adf9bcfe3652e2521672", null ],
     [ "mnaCompUpdateVoltage", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#a65627829a9d5f0d6d6b2923af4e572b2", null ],
     [ "mnaHasCompactRightSideVectorStamp", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#a70fa9bf64b6031b3eb8a1534987b342a", null ],
+    [ "mnaUpdateTimeStep", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#aa79abdfd6539dbcc9ff2a94a503389bc", null ],
     [ "mEquivCond", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#ac19d623ee1c7d990dae1c7f7d767cdd3", null ],
     [ "mEquivCurrent", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#afa946f99bcc169831b89ac4c0b7c9ef8", null ],
+    [ "mOmega", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#a057449eb1db293921a634de91511b43b", null ],
     [ "mPrevVoltCoeff", "class_c_p_s_1_1_d_p_1_1_ph3_1_1_capacitor.html#ad8eab71fa2667870a725eceeb20a992a", null ]
 ];

@@ -132,46 +132,49 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af9f2e7ee43bfc3c0d5cfd3dec2d2f884" id="r_af9f2e7ee43bfc3c0d5cfd3dec2d2f884"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9f2e7ee43bfc3c0d5cfd3dec2d2f884">Resistor</a> (<a class="el" href="namespace_c_p_s.html#a09f6ad37b12370b4b58624822be9b055">String</a> <a class="el" href="class_c_p_s_1_1_identified_object.html#a38b8318459b1651160029263eff6ca47">name</a>, <a class="el" href="class_c_p_s_1_1_logger.html#a021e964d1ab0d217a05b95736d2ea804">Logger::Level</a> logLevel=Logger::Level::off)</td></tr>
 <tr class="memdesc:af9f2e7ee43bfc3c0d5cfd3dec2d2f884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defines name and logging level.  <br /></td></tr>
 <tr class="separator:af9f2e7ee43bfc3c0d5cfd3dec2d2f884"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a769120235f5baaa32df014017629ee6e" id="r_a769120235f5baaa32df014017629ee6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_c_p_s_1_1_sim_power_comp.html">SimPowerComp</a>&lt; <a class="el" href="namespace_c_p_s.html#aaed6ab259d5cbd0d6709102c47391a7a">Complex</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a769120235f5baaa32df014017629ee6e">clone</a> (<a class="el" href="namespace_c_p_s.html#a09f6ad37b12370b4b58624822be9b055">String</a> <a class="el" href="class_c_p_s_1_1_identified_object.html#a38b8318459b1651160029263eff6ca47">name</a>)</td></tr>
-<tr class="memdesc:a769120235f5baaa32df014017629ee6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a modified copy of the component with the given suffix added to the name and without.  <br /></td></tr>
-<tr class="separator:a769120235f5baaa32df014017629ee6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad7aa4dbbf3946d3418b046217b608279" id="r_ad7aa4dbbf3946d3418b046217b608279"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7aa4dbbf3946d3418b046217b608279">initializeFromNodesAndTerminals</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> frequency)</td></tr>
-<tr class="memdesc:ad7aa4dbbf3946d3418b046217b608279"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes component from power flow data.  <br /></td></tr>
-<tr class="separator:ad7aa4dbbf3946d3418b046217b608279"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0352643ef54954c2ae89d238f64f5132" id="r_a0352643ef54954c2ae89d238f64f5132"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0352643ef54954c2ae89d238f64f5132">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> leftVector)</td></tr>
-<tr class="separator:a0352643ef54954c2ae89d238f64f5132"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3716a8e66f3613e69aa19dee75a5ba49" id="r_a3716a8e66f3613e69aa19dee75a5ba49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3716a8e66f3613e69aa19dee75a5ba49">mnaCompInitializeHarm</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, std::vector&lt; <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &gt; leftVector)</td></tr>
-<tr class="separator:a3716a8e66f3613e69aa19dee75a5ba49"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6fd7a36b83e51c20111a7fdcaf7f7666" id="r_a6fd7a36b83e51c20111a7fdcaf7f7666"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fd7a36b83e51c20111a7fdcaf7f7666">mnaCompApplySystemMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix)</td></tr>
-<tr class="memdesc:a6fd7a36b83e51c20111a7fdcaf7f7666"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps system matrix.  <br /></td></tr>
-<tr class="separator:a6fd7a36b83e51c20111a7fdcaf7f7666"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a383dca74f4c8b3b6c0d87072bdd90478" id="r_a383dca74f4c8b3b6c0d87072bdd90478"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a383dca74f4c8b3b6c0d87072bdd90478">mnaCompApplySystemMatrixStampHarm</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> freqIdx)</td></tr>
-<tr class="memdesc:a383dca74f4c8b3b6c0d87072bdd90478"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps system matrix considering the frequency index.  <br /></td></tr>
-<tr class="separator:a383dca74f4c8b3b6c0d87072bdd90478"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc53510971c7e6c21cd72c62119f6ebf" id="r_acc53510971c7e6c21cd72c62119f6ebf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc53510971c7e6c21cd72c62119f6ebf">mnaCompUpdateVoltage</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector)</td></tr>
-<tr class="memdesc:acc53510971c7e6c21cd72c62119f6ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update interface voltage from MNA system result.  <br /></td></tr>
-<tr class="separator:acc53510971c7e6c21cd72c62119f6ebf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae126b3ae333c10a4ee9df62bc3eb6d3c" id="r_ae126b3ae333c10a4ee9df62bc3eb6d3c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_c_p_s_1_1_sim_power_comp.html">SimPowerComp</a>&lt; <a class="el" href="namespace_c_p_s.html#aaed6ab259d5cbd0d6709102c47391a7a">Complex</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae126b3ae333c10a4ee9df62bc3eb6d3c">clone</a> (<a class="el" href="namespace_c_p_s.html#a09f6ad37b12370b4b58624822be9b055">String</a> <a class="el" href="class_c_p_s_1_1_identified_object.html#a38b8318459b1651160029263eff6ca47">name</a>) override</td></tr>
+<tr class="memdesc:ae126b3ae333c10a4ee9df62bc3eb6d3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a modified copy of the component with the given suffix added to the name and without.  <br /></td></tr>
+<tr class="separator:ae126b3ae333c10a4ee9df62bc3eb6d3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9199a375a273cd30f527df81e9ac4f6a" id="r_a9199a375a273cd30f527df81e9ac4f6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9199a375a273cd30f527df81e9ac4f6a">initializeFromNodesAndTerminals</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> frequency) override</td></tr>
+<tr class="memdesc:a9199a375a273cd30f527df81e9ac4f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes component from power flow data.  <br /></td></tr>
+<tr class="separator:a9199a375a273cd30f527df81e9ac4f6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f1cb5d94fc97898bd17bc03bb2c9e91" id="r_a1f1cb5d94fc97898bd17bc03bb2c9e91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f1cb5d94fc97898bd17bc03bb2c9e91">mnaCompInitialize</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> leftVector) override</td></tr>
+<tr class="separator:a1f1cb5d94fc97898bd17bc03bb2c9e91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add5b1fe67de466f927d09ea305caeb28" id="r_add5b1fe67de466f927d09ea305caeb28"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add5b1fe67de466f927d09ea305caeb28">mnaUpdateTimeStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep) override</td></tr>
+<tr class="memdesc:add5b1fe67de466f927d09ea305caeb28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nothing here depends on the timestep.  <br /></td></tr>
+<tr class="separator:add5b1fe67de466f927d09ea305caeb28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0228746b00b9ed905a04e00eef5ae62f" id="r_a0228746b00b9ed905a04e00eef5ae62f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0228746b00b9ed905a04e00eef5ae62f">mnaCompInitializeHarm</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> omega, <a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> timeStep, std::vector&lt; <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &gt; leftVector) override</td></tr>
+<tr class="separator:a0228746b00b9ed905a04e00eef5ae62f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9880c9d8e51595474e5872c1eb3f2d44" id="r_a9880c9d8e51595474e5872c1eb3f2d44"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9880c9d8e51595474e5872c1eb3f2d44">mnaCompApplySystemMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix) override</td></tr>
+<tr class="memdesc:a9880c9d8e51595474e5872c1eb3f2d44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps system matrix.  <br /></td></tr>
+<tr class="separator:a9880c9d8e51595474e5872c1eb3f2d44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28121c8364c0f5debacb83d81dc9a62d" id="r_a28121c8364c0f5debacb83d81dc9a62d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28121c8364c0f5debacb83d81dc9a62d">mnaCompApplySystemMatrixStampHarm</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;systemMatrix, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> freqIdx) override</td></tr>
+<tr class="memdesc:a28121c8364c0f5debacb83d81dc9a62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamps system matrix considering the frequency index.  <br /></td></tr>
+<tr class="separator:a28121c8364c0f5debacb83d81dc9a62d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40d0259838c579c865267c90e0572a5a" id="r_a40d0259838c579c865267c90e0572a5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40d0259838c579c865267c90e0572a5a">mnaCompUpdateVoltage</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector) override</td></tr>
+<tr class="memdesc:a40d0259838c579c865267c90e0572a5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update interface voltage from MNA system result.  <br /></td></tr>
+<tr class="separator:a40d0259838c579c865267c90e0572a5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a88bd542bf2774d2b0e82ef635af83608" id="r_a88bd542bf2774d2b0e82ef635af83608"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88bd542bf2774d2b0e82ef635af83608">mnaCompUpdateVoltageHarm</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> freqIdx)</td></tr>
 <tr class="separator:a88bd542bf2774d2b0e82ef635af83608"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5f0c4d1eae50b2beffff521eeecf54a8" id="r_a5f0c4d1eae50b2beffff521eeecf54a8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f0c4d1eae50b2beffff521eeecf54a8">mnaCompUpdateCurrent</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector)</td></tr>
-<tr class="memdesc:a5f0c4d1eae50b2beffff521eeecf54a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update interface current from MNA system result.  <br /></td></tr>
-<tr class="separator:a5f0c4d1eae50b2beffff521eeecf54a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91a9ee0eafe637a943af5642b8716e33" id="r_a91a9ee0eafe637a943af5642b8716e33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91a9ee0eafe637a943af5642b8716e33">mnaCompUpdateCurrent</a> (const <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &amp;leftVector) override</td></tr>
+<tr class="memdesc:a91a9ee0eafe637a943af5642b8716e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update interface current from MNA system result.  <br /></td></tr>
+<tr class="separator:a91a9ee0eafe637a943af5642b8716e33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a07a57ae70ecb4f283e07df5761de0dfc" id="r_a07a57ae70ecb4f283e07df5761de0dfc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07a57ae70ecb4f283e07df5761de0dfc">mnaCompUpdateCurrentHarm</a> ()</td></tr>
 <tr class="separator:a07a57ae70ecb4f283e07df5761de0dfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5492934055f280c17836e20f9e0ed237" id="r_a5492934055f280c17836e20f9e0ed237"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5492934055f280c17836e20f9e0ed237">mnaCompPostStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> time, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> timeStepCount, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &amp;leftVector)</td></tr>
-<tr class="memdesc:a5492934055f280c17836e20f9e0ed237"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNA pre and post step operations.  <br /></td></tr>
-<tr class="separator:a5492934055f280c17836e20f9e0ed237"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2093da3bf09d4ac18d6fd0fa52476a39" id="r_a2093da3bf09d4ac18d6fd0fa52476a39"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2093da3bf09d4ac18d6fd0fa52476a39">mnaCompAddPostStepDependencies</a> (<a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;prevStepDependencies, <a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;attributeDependencies, <a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;modifiedAttributes, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &amp;leftVector)</td></tr>
-<tr class="memdesc:a2093da3bf09d4ac18d6fd0fa52476a39"><td class="mdescLeft">&#160;</td><td class="mdescRight">add MNA pre and post step dependencies  <br /></td></tr>
-<tr class="separator:a2093da3bf09d4ac18d6fd0fa52476a39"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac53b3d8c97a0b41d55a67706a8c13a6c" id="r_ac53b3d8c97a0b41d55a67706a8c13a6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac53b3d8c97a0b41d55a67706a8c13a6c">mnaTearApplyMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;tearMatrix)</td></tr>
-<tr class="separator:ac53b3d8c97a0b41d55a67706a8c13a6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5b8dbf6973c0b838b7fdb1240b6d52cd" id="r_a5b8dbf6973c0b838b7fdb1240b6d52cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b8dbf6973c0b838b7fdb1240b6d52cd">daeResidual</a> (double ttime, const double state[], const double dstate_dt[], double resid[], std::vector&lt; int &gt; &amp;off)</td></tr>
-<tr class="memdesc:a5b8dbf6973c0b838b7fdb1240b6d52cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Residual Function for DAE Solver.  <br /></td></tr>
-<tr class="separator:a5b8dbf6973c0b838b7fdb1240b6d52cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a070b84ccb23a7a5aaf7ee141508e53a4" id="r_a070b84ccb23a7a5aaf7ee141508e53a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_c_p_s.html#aaed6ab259d5cbd0d6709102c47391a7a">Complex</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a070b84ccb23a7a5aaf7ee141508e53a4">daeInitialize</a> ()</td></tr>
-<tr class="memdesc:a070b84ccb23a7a5aaf7ee141508e53a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage Getter.  <br /></td></tr>
-<tr class="separator:a070b84ccb23a7a5aaf7ee141508e53a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71c698178e20ca6410564467c8aec71e" id="r_a71c698178e20ca6410564467c8aec71e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71c698178e20ca6410564467c8aec71e">mnaCompPostStep</a> (<a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a> time, <a class="el" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a> timeStepCount, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &amp;leftVector) override</td></tr>
+<tr class="memdesc:a71c698178e20ca6410564467c8aec71e"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNA pre and post step operations.  <br /></td></tr>
+<tr class="separator:a71c698178e20ca6410564467c8aec71e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2dd8d296bec4387a32dfa5fa3fd8868b" id="r_a2dd8d296bec4387a32dfa5fa3fd8868b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dd8d296bec4387a32dfa5fa3fd8868b">mnaCompAddPostStepDependencies</a> (<a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;prevStepDependencies, <a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;attributeDependencies, <a class="el" href="class_c_p_s_1_1_attribute_base.html#af43dac6e42f93597b33862000dc563be">AttributeBase::List</a> &amp;modifiedAttributes, <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &amp;leftVector) override</td></tr>
+<tr class="memdesc:a2dd8d296bec4387a32dfa5fa3fd8868b"><td class="mdescLeft">&#160;</td><td class="mdescRight">add MNA pre and post step dependencies  <br /></td></tr>
+<tr class="separator:a2dd8d296bec4387a32dfa5fa3fd8868b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06bddccec99a429ed803aaee34d2a30b" id="r_a06bddccec99a429ed803aaee34d2a30b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06bddccec99a429ed803aaee34d2a30b">mnaTearApplyMatrixStamp</a> (<a class="el" href="namespace_c_p_s.html#af0203b5aa6a69ba1b8642d8ccf5eb7be">SparseMatrixRow</a> &amp;tearMatrix) override</td></tr>
+<tr class="separator:a06bddccec99a429ed803aaee34d2a30b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada9bc480121b31c9ccd8e17862c8efbd" id="r_ada9bc480121b31c9ccd8e17862c8efbd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada9bc480121b31c9ccd8e17862c8efbd">daeResidual</a> (double ttime, const double state[], const double dstate_dt[], double resid[], std::vector&lt; int &gt; &amp;off) override</td></tr>
+<tr class="memdesc:ada9bc480121b31c9ccd8e17862c8efbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Residual Function for DAE Solver.  <br /></td></tr>
+<tr class="separator:ada9bc480121b31c9ccd8e17862c8efbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4784afbb2a5407bcfc3f2e09f7e7b358" id="r_a4784afbb2a5407bcfc3f2e09f7e7b358"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_c_p_s.html#aaed6ab259d5cbd0d6709102c47391a7a">Complex</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4784afbb2a5407bcfc3f2e09f7e7b358">daeInitialize</a> () override</td></tr>
+<tr class="memdesc:a4784afbb2a5407bcfc3f2e09f7e7b358"><td class="mdescLeft">&#160;</td><td class="mdescRight">Voltage Getter.  <br /></td></tr>
+<tr class="separator:a4784afbb2a5407bcfc3f2e09f7e7b358"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_class_c_p_s_1_1_m_n_a_sim_power_comp"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_class_c_p_s_1_1_m_n_a_sim_power_comp')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html">CPS::MNASimPowerComp&lt; Complex &gt;</a></td></tr>
 <tr class="memitem:ab9f66bb4639c7d0d73b47cef6be789c5 inherit pub_methods_class_c_p_s_1_1_m_n_a_sim_power_comp" id="r_ab9f66bb4639c7d0d73b47cef6be789c5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_c_p_s_1_1_m_n_a_sim_power_comp.html#ab9f66bb4639c7d0d73b47cef6be789c5">MNASimPowerComp</a> (<a class="el" href="namespace_c_p_s.html#a09f6ad37b12370b4b58624822be9b055">String</a> <a class="el" href="class_c_p_s_1_1_identified_object.html#a66b765f33341283bc9b916c74047c749">uid</a>, <a class="el" href="namespace_c_p_s.html#a09f6ad37b12370b4b58624822be9b055">String</a> <a class="el" href="class_c_p_s_1_1_identified_object.html#a38b8318459b1651160029263eff6ca47">name</a>, <a class="el" href="namespace_c_p_s.html#ace0e6b9548abd863a1c8637775434218">Bool</a> hasPreStep, <a class="el" href="namespace_c_p_s.html#ace0e6b9548abd863a1c8637775434218">Bool</a> hasPostStep, <a class="el" href="class_c_p_s_1_1_logger.html#a021e964d1ab0d217a05b95736d2ea804">Logger::Level</a> logLevel)</td></tr>
 <tr class="memdesc:ab9f66bb4639c7d0d73b47cef6be789c5 inherit pub_methods_class_c_p_s_1_1_m_n_a_sim_power_comp"><td class="mdescLeft">&#160;</td><td class="mdescRight">Basic constructor that takes UID, name and log level.  <br /></td></tr>
@@ -630,8 +633,8 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a769120235f5baaa32df014017629ee6e" name="a769120235f5baaa32df014017629ee6e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a769120235f5baaa32df014017629ee6e">&#9670;&#160;</a></span>clone()</h2>
+<a id="ae126b3ae333c10a4ee9df62bc3eb6d3c" name="ae126b3ae333c10a4ee9df62bc3eb6d3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae126b3ae333c10a4ee9df62bc3eb6d3c">&#9670;&#160;</a></span>clone()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -648,7 +651,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -661,8 +664,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a070b84ccb23a7a5aaf7ee141508e53a4" name="a070b84ccb23a7a5aaf7ee141508e53a4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a070b84ccb23a7a5aaf7ee141508e53a4">&#9670;&#160;</a></span>daeInitialize()</h2>
+<a id="a4784afbb2a5407bcfc3f2e09f7e7b358" name="a4784afbb2a5407bcfc3f2e09f7e7b358"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4784afbb2a5407bcfc3f2e09f7e7b358">&#9670;&#160;</a></span>daeInitialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -679,7 +682,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -692,8 +695,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a5b8dbf6973c0b838b7fdb1240b6d52cd" name="a5b8dbf6973c0b838b7fdb1240b6d52cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5b8dbf6973c0b838b7fdb1240b6d52cd">&#9670;&#160;</a></span>daeResidual()</h2>
+<a id="ada9bc480121b31c9ccd8e17862c8efbd" name="ada9bc480121b31c9ccd8e17862c8efbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada9bc480121b31c9ccd8e17862c8efbd">&#9670;&#160;</a></span>daeResidual()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -729,7 +732,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -742,8 +745,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="ad7aa4dbbf3946d3418b046217b608279" name="ad7aa4dbbf3946d3418b046217b608279"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad7aa4dbbf3946d3418b046217b608279">&#9670;&#160;</a></span>initializeFromNodesAndTerminals()</h2>
+<a id="a9199a375a273cd30f527df81e9ac4f6a" name="a9199a375a273cd30f527df81e9ac4f6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9199a375a273cd30f527df81e9ac4f6a">&#9670;&#160;</a></span>initializeFromNodesAndTerminals()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -760,7 +763,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -773,11 +776,14 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a2093da3bf09d4ac18d6fd0fa52476a39" name="a2093da3bf09d4ac18d6fd0fa52476a39"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2093da3bf09d4ac18d6fd0fa52476a39">&#9670;&#160;</a></span>mnaCompAddPostStepDependencies()</h2>
+<a id="a2dd8d296bec4387a32dfa5fa3fd8868b" name="a2dd8d296bec4387a32dfa5fa3fd8868b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dd8d296bec4387a32dfa5fa3fd8868b">&#9670;&#160;</a></span>mnaCompAddPostStepDependencies()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void DP::Ph1::Resistor::mnaCompAddPostStepDependencies </td>
@@ -800,6 +806,11 @@ Additional Inherited Members</h2></td></tr>
           <td class="paramtype"><a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>leftVector</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>add MNA pre and post step dependencies </p>
@@ -808,8 +819,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a6fd7a36b83e51c20111a7fdcaf7f7666" name="a6fd7a36b83e51c20111a7fdcaf7f7666"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6fd7a36b83e51c20111a7fdcaf7f7666">&#9670;&#160;</a></span>mnaCompApplySystemMatrixStamp()</h2>
+<a id="a9880c9d8e51595474e5872c1eb3f2d44" name="a9880c9d8e51595474e5872c1eb3f2d44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9880c9d8e51595474e5872c1eb3f2d44">&#9670;&#160;</a></span>mnaCompApplySystemMatrixStamp()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -826,7 +837,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -839,8 +850,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a383dca74f4c8b3b6c0d87072bdd90478" name="a383dca74f4c8b3b6c0d87072bdd90478"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a383dca74f4c8b3b6c0d87072bdd90478">&#9670;&#160;</a></span>mnaCompApplySystemMatrixStampHarm()</h2>
+<a id="a28121c8364c0f5debacb83d81dc9a62d" name="a28121c8364c0f5debacb83d81dc9a62d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28121c8364c0f5debacb83d81dc9a62d">&#9670;&#160;</a></span>mnaCompApplySystemMatrixStampHarm()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -861,7 +872,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -874,11 +885,14 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a0352643ef54954c2ae89d238f64f5132" name="a0352643ef54954c2ae89d238f64f5132"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0352643ef54954c2ae89d238f64f5132">&#9670;&#160;</a></span>mnaCompInitialize()</h2>
+<a id="a1f1cb5d94fc97898bd17bc03bb2c9e91" name="a1f1cb5d94fc97898bd17bc03bb2c9e91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f1cb5d94fc97898bd17bc03bb2c9e91">&#9670;&#160;</a></span>mnaCompInitialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void DP::Ph1::Resistor::mnaCompInitialize </td>
@@ -896,17 +910,25 @@ Additional Inherited Members</h2></td></tr>
           <td class="paramtype"><a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a></td>          <td class="paramname"><span class="paramname"><em>leftVector</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph1___resistor_8cpp_source.html#l00052">52</a> of file <a class="el" href="_d_p___ph1___resistor_8cpp_source.html">DP_Ph1_Resistor.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a3716a8e66f3613e69aa19dee75a5ba49" name="a3716a8e66f3613e69aa19dee75a5ba49"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3716a8e66f3613e69aa19dee75a5ba49">&#9670;&#160;</a></span>mnaCompInitializeHarm()</h2>
+<a id="a0228746b00b9ed905a04e00eef5ae62f" name="a0228746b00b9ed905a04e00eef5ae62f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0228746b00b9ed905a04e00eef5ae62f">&#9670;&#160;</a></span>mnaCompInitializeHarm()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void DP::Ph1::Resistor::mnaCompInitializeHarm </td>
@@ -924,17 +946,25 @@ Additional Inherited Members</h2></td></tr>
           <td class="paramtype">std::vector&lt; <a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>leftVector</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph1___resistor_8cpp_source.html#l00067">67</a> of file <a class="el" href="_d_p___ph1___resistor_8cpp_source.html">DP_Ph1_Resistor.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a5492934055f280c17836e20f9e0ed237" name="a5492934055f280c17836e20f9e0ed237"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5492934055f280c17836e20f9e0ed237">&#9670;&#160;</a></span>mnaCompPostStep()</h2>
+<a id="a71c698178e20ca6410564467c8aec71e" name="a71c698178e20ca6410564467c8aec71e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71c698178e20ca6410564467c8aec71e">&#9670;&#160;</a></span>mnaCompPostStep()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void DP::Ph1::Resistor::mnaCompPostStep </td>
@@ -952,6 +982,11 @@ Additional Inherited Members</h2></td></tr>
           <td class="paramtype"><a class="el" href="class_c_p_s_1_1_attribute.html">Attribute</a>&lt; <a class="el" href="namespace_c_p_s.html#a081464dfe063130c6fca7929ce291b15">Matrix</a> &gt;<a class="el" href="class_c_p_s_1_1_d_a_e_interface.html#ae5b364df486165906a0b973dd9180962">::Ptr</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>leftVector</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>MNA pre and post step operations. </p>
@@ -960,8 +995,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a5f0c4d1eae50b2beffff521eeecf54a8" name="a5f0c4d1eae50b2beffff521eeecf54a8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5f0c4d1eae50b2beffff521eeecf54a8">&#9670;&#160;</a></span>mnaCompUpdateCurrent()</h2>
+<a id="a91a9ee0eafe637a943af5642b8716e33" name="a91a9ee0eafe637a943af5642b8716e33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91a9ee0eafe637a943af5642b8716e33">&#9670;&#160;</a></span>mnaCompUpdateCurrent()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -978,7 +1013,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1010,8 +1045,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="acc53510971c7e6c21cd72c62119f6ebf" name="acc53510971c7e6c21cd72c62119f6ebf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc53510971c7e6c21cd72c62119f6ebf">&#9670;&#160;</a></span>mnaCompUpdateVoltage()</h2>
+<a id="a40d0259838c579c865267c90e0572a5a" name="a40d0259838c579c865267c90e0572a5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40d0259838c579c865267c90e0572a5a">&#9670;&#160;</a></span>mnaCompUpdateVoltage()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1028,7 +1063,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1064,8 +1099,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="ac53b3d8c97a0b41d55a67706a8c13a6c" name="ac53b3d8c97a0b41d55a67706a8c13a6c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac53b3d8c97a0b41d55a67706a8c13a6c">&#9670;&#160;</a></span>mnaTearApplyMatrixStamp()</h2>
+<a id="a06bddccec99a429ed803aaee34d2a30b" name="a06bddccec99a429ed803aaee34d2a30b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06bddccec99a429ed803aaee34d2a30b">&#9670;&#160;</a></span>mnaTearApplyMatrixStamp()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1082,7 +1117,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1090,6 +1125,37 @@ Additional Inherited Members</h2></td></tr>
 <p>Implements <a class="el" href="class_c_p_s_1_1_m_n_a_tear_interface.html#a67793d2e89375d95a0038d4e18ab4b65">CPS::MNATearInterface</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_d_p___ph1___resistor_8cpp_source.html#l00166">166</a> of file <a class="el" href="_d_p___ph1___resistor_8cpp_source.html">DP_Ph1_Resistor.cpp</a>.</p>
+
+</div>
+</div>
+<a id="add5b1fe67de466f927d09ea305caeb28" name="add5b1fe67de466f927d09ea305caeb28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add5b1fe67de466f927d09ea305caeb28">&#9670;&#160;</a></span>mnaUpdateTimeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool CPS::DP::Ph1::Resistor::mnaUpdateTimeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">Real</a></td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Nothing here depends on the timestep. </p>
+
+<p>Reimplemented from <a class="el" href="class_c_p_s_1_1_m_n_a_interface.html#af801b3748483cae8d5b387df75318a6c">CPS::MNAInterface</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="_d_p___ph1___resistor_8h_source.html#l00043">43</a> of file <a class="el" href="_d_p___ph1___resistor_8h_source.html">DP_Ph1_Resistor.h</a>.</p>
 
 </div>
 </div>

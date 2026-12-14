@@ -13,5 +13,6 @@ var class_c_p_s_1_1_sim_signal_comp =
     [ "initialize", "class_c_p_s_1_1_sim_signal_comp.html#a4d407713350acb4eaa93049ca4960672", null ],
     [ "initialize", "class_c_p_s_1_1_sim_signal_comp.html#a921a46b50d7bf90c149266f938aaca9d", null ],
     [ "setBehaviour", "class_c_p_s_1_1_sim_signal_comp.html#a36683fa7c374d9010a7c24bbb7f83d88", null ],
+    [ "updateTimeStep", "class_c_p_s_1_1_sim_signal_comp.html#a29be0d9a556e8497a30740aa3fce87a4", null ],
     [ "mBehaviour", "class_c_p_s_1_1_sim_signal_comp.html#a80f942eb4781bf009cc6a2ce72c7ff53", null ]
 ];
