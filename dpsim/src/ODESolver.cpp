@@ -168,7 +168,9 @@ int ODESolver::check_flag(void *flagvalue, const std::string &funcname,
 
   // Check if SUNDIALS function returned NULL pointer - no memory allocated
   if (opt == 0 && flagvalue == NULL) {
-    SPDLOG_LOGGER_ERROR(mSLog, "\nSUNDIALS_ERROR: {} failed - returned NULL pointer\n\n", funcname);
+    SPDLOG_LOGGER_ERROR(
+        mSLog, "\nSUNDIALS_ERROR: {} failed - returned NULL pointer\n\n",
+        funcname);
     return 1;
   }
 
@@ -176,14 +178,18 @@ int ODESolver::check_flag(void *flagvalue, const std::string &funcname,
   else if (opt == 1) {
     errflag = (int *)flagvalue;
     if (*errflag < 0) {
-      SPDLOG_LOGGER_ERROR(mSLog, "\nSUNDIALS_ERROR: {} failed with flag = {}\n\n", funcname, *errflag);
+      SPDLOG_LOGGER_ERROR(mSLog,
+                          "\nSUNDIALS_ERROR: {} failed with flag = {}\n\n",
+                          funcname, *errflag);
       return 1;
     }
   }
 
   // Check if function returned NULL pointer - no memory allocated
   else if (opt == 2 && flagvalue == NULL) {
-    SPDLOG_LOGGER_ERROR(mSLog, "\nMEMORY_ERROR: {} failed - returned NULL pointer\n\n", funcname);
+    SPDLOG_LOGGER_ERROR(mSLog,
+                        "\nMEMORY_ERROR: {} failed - returned NULL pointer\n\n",
+                        funcname);
     return 1;
   }
 

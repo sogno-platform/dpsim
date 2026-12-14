@@ -64,7 +64,7 @@ DAESolver::DAESolver(String name, const CPS::SystemTopology &system, Real dt,
       ++matrixNodeIndexIdx;
     }
   }
-  
+
   SPDLOG_LOGGER_INFO(mSLog, "Nodes Setup Done");
   mT0 = t0;
   initialize();
@@ -110,7 +110,8 @@ void DAESolver::initialize() {
     // Initialize component values of state vector
     sval[counter++] = std::real(daeComp->daeInitialize());
 
-    SPDLOG_LOGGER_INFO(mSLog, "Comp Volt {}: {}", counter-1, sval[counter-1]);
+    SPDLOG_LOGGER_INFO(mSLog, "Comp Volt {}: {}", counter - 1,
+                       sval[counter - 1]);
     //		sval[counter++] = component inductance;
 
     // Register residual functions of components
@@ -125,7 +126,7 @@ void DAESolver::initialize() {
   for (int j = 0; j < (int)mNodes.size(); j++) {
     // Initialize nodal current equations
     sval[counter++] = 0; //TODO: check for correctness
-    SPDLOG_LOGGER_INFO(mSLog, "Nodal Equation value {}", sval[counter-1]);
+    SPDLOG_LOGGER_INFO(mSLog, "Nodal Equation value {}", sval[counter - 1]);
   }
 
   // Set initial values for state derivative for now all equal to 0
@@ -133,7 +134,7 @@ void DAESolver::initialize() {
     s_dtval[i] = 0; // TODO: add derivative calculation
     SPDLOG_LOGGER_INFO(mSLog, "derivative {}: {}", i, s_dtval[i]);
   }
-  
+
   SPDLOG_LOGGER_INFO(mSLog, "Init Tolerances");
   rtol = RCONST(1.0e-10);  // Set relative tolerance
   abstol = RCONST(1.0e-4); // Set absolute error

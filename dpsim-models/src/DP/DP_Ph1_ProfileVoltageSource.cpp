@@ -86,7 +86,8 @@ void DP::Ph1::ProfileVoltageSource::readFromFile() {
 
   villas__node__message__free_unpacked(pb_msg, nullptr);
 
-  SPDLOG_LOGGER_INFO(mSLog, "Read {} samples from file {}", mSamples.size(), mSourceFile.string());
+  SPDLOG_LOGGER_INFO(mSLog, "Read {} samples from file {}", mSamples.size(),
+                     mSourceFile.string());
   for (double sample : mSamples) {
     SPDLOG_LOGGER_INFO(mSLog, "{}", sample);
   }
