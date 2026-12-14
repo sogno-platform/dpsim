@@ -151,7 +151,7 @@ $(function(){initNavTree('_gpu_sparse_adapter_8cpp_source.html',''); initResizab
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keywordflow">if</span> ((cso_status = cusolverSpCreate(&amp;<a class="code hl_variable" href="class_d_psim_1_1_gpu_sparse_adapter.html#a95e69eaa888396f9aebc0a7f9a4dd451">mCusolverhandle</a>)) !=</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>      CUSOLVER_STATUS_SUCCESS) {</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="comment">//SPDLOG_LOGGER_ERROR(mSLog, &quot;cuSolver initialization failed: Error code {}&quot;, cso_status);</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;cso_status not success&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="comment">//std::cout &lt;&lt; &quot;cso_status not success&quot; &lt;&lt; std::endl;</span></div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">throw</span> <a class="code hl_class" href="class_d_psim_1_1_solver_exception.html">SolverException</a>();</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  }</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>

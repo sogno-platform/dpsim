@@ -205,7 +205,7 @@ $(function(){initNavTree('_c_s_v_reader_8cpp_source.html',''); initResizable(tru
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <span class="keywordflow">for</span> (<span class="keyword">auto</span> file : paths) {</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">if</span> (file.string().find(<span class="stringliteral">&quot;.csv&quot;</span>) != std::string::npos) {</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      mFileList.push_back(file);</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>      std::cout &lt;&lt; <span class="stringliteral">&quot;add &quot;</span> &lt;&lt; file &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>      SPDLOG_LOGGER_INFO(mSLog, <span class="stringliteral">&quot;add {}&quot;</span>, file.filename().string());</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  }</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
@@ -289,7 +289,7 @@ $(function(){initNavTree('_c_s_v_reader_8cpp_source.html',''); initResizable(tru
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>      <span class="keywordflow">break</span>;</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    presentTime = <a class="code hl_typedef" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a>(presentTime) + 1;</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>  }</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>  std::cout &lt;&lt; <span class="stringliteral">&quot;CSV loaded.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>  SPDLOG_LOGGER_INFO(mSLog, <span class="stringliteral">&quot;CSV loaded.&quot;</span>);</div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>  <span class="keywordflow">return</span> load_profileDP;</div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>}</div>
 </div>
@@ -405,7 +405,7 @@ $(function(){initNavTree('_c_s_v_reader_8cpp_source.html',''); initResizable(tru
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      <span class="keywordflow">break</span>;</div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    presentTime = <a class="code hl_typedef" href="namespace_c_p_s.html#aabddb6241134e6ad9d61ae357bc104fa">Int</a>(presentTime) + 1;</div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>  }</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>  std::cout &lt;&lt; <span class="stringliteral">&quot;CSV loaded.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>  SPDLOG_LOGGER_INFO(mSLog, <span class="stringliteral">&quot;CSV loaded.&quot;</span>);</div>
 <div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>  <span class="keywordflow">return</span> p_data;</div>
 <div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>}</div>
 </div>
@@ -462,76 +462,73 @@ $(function(){initNavTree('_c_s_v_reader_8cpp_source.html',''); initResizable(tru
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        std::map&lt;String, String&gt;::iterator file =</div>
 <div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>            mAssignPattern.find(load-&gt;name());</div>
 <div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>        <span class="keywordflow">if</span> (file == mAssignPattern.end()) {</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>          std::cout &lt;&lt; load-&gt;name() &lt;&lt; <span class="stringliteral">&quot; has no profile given.&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>          SPDLOG_LOGGER_INFO(mSLog, <span class="stringliteral">&quot;{} has no profile given.&quot;</span>, load-&gt;name());</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>          LP_not_assigned_counter++;</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>          <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        }</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>        load-&gt;mLoadProfile =</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>            <a class="code hl_function" href="class_c_p_s_1_1_c_s_v_reader.html#a6d2d9b2ae5cff7b334d9fa571796f82a">readLoadProfile</a>(fs::path(mPath + file-&gt;second + <span class="stringliteral">&quot;.csv&quot;</span>), start_time,</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>                            time_step, end_time);</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        load-&gt;use_profile = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>        std::cout &lt;&lt; <span class="stringliteral">&quot; Assigned &quot;</span> &lt;&lt; file-&gt;second &lt;&lt; <span class="stringliteral">&quot; to &quot;</span> &lt;&lt; load-&gt;name()</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>                  &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        SPDLOG_LOGGER_INFO(mSLog, <span class="stringliteral">&quot;Assigned {}.csv to {}&quot;</span>, file-&gt;second,</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                           load-&gt;name());</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        LP_assigned_counter++;</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>      }</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    }</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    SPDLOG_LOGGER_INFO(mSLog,</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>                       <span class="stringliteral">&quot;Assigned profiles for {} loads, {} not assigned.&quot;</span>,</div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>                       LP_assigned_counter, LP_not_assigned_counter);</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>  }</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>  <span class="keywordflow">default</span>: {</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;Load profile assign mode error&quot;</span>);</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>  }</div>
-<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>  }</div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>}</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>          SPDLOG_LOGGER_INFO(mSLog, <span class="stringliteral">&quot;{} has no profile given.&quot;</span>, load-&gt;name());</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>          LP_not_assigned_counter++;</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>          <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>        }</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        load-&gt;mLoadProfile =</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>            <a class="code hl_function" href="class_c_p_s_1_1_c_s_v_reader.html#a6d2d9b2ae5cff7b334d9fa571796f82a">readLoadProfile</a>(fs::path(mPath + file-&gt;second + <span class="stringliteral">&quot;.csv&quot;</span>), start_time,</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>                            time_step, end_time);</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>        load-&gt;use_profile = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        SPDLOG_LOGGER_INFO(mSLog, <span class="stringliteral">&quot;Assigned {}.csv to {}&quot;</span>, file-&gt;second,</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>                           load-&gt;name());</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        LP_assigned_counter++;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>      }</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    }</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    SPDLOG_LOGGER_INFO(mSLog,</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>                       <span class="stringliteral">&quot;Assigned profiles for {} loads, {} not assigned.&quot;</span>,</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>                       LP_assigned_counter, LP_not_assigned_counter);</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>  }</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>  <span class="keywordflow">default</span>: {</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;Load profile assign mode error&quot;</span>);</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>  }</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>  }</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>}</div>
 </div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span> </div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span><a class="code hl_struct" href="struct_c_p_s_1_1_p_q_data.html">CPS::PQData</a> <a class="code hl_function" href="class_c_p_s_1_1_c_s_v_reader.html#a75a33af720d82201e40ac94c805c7f16">CSVReader::interpol_linear</a>(std::map&lt;CPS::Real, CPS::PQData&gt; &amp;pqData,</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>                                       <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> x) {</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>  std::map&lt;Real, PQData&gt;::const_iterator entry = pqData.upper_bound(x);</div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>  <a class="code hl_struct" href="struct_c_p_s_1_1_p_q_data.html">PQData</a> y;</div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span> </div>
-<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>  <span class="keywordflow">if</span> (entry == pqData.end()) {</div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    <span class="keywordflow">return</span> (--entry)-&gt;second;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span> </div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span><a class="code hl_struct" href="struct_c_p_s_1_1_p_q_data.html">CPS::PQData</a> <a class="code hl_function" href="class_c_p_s_1_1_c_s_v_reader.html#a75a33af720d82201e40ac94c805c7f16">CSVReader::interpol_linear</a>(std::map&lt;CPS::Real, CPS::PQData&gt; &amp;pqData,</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>                                       <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> x) {</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>  std::map&lt;Real, PQData&gt;::const_iterator entry = pqData.upper_bound(x);</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>  <a class="code hl_struct" href="struct_c_p_s_1_1_p_q_data.html">PQData</a> y;</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span> </div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>  <span class="keywordflow">if</span> (entry == pqData.end()) {</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    <span class="keywordflow">return</span> (--entry)-&gt;second;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>  }</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>  <span class="keywordflow">if</span> (entry == pqData.begin()) {</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    <span class="keywordflow">return</span> entry-&gt;second;</div>
 <div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>  }</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>  <span class="keywordflow">if</span> (entry == pqData.begin()) {</div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    <span class="keywordflow">return</span> entry-&gt;second;</div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>  }</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>  std::map&lt;Real, PQData&gt;::const_iterator prev = entry;</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>  --prev;</div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> delta = (x - prev-&gt;first) / (entry-&gt;first - prev-&gt;first);</div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span> </div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>  y.<a class="code hl_variable" href="struct_c_p_s_1_1_p_q_data.html#a4ae21da43c1d1636c4688b71fb06f102">p</a> = delta * entry-&gt;second.p + (1 - delta) * prev-&gt;second.p;</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>  y.<a class="code hl_variable" href="struct_c_p_s_1_1_p_q_data.html#a867baa72f03116e67c5e9153daf48d4d">q</a> = delta * entry-&gt;second.q + (1 - delta) * prev-&gt;second.q;</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>  <span class="keywordflow">return</span> y;</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>}</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span><a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a></div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span><a class="code hl_function" href="class_c_p_s_1_1_c_s_v_reader.html#a75a33af720d82201e40ac94c805c7f16">CSVReader::interpol_linear</a>(std::map&lt;CPS::Real, CPS::Real&gt; &amp;weightingFactors,</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>                           <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> x) {</div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>  std::map&lt;Real, Real&gt;::const_iterator entry = weightingFactors.upper_bound(x);</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>  <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> y;</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span> </div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>  <span class="keywordflow">if</span> (entry == weightingFactors.end()) {</div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keywordflow">return</span> (--entry)-&gt;second;</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>  std::map&lt;Real, PQData&gt;::const_iterator prev = entry;</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>  --prev;</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span> </div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> delta = (x - prev-&gt;first) / (entry-&gt;first - prev-&gt;first);</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span> </div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>  y.<a class="code hl_variable" href="struct_c_p_s_1_1_p_q_data.html#a4ae21da43c1d1636c4688b71fb06f102">p</a> = delta * entry-&gt;second.p + (1 - delta) * prev-&gt;second.p;</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>  y.<a class="code hl_variable" href="struct_c_p_s_1_1_p_q_data.html#a867baa72f03116e67c5e9153daf48d4d">q</a> = delta * entry-&gt;second.q + (1 - delta) * prev-&gt;second.q;</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>  <span class="keywordflow">return</span> y;</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>}</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span> </div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span><a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a></div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span><a class="code hl_function" href="class_c_p_s_1_1_c_s_v_reader.html#a75a33af720d82201e40ac94c805c7f16">CSVReader::interpol_linear</a>(std::map&lt;CPS::Real, CPS::Real&gt; &amp;weightingFactors,</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>                           <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> x) {</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>  std::map&lt;Real, Real&gt;::const_iterator entry = weightingFactors.upper_bound(x);</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>  <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> y;</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span> </div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>  <span class="keywordflow">if</span> (entry == weightingFactors.end()) {</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <span class="keywordflow">return</span> (--entry)-&gt;second;</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>  }</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>  <span class="keywordflow">if</span> (entry == weightingFactors.begin()) {</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="keywordflow">return</span> entry-&gt;second;</div>
 <div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>  }</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>  <span class="keywordflow">if</span> (entry == weightingFactors.begin()) {</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    <span class="keywordflow">return</span> entry-&gt;second;</div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>  }</div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>  std::map&lt;Real, Real&gt;::const_iterator prev = entry;</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>  --prev;</div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span> </div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> delta = (x - prev-&gt;first) / (entry-&gt;first - prev-&gt;first);</div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span> </div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>  y = delta * entry-&gt;second + (1 - delta) * prev-&gt;second;</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>  <span class="keywordflow">return</span> y;</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>}</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>  std::map&lt;Real, Real&gt;::const_iterator prev = entry;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>  --prev;</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span> </div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>  <span class="keyword">const</span> <a class="code hl_typedef" href="namespace_c_p_s.html#a603c4b77d70922bc0423adc57725df50">CPS::Real</a> delta = (x - prev-&gt;first) / (entry-&gt;first - prev-&gt;first);</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>  y = delta * entry-&gt;second + (1 - delta) * prev-&gt;second;</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>  <span class="keywordflow">return</span> y;</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>}</div>
 <div class="ttc" id="a_c_s_v_reader_8h_html"><div class="ttname"><a href="_c_s_v_reader_8h.html">CSVReader.h</a></div></div>
 <div class="ttc" id="aclass_c_p_s_1_1_c_s_v_reader_html_a07ab85b64411bd9e48d7a2e4a6df6b18"><div class="ttname"><a href="class_c_p_s_1_1_c_s_v_reader.html#a07ab85b64411bd9e48d7a2e4a6df6b18">CPS::CSVReader::Mode</a></div><div class="ttdeci">Mode</div><div class="ttdef"><b>Definition</b> <a href="_c_s_v_reader_8h_source.html#l00044">CSVReader.h:44</a></div></div>
 <div class="ttc" id="aclass_c_p_s_1_1_c_s_v_reader_html_a07ab85b64411bd9e48d7a2e4a6df6b18aa60a6a471c0681e5a49c4f5d00f6bc5a"><div class="ttname"><a href="class_c_p_s_1_1_c_s_v_reader.html#a07ab85b64411bd9e48d7a2e4a6df6b18aa60a6a471c0681e5a49c4f5d00f6bc5a">CPS::CSVReader::Mode::MANUAL</a></div><div class="ttdeci">@ MANUAL</div><div class="ttdef"><b>Definition</b> <a href="_c_s_v_reader_8h_source.html#l00044">CSVReader.h:44</a></div></div>

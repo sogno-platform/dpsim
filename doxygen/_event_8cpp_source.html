@@ -123,8 +123,8 @@ $(function(){initNavTree('_event_8cpp_source.html',''); initResizable(true); });
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="comment">// if current time larger or equal to event time, execute event</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">if</span> (currentTime &gt; e-&gt;mTime || (e-&gt;mTime - currentTime) &lt; 100e-9) {</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>      e-&gt;execute();</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>      std::cout &lt;&lt; std::scientific &lt;&lt; currentTime &lt;&lt; <span class="stringliteral">&quot;: Handle event time&quot;</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>                &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>      <span class="comment">//std::cout &lt;&lt; std::scientific &lt;&lt; currentTime &lt;&lt; &quot;: Handle event time&quot;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>      <span class="comment">//          &lt;&lt; std::endl;</span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      <span class="comment">//std::cout &lt;&lt; std::scientific &lt;&lt; e-&gt;mTime &lt;&lt; &quot;: Original event time&quot; &lt;&lt; std::endl;</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>      <span class="comment">//std::cout &lt;&lt; std::scientific &lt;&lt; (e-&gt;mTime - currentTime)*1e9 &lt;&lt; &quot;: Difference to specified event time in ns&quot; &lt;&lt; std::endl;</span></div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>      <a class="code hl_variable" href="class_d_psim_1_1_event_queue.html#ab833bed99b3bc4c4fbd5085c25f8b65f">mEvents</a>.pop();</div>
